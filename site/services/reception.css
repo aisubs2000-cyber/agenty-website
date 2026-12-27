@@ -160,6 +160,7 @@ p,.hero p{font-size:var(--ag-type-en-body-mobile)}h2{font-size:var(--ag-type-en-
 #answers{flex-wrap:wrap;align-items:stretch}
 #answers button{flex:1;min-width:0;border-radius:var(--ag-radius-card);border:1px solid #d6e3f5;background:#f6f9ff;padding:12px 6px;font-size:16px}
 #answers b{font-weight:500;display:block}
+#answers b:lang(ar){font-weight:var(--ag-type-ar-title-weight)}
 #answers small{display:block;margin-top:3px}
 #answers small:lang(en){font-size:13px}
 #answers .call-meta{flex-basis:100%;gap:12px}

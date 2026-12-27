@@ -392,6 +392,12 @@
     nav.setAttribute('aria-label',choose('Navigation','القائمة الرئيسية'));
     menu(false);result.textContent='';
     layout();
+    // A language change can request a new webfont after WebGL has drawn the headings.
+    const requestedLanguage=root.lang;
+    document.fonts?.ready.then(()=>{
+      if(root.lang!==requestedLanguage)return;
+      metricsKey='';layout();renderNeeded();
+    });
   };
   const briefService=$('#brief-service');
   all('[data-project]').forEach(button=>button.onclick=()=>{

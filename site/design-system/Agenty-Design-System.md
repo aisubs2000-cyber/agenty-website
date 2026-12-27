@@ -1,0 +1,1153 @@
+# Agenty Design System
+
+Version 1.2.0 · 599 tokens · 21 components · 90 preview states · English and Arabic
+
+Use this reference to build Agenty pages, review designs or brief an AI coding tool. The rules, component specifications, aliases and resolved values are included here. Asset paths identify files in the source kit. The companion HTML contains the artwork, fonts, voice sample and interactive examples.
+
+## Build a page
+
+1. Lead with one specific customer outcome. Give the visitor one main action. Use the dark filled pill for that action and the outlined pill for an alternative.
+2. Keep headings short and place a working example close to the claim. Use real product controls on white panels over a restrained wave background.
+3. Start with the semantic roles in the token reference. For each component, check its state list and local tokens before changing shared values.
+4. **Never add arrows or chevrons to calls to action.** This includes buttons, links and announcement banners. Reserve directional icons for controls such as pagination, selection and Back to top. Check the rendered UI, including script-inserted icons and CSS pseudo-elements.
+5. Test a small phone, a wide screen and both writing directions. Review keyboard navigation, reduced motion, focus, error messages, loading and disabled behavior.
+
+## Brand
+
+Agenty is based in Doha, Qatar. It connects AI agents to the tools businesses use for calls, bookings and customer support. Describe the task, show what changes for the team and give a clear next step. Use fictional customer details in examples. Publish performance claims only with a verified baseline, time period and permission.
+
+| Language | Outcome | Action |
+| --- | --- | --- |
+| English | Keep taking bookings when your team is busy. | Book a demo |
+| العربية | استمر في استقبال الحجوزات حتى عندما يكون فريقك مشغولاً. | احجز عرضاً توضيحياً |
+
+Use the approved service names AI Agents, Business Automation, AI Systems Integration and AI Deployment & Management.
+
+### Logo
+
+Use the full signature at 130px or wider. The separate wordmark has a minimum width of 96px. For a compact header, switch to the symbol at 16px or wider. Leave 25% of the artwork height clear on every side. Keep the ribbon on the left in both languages. Use dark artwork on light surfaces and light artwork on dark surfaces. Preserve the original paths and proportions. Avoid stretching, recoloring, retyping or adding shadows. The original dark SVG is included at the end of this file.
+
+### Color
+
+| Swatch | Hex | Use |
+| --- | --- | --- |
+| Midnight | `#010432` | Headlines, body text and the filled primary button |
+| Deep Blue | `#001962` | Primary interaction color, hover and selection |
+| Electric Cyan | `#4CB8E5` | Waveform accents and highlights with Midnight text |
+| Signal Ice | `#B2E8FF` | Light highlights with Midnight foreground |
+| White | `#FFFFFF` | Main canvas, cards and text on dark actions |
+| Black | `#000000` | Approved black artwork and high-contrast details |
+
+For supporting text use `semantic.text-muted` (#5d6273). Quiet surfaces use `semantic.surface-muted` (#f5f6f8). Use `semantic.border` (#e5e6ea) for hairlines and `semantic.focus` (#3778cf) for keyboard focus.
+
+### Typography and language
+
+Use **IBM Plex Sans** for English and **Almarai** for Arabic. Almarai ships in Light 300, Regular 400, Bold 700 and ExtraBold 800. Select the matching face for each language, including mixed-language passages. Generic fallbacks are for resilience. Reserve monospace for technical content and Lucide for icons.
+
+| Role | Desktop | Mobile | English weight / line height | Arabic weight / line height |
+| --- | --- | --- | --- | --- |
+| Display | 64px | 44px | 400 / 1.08 | 700 / 1.35 |
+| Heading | 40px | 32px | 400 / 1.20 | 700 / 1.40 |
+| Title | 24px | 24px | 500 / 1.35 | 700 / 1.50 |
+| Body | 16px | 16px | 400 / 1.60 | 400 / 1.80 |
+| Label | 14px | 14px | 500 / 1.45 | 400 / 1.60 |
+| Caption | 12px | 12px | 400 / 1.50 | 400 / 1.70 |
+
+Line heights are unitless. English display tracking is -.04em, title tracking is -.03em and body tracking is 0em. Preserve natural Arabic spacing. For immersive display words use a responsive oversized scale. English uses weight 400, line height 1.05 and tracking -.04em. Arabic uses weight 400, line height 1.21 and tracking 0em. Derive Three.js text textures from computed DOM text styles after fonts load.
+
+Set `lang="en" dir="ltr"` and `lang="ar" dir="rtl"` on localized blocks. Use logical CSS properties, mirror the flow of content and isolate Latin names with `bdi`. Have a native speaker review Arabic before launch.
+
+### Spacing, layout and surfaces
+
+- Use the core spacing scale 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px, 96px. Default grid gap is 16px.
+- Center marketing pages at 90% width up to 1120px. Separate major sections by 76px to 122px. Limit prose to 75ch.
+- At 840px and below, collapse page navigation, stack cards and show voice options in two columns. At 660px and below, move the channel controls above the example. The documentation rail uses its own breakpoint.
+- Use 12px corners on ordinary tiles and 16px on cards in groups. Large demo panels use a 24px radius, 26px padding and a 464px maximum width. Mobile panels use 18px corners and 18px padding.
+- Form fields are 44px high with 12px corners. Center the language chevron vertically, 14px from the inline end. Leave room for it and preserve native select behavior.
+
+### Icons, motion and access
+
+Use Lucide on a 24-unit grid with rounded caps and joins. Use 16px for inline actions, 20px for controls and 26px inside a 56px tile for feature cards. Set a text alternative on icon-only buttons and hide decorative glyphs from screen readers.
+
+Controls transition over 160ms with `cubic-bezier(.22,1,.36,1)`. Panels enter over 300ms. Use `border.focus` with a 3px offset, native labels, keyboard access and text feedback in addition to color. Disable nonessential motion when the visitor prefers reduced motion. Start playback on request, pause the previous sample and provide a transcript or captions.
+
+### Wave backgrounds and glass orbs
+
+Keep the grain and soft wave edges consistent across colorways. Use warm tones for artwork. Place dense text on a solid panel. Signal is the blue anchor. Prism uses cobalt, gold and coral. Amber descends, Coral rises, Rose arches through the center and Sand forms layered waves. Keep the orb tone and scene coordinated. Use the matching still image when motion is reduced or WebGL is unavailable.
+
+| Tone | Shadow | Body | Light | Reflection | Wave angle |
+| --- | --- | --- | --- | --- | --- |
+| Signal | `#001962` | `#0875dc` | `#a8edff` | `#299de5` | `.25` |
+| Prism | `#030941` | `#1645ff` | `#ffbd68` | `#5bbaff` | `.08` |
+| Amber | `#271333` | `#f78b06` | `#fff0a5` | `#c27628` | `-.94` |
+| Coral | `#391134` | `#fa4629` | `#ffbca1` | `#f55b54` | `.60` |
+| Rose | `#390d45` | `#ed3172` | `#ffd0cf` | `#c44987` | `-.36` |
+| Sand | `#291c32` | `#bb865d` | `#ffebc8` | `#af927d` | `-.09` |
+
+### Receptionist page example
+
+Lead with a short headline and a single sentence above the video. Follow with voice comparison, a call example, three capability cards, channel examples and a final invitation. The announcement links to voice examples. Use “Watch demo” for the full video and “Hear the call” for the conversation.
+
+| Section | Artwork | Interaction |
+| --- | --- | --- |
+| Voice player | Rose at 30% | Keep the background fixed while the visitor changes voices. |
+| Call example | Signal | Pair a short explanation with a playback CTA. |
+| Capabilities | Sand at 25% | Show one example per card. |
+| Channels | Prism | Pair WhatsApp, phone and web chat icons with labels beside the example. |
+
+Use “Book a demo” in the header and “Call AI receptionist” at the end. Carry the selected voice into the call. Explain speech processing before requesting the microphone and offer tap replies. Use Doha time for the Qatar demo. Make preview status clear before and after a simulated booking.
+
+## Implementation
+
+Paths use dots. CSS variables begin with `--ag-` and replace each dot with a hyphen. For example, `component.feature-cards.icon-size` becomes `var(--ag-component-feature-cards-icon-size)`. Braces in source values identify dependencies. Use a component role for one UI element, a semantic role for a shared intent and a foundation for a scale. For a scoped change, override the final component role at its container. Root aliases resolve where declared.
+
+The source kit is available from **Download kit** in the HTML. Load the shared files in this order when using it.
+
+```html
+<link rel="stylesheet" href="brand-tokens.css">
+<link rel="stylesheet" href="system.css">
+<div id="language"></div>
+<script src="glass.js"></script>
+<script src="components.js"></script>
+<script>
+  AgentyUI.mount(document.getElementById('language'), 'language-picker')
+</script>
+```
+
+Mount into an empty element using the component ID. The preview toolbar demonstrates each state. Replace illustrative data and actions before launch. Keep font and icon licenses with distributed assets.
+
+For a global update, edit `tokens.json` in the kit and run `node build.mjs`. Check a page with `node build.mjs --check path/to/page.html` and inspect the rendered CTAs. Keep breakpoint markers, artwork and reduced-motion stills in sync.
+
+## Component catalog
+
+Each entry lists the reusable ID, preview states, related groups and component-specific tokens. Shared token definitions follow the catalog.
+
+### 01 / Voice player · `voice-player`
+
+Pair a short audio sample with its language and transcript. Play, pause or scrub the waveform.
+
+48px play control · 62px avatar · 24px radius
+
+**States** · Ready · Playing · Paused · Disabled
+
+**Shared groups** · `surface`, `component.buttons`, `component.glass-orb`, `component.dialog`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.voice-player.avatar` | dimension | `62px` | `{size.62}` |
+| `component.voice-player.avatar-mobile` | dimension | `42px` | `{size.42}` |
+| `component.voice-player.play-size` | dimension | `48px` | `{size.48}` |
+| `component.voice-player.play-icon` | dimension | `22px` | `{size.22}` |
+| `component.voice-player.wave-height` | dimension | `48px` | `{size.48}` |
+| `component.voice-player.wave-gap` | dimension | `2px` | `{space.2}` |
+| `component.voice-player.wave-fill` | color | `#aebbd0` | `{color.silver-400}` |
+| `component.voice-player.progress` | color | `#001962` | `{semantic.primary}` |
+| `component.voice-player.wave-min` | dimension | `4px` | `{size.4}` |
+| `component.voice-player.wave-range` | dimension | `36px` | `{size.36}` |
+
+### 02 / Buttons · `buttons`
+
+Use a filled pill for the main action and an outlined pill for a second choice. Never add arrows or chevrons to CTAs.
+
+44px height · 20px horizontal padding · 160ms transition
+
+**States** · Default · Hover · Focus · Pressed · Loading · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.buttons.height` | dimension | `44px` | `{size.44}` |
+| `component.buttons.inset` | dimension | `20px` | `{space.20}` |
+| `component.buttons.fill` | color | `#010432` | `{semantic.action}` |
+| `component.buttons.text` | color | `#FFFFFF` | `{semantic.on-primary}` |
+| `component.buttons.radius` | dimension | `999px` | `{radius.pill}` |
+| `component.buttons.secondary-fill` | color | `#FFFFFF` | `{semantic.surface}` |
+| `component.buttons.secondary-border` | color | `#e5e6ea` | `{semantic.border}` |
+| `component.buttons.secondary-text` | color | `#010432` | `{semantic.text}` |
+| `component.buttons.hover` | color | `#001962` | `{semantic.action-hover}` |
+| `component.buttons.pressed` | color | `#182f78` | `{semantic.action-pressed}` |
+| `component.buttons.weight` | number | `500` | `{weight.medium}` |
+| `component.buttons.label` | dimension | `15px` | `{font-size.15}` |
+| `component.buttons.gap` | dimension | `9px` | `{space.9}` |
+| `component.buttons.duration` | duration | `160ms` | `{motion.duration}` |
+| `component.buttons.disabled-opacity` | number | `.55` | `{semantic.disabled-opacity}` |
+| `component.buttons.focus` | border | `3px solid #3778cf` | `{border.focus}` |
+| `component.buttons.loading-opacity` | number | `.82` | `{semantic.busy-opacity}` |
+| `component.buttons.loading-size` | dimension | `16px` | `{icon.inline}` |
+| `component.buttons.secondary-hover` | color | `#e8edf6` | `{semantic.action-secondary-hover}` |
+| `component.buttons.secondary-pressed` | color | `#cbdaf2` | `{semantic.action-secondary-pressed}` |
+| `component.buttons.secondary-pressed-border` | color | `#9dafc8` | `{color.silver-500}` |
+
+### 03 / Segmented control · `segmented-control`
+
+Switch related views in place. Keep the labels short and show a single active choice.
+
+36px options · 4px inset · raised selection
+
+**States** · English · Arabic · Focus · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.segmented-control.height` | dimension | `36px` | `{size.36}` |
+| `component.segmented-control.inset` | dimension | `4px` | `{space.4}` |
+| `component.segmented-control.padding` | dimension | `20px` | `{space.20}` |
+| `component.segmented-control.fill` | color | `#f5f6f8` | `{semantic.surface-muted}` |
+| `component.segmented-control.selected` | color | `#FFFFFF` | `{semantic.surface}` |
+| `component.segmented-control.shadow` | shadow | `0 1px 4px #01043220` | `{shadow.selection}` |
+| `component.segmented-control.text` | color | `#5d6273` | `{semantic.text-muted}` |
+| `component.segmented-control.selected-text` | color | `#010432` | `{semantic.text}` |
+
+### 04 / Service card · `service-card`
+
+Introduce one service with a brief outcome and a single action that reveals more detail.
+
+24px title · 16px body · 24px radius
+
+**States** · Default · Hover · Focus · Disabled
+
+**Shared groups** · `surface`, `component.buttons`, `component.dialog`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.service-card.title` | dimension | `24px` | `{type.en-title-size}` |
+| `component.service-card.body` | dimension | `16px` | `{type.en-body-size}` |
+| `component.service-card.radius` | dimension | `24px` | `{surface.radius}` |
+
+### 05 / Accordion · `accordion`
+
+Keep answers close to their questions. Use native disclosure controls for keyboard access.
+
+17px question · 15px answer · plus and minus states
+
+**States** · Collapsed · Expanded · Focus · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.accordion.question` | dimension | `17px` | `{font-size.17}` |
+| `component.accordion.answer` | dimension | `15px` | `{font-size.15}` |
+| `component.accordion.icon` | dimension | `20px` | `{icon.control}` |
+
+### 06 / Chat composer · `chat-composer`
+
+Let visitors try a question before starting a conversation. This local demo accepts text without sending it.
+
+Single-line input · Enter to preview
+
+**States** · Empty · Focus · Filled · Sent · Disabled
+
+**Shared groups** · `surface`, `component.buttons`, `field`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.chat-composer.send-size` | dimension | `48px` | `{size.48}` |
+| `component.chat-composer.send-icon` | dimension | `22px` | `{size.22}` |
+| `component.chat-composer.field-height` | dimension | `44px` | `{field.height}` |
+| `component.chat-composer.gap` | dimension | `14px` | `{space.14}` |
+
+### 07 / Language picker · `language-picker`
+
+Offer a native selector when the available languages need more space than tabs.
+
+44px field · mirrored Arabic sample
+
+**States** · English · Arabic · Focus · Disabled
+
+**Shared groups** · `surface`, `field`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.language-picker.height` | dimension | `44px` | `{field.height}` |
+| `component.language-picker.icon-size` | dimension | `18px` | `{icon.default}` |
+| `component.language-picker.icon-inset` | dimension | `14px` | `{space.14}` |
+| `component.language-picker.icon-color` | color | `#010432` | `{semantic.text}` |
+| `component.language-picker.end-padding` | dimension | `44px` | `{size.44}` |
+| `component.language-picker.focus` | border | `3px solid #3778cf` | `{border.focus}` |
+
+### 08 / Switch · `switch`
+
+Use a switch for a setting that takes effect immediately.
+
+44px × 26px track · on and off states
+
+**States** · Off · On · Focus · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.switch.width` | dimension | `44px` | `{size.44}` |
+| `component.switch.height` | dimension | `26px` | `{size.26}` |
+| `component.switch.thumb` | dimension | `20px` | `{size.20}` |
+| `component.switch.inset` | dimension | `3px` | `{space.3}` |
+| `component.switch.thumb-fill` | color | `#FFFFFF` | `{semantic.surface}` |
+| `component.switch.on` | color | `#001962` | `{semantic.primary}` |
+| `component.switch.off` | color | `#b4b9c6` | `{color.slate-400}` |
+
+### 09 / Filter chips · `filter-chips`
+
+Narrow a list to a single channel. Keep an option to restore the full list.
+
+32px chips · selected fill
+
+**States** · All · Voice · SMS · Web · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.filter-chips.gap` | dimension | `6px` | `{space.6}` |
+| `component.filter-chips.fill` | color | `#f5f6f8` | `{semantic.surface-muted}` |
+| `component.filter-chips.text` | dimension | `14px` | `{type.en-label-size}` |
+| `component.filter-chips.active` | color | `#010432` | `{semantic.action}` |
+| `component.filter-chips.active-text` | color | `#FFFFFF` | `{semantic.on-primary}` |
+| `component.filter-chips.inset-x` | dimension | `12px` | `{space.12}` |
+| `component.filter-chips.inset-y` | dimension | `5px` | `{space.5}` |
+| `component.filter-chips.height` | dimension | `32px` | `{size.32}` |
+
+### 10 / Speech speed · `speech-speed`
+
+Let listeners fine-tune the sample. Show the new value while they drag.
+
+0.5× to 2× · 0.1× increments
+
+**States** · Normal · Slow · Fast · Disabled
+
+**Shared groups** · `surface`, `component.buttons`, `component.voice-player`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.speech-speed.accent` | color | `#001962` | `{semantic.primary}` |
+| `component.speech-speed.play-size` | dimension | `48px` | `{component.voice-player.play-size}` |
+| `component.speech-speed.value` | dimension | `20px` | `{font-size.20}` |
+
+### 11 / Email field · `email-field`
+
+Check the address format before moving to the next step. This example stores nothing.
+
+Email input · inline feedback
+
+**States** · Empty · Focus · Filled · Error · Valid · Disabled
+
+**Shared groups** · `surface`, `field`, `component.buttons`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.email-field.border` | color | `#cdd1dc` | `{field.border}` |
+| `component.email-field.invalid` | color | `#bc283a` | `{semantic.error-border}` |
+| `component.email-field.error` | color | `#a72035` | `{semantic.error}` |
+| `component.email-field.valid` | color | `#166446` | `{semantic.success}` |
+
+### 12 / Checklist · `checklist`
+
+Show how many steps remain in a short setup process.
+
+Native checkboxes · live progress
+
+**States** · Empty · Partial · Complete · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.checklist.gap` | dimension | `10px` | `{space.10}` |
+| `component.checklist.check` | color | `#001962` | `{semantic.primary}` |
+| `component.checklist.progress` | dimension | `20px` | `{font-size.20}` |
+
+### 13 / Pagination · `pagination`
+
+Move between related examples without changing the surrounding layout.
+
+40px arrows · bounded navigation
+
+**States** · First · Middle · Last · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.pagination.arrow-size` | dimension | `40px` | `{size.40}` |
+| `component.pagination.arrow-icon` | dimension | `18px` | `{icon.default}` |
+| `component.pagination.gap` | dimension | `14px` | `{space.14}` |
+| `component.pagination.muted` | number | `.35` | `{semantic.unavailable-opacity}` |
+
+### 14 / Dialog · `dialog`
+
+Keep longer supporting information available without leaving the current view.
+
+Native dialog · Escape to close
+
+**States** · Closed · Open · Focus · Disabled
+
+**Shared groups** · `surface`, `component.buttons`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.dialog.padding` | dimension | `32px` | `{space.32}` |
+| `component.dialog.radius` | dimension | `24px` | `{surface.radius}` |
+| `component.dialog.scrim` | color | `#01043255` | `{semantic.backdrop}` |
+| `component.dialog.close-size` | dimension | `40px` | `{size.40}` |
+| `component.dialog.width` | dimension | `540px` | — |
+
+### 15 / Notification · `notification`
+
+Confirm a reversible action and offer a way to undo it.
+
+Inline status · undo action
+
+**States** · Default · Saved · Error
+
+**Shared groups** · `surface`, `component.buttons`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.notification.error` | color | `#a72035` | `{semantic.error}` |
+| `component.notification.status` | color | `#010432` | `{semantic.text}` |
+| `component.notification.gap` | dimension | `14px` | `{space.14}` |
+
+### 16 / Comparison table · `comparison-table`
+
+Switch categories to compare sample agent configurations. Pair each checkmark with an accessible availability label.
+
+Category tabs · dotted rows · labeled checkmarks
+
+**States** · Channels · Workflows · Support · Disabled
+
+**Shared groups** · `surface`, `table`, `component.segmented-control`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.comparison-table.marker` | dimension | `24px` | `{size.24}` |
+| `component.comparison-table.fill` | color | `#dff3ff` | `{semantic.surface-selected}` |
+| `component.comparison-table.icon` | dimension | `16px` | `{icon.inline}` |
+| `component.comparison-table.stroke` | number | `2.6` | `{icon.heavy-stroke}` |
+| `component.comparison-table.check` | color | `#001962` | `{semantic.primary}` |
+| `component.comparison-table.unavailable` | color | `#808899` | `{color.slate-500}` |
+| `component.comparison-table.tab-gap` | dimension | `18px` | `{space.18}` |
+| `component.comparison-table.divider` | border | `1px dashed #dadce3` | `{size.1} dashed {table.line}` |
+
+### 17 / Data table · `data-table`
+
+Select a column heading to sort the sample agent directory. Select it again to reverse the order.
+
+Sortable headings · text status labels
+
+**States** · Ascending · Descending · Loading · Empty
+
+**Shared groups** · `surface`, `table`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.data-table.sort-size` | dimension | `14px` | `{icon.small}` |
+| `component.data-table.status-size` | dimension | `13px` | `{font-size.13}` |
+| `component.data-table.live` | color | `#B2E8FF` | `{semantic.highlight}` |
+| `component.data-table.testing` | color | `#fff0d5` | `{semantic.pending}` |
+| `component.data-table.draft` | color | `#f5f6f8` | `{semantic.surface-muted}` |
+| `component.data-table.placeholder` | dimension | `150px` | `{size.150}` |
+| `component.data-table.divider` | border | `1px dashed #dadce3` | `{size.1} dashed {table.line}` |
+
+### 18 / Plan cards · `plan-cards`
+
+Compare three rollout stages. Highlight one stage with the Signal background. Separate list rows with spacing and omit dashed dividers.
+
+Full-width actions · feature lists · illustrative stages
+
+**States** · Default · Pilot · Rollout · Expansion
+
+**Shared groups** · `deck`, `component.buttons`, `component.dialog`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.plan-cards.header-height` | dimension | `144px` | `{size.144}` |
+| `component.plan-cards.header-padding` | dimension | `18px` | `{space.18}` |
+| `component.plan-cards.header-radius` | dimension | `12px` | `{radius.card}` |
+| `component.plan-cards.header-fill` | color | `#f5f6f8` | `{semantic.surface-muted}` |
+| `component.plan-cards.artwork` | asset | `url("assets/signal.jpg")` | `{background.signal}` |
+| `component.plan-cards.overlay` | gradient | `linear-gradient(#ffffffde,transparent 55%,#010432db)` | `{gradient.plan}` |
+| `component.plan-cards.selected` | color | `#001962` | `{semantic.primary}` |
+| `component.plan-cards.icon` | dimension | `16px` | `{icon.inline}` |
+| `component.plan-cards.row-padding` | dimension | `7px` | `{space.7}` |
+| `component.plan-cards.check-stroke` | number | `2.2` | `{icon.strong-stroke}` |
+
+### 19 / Feature cards · `feature-cards`
+
+Use a Lucide icon and one example to explain each capability. Keep icons centered and columns equal in height.
+
+26px Lucide icons · equal-height columns · detail dialogs
+
+**States** · Default · Hover · Focus · Disabled
+
+**Shared groups** · `deck`, `component.dialog`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.feature-cards.icon-size` | dimension | `26px` | `{icon.feature}` |
+| `component.feature-cards.tile-size` | dimension | `56px` | `{size.56}` |
+| `component.feature-cards.tile-radius` | dimension | `16px` | `{radius.16}` |
+| `component.feature-cards.tile-fill` | color | `#FFFFFF` | `{semantic.surface}` |
+| `component.feature-cards.tile-shadow` | shadow | `0 3px 9px #0019620b,0 1px 2px #00196210` | `{shadow.icon}` |
+| `component.feature-cards.foreground` | color | `#001962` | `{semantic.primary}` |
+| `component.feature-cards.panel` | gradient | `linear-gradient(140deg,#fafbfc,#e7f5ff)` | `{gradient.feature}` |
+| `component.feature-cards.panel-height` | dimension | `112px` | `{size.112}` |
+| `component.feature-cards.stroke` | number | `1.7` | `{icon.feature-stroke}` |
+| `component.feature-cards.hover-shadow` | shadow | `0 8px 24px #0019621c` | `{shadow.lift}` |
+
+### 20 / Footer · `footer`
+
+Group navigation and downloads by purpose. Keep the logo and primary action together.
+
+Three link groups · responsive columns
+
+**States** · Default · Dark · Compact
+
+**Shared groups** · `component.buttons`, `logo`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.footer.fill` | color | `#FFFFFF` | `{semantic.surface}` |
+| `component.footer.text` | color | `#010432` | `{semantic.text}` |
+| `component.footer.dark-fill` | color | `#010432` | `{semantic.text}` |
+| `component.footer.dark-text` | color | `#FFFFFF` | `{semantic.on-primary}` |
+| `component.footer.dark-label` | color | `#B2E8FF` | `{semantic.highlight}` |
+| `component.footer.link` | color | `#1258a7` | `{semantic.link}` |
+| `component.footer.icon` | dimension | `14px` | `{icon.small}` |
+| `component.footer.gap` | dimension | `24px` | `{space.24}` |
+| `component.footer.padding` | dimension | `48px` | `{space.48}` |
+| `component.footer.compact-padding` | dimension | `18px` | `{space.18}` |
+
+### 21 / Glass orb · `glass-orb`
+
+Each orb shares its palette and wave direction with an Agenty background. Play a sample to see the glow respond to speech.
+
+Voice-reactive WebGL · 768px transparent PNG
+
+**States** · Signal · Prism · Amber · Coral · Rose · Sand
+
+**Shared groups** · `component.buttons`, `orb`, `background`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.glass-orb.halo` | dimension | `16px` | `{size.16}` |
+| `component.glass-orb.swatch` | dimension | `34px` | `{size.34}` |
+| `component.glass-orb.swatch-mobile` | dimension | `28px` | `{size.28}` |
+| `component.glass-orb.size-mobile` | dimension | `150px` | `{size.150}` |
+| `component.glass-orb.overlay` | gradient | `linear-gradient(180deg,#0104321c,#01043238 65%,#01043285)` | `{gradient.glass}` |
+| `component.glass-orb.playback` | color | `#010432ba` | `{semantic.overlay}` |
+| `component.glass-orb.panel` | color | `#FFFFFF` | `{semantic.surface}` |
+| `component.glass-orb.size` | dimension | `clamp(160px,17vw,218px)` | — |
+| `component.glass-orb.default-size` | dimension | `44px` | `{size.44}` |
+| `component.glass-orb.default-halo` | dimension | `3px` | `{size.3}` |
+| `component.glass-orb.swatch-active` | color | `#001962` | `{semantic.primary}` |
+
+## Shared state roles
+
+| Interaction | Tokens |
+| --- | --- |
+| Focus | `border.focus`, `semantic.focus-offset` |
+| Hover | `semantic.action-hover`, `semantic.action-secondary-hover`, `motion.hover` |
+| Pressed | `semantic.action-pressed`, `semantic.action-secondary-pressed`, `semantic.press-scale` |
+| Disabled | `semantic.disabled-opacity`, `semantic.disabled-grayscale`, `semantic.unavailable-opacity` |
+| Loading | `semantic.busy-opacity`, `motion.spinner` |
+| Error | `semantic.error`, `semantic.error-border` |
+| Valid | `semantic.success` |
+
+## Shared token reference
+
+Read the resolved column for the exact CSS value. A dash in the final column means the token defines its value directly.
+
+### Semantic roles
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `semantic.text` | color | `#010432` | `{color.midnight}` |
+| `semantic.surface` | color | `#FFFFFF` | `{color.white}` |
+| `semantic.primary` | color | `#001962` | `{color.deep-blue}` |
+| `semantic.on-primary` | color | `#FFFFFF` | `{color.white}` |
+| `semantic.accent` | color | `#4CB8E5` | `{color.electric-cyan}` |
+| `semantic.highlight` | color | `#B2E8FF` | `{color.signal-ice}` |
+| `semantic.on-accent` | color | `#010432` | `{color.midnight}` |
+| `semantic.text-muted` | color | `#5d6273` | `{color.slate-600}` |
+| `semantic.text-nav` | color | `#45495e` | `{color.slate-700}` |
+| `semantic.surface-muted` | color | `#f5f6f8` | `{color.mist}` |
+| `semantic.surface-rail` | color | `#fafbfc` | `{color.frost}` |
+| `semantic.border` | color | `#e5e6ea` | `{color.slate-100}` |
+| `semantic.border-field` | color | `#cdd1dc` | `{color.slate-300}` |
+| `semantic.action` | color | `#010432` | `{color.midnight}` |
+| `semantic.action-hover` | color | `#001962` | `{color.deep-blue}` |
+| `semantic.action-pressed` | color | `#182f78` | `{color.blue-800}` |
+| `semantic.action-secondary-hover` | color | `#e8edf6` | `{color.blue-50}` |
+| `semantic.action-secondary-pressed` | color | `#cbdaf2` | `{color.blue-300}` |
+| `semantic.focus` | color | `#3778cf` | `{color.blue-500}` |
+| `semantic.link` | color | `#1258a7` | `{color.blue-600}` |
+| `semantic.selection` | color | `#e7eefb` | `{color.blue-100}` |
+| `semantic.error` | color | `#a72035` | `{color.red-700}` |
+| `semantic.error-border` | color | `#bc283a` | `{color.red-600}` |
+| `semantic.success` | color | `#166446` | `{color.green-700}` |
+| `semantic.pending` | color | `#fff0d5` | `{color.amber-100}` |
+| `semantic.backdrop` | color | `#01043255` | `{color.cloud-400}` |
+| `semantic.surface-hover` | color | `#f5faff` | `{color.sky-50}` |
+| `semantic.surface-selected` | color | `#dff3ff` | `{color.sky-200}` |
+| `semantic.focus-width` | dimension | `3px` | `{size.3}` |
+| `semantic.focus-offset` | dimension | `3px` | `{size.3}` |
+| `semantic.disabled-opacity` | number | `.55` | — |
+| `semantic.unavailable-opacity` | number | `.35` | — |
+| `semantic.disabled-grayscale` | number | `.65` | — |
+| `semantic.busy-opacity` | number | `.82` | — |
+| `semantic.press-scale` | number | `.97` | — |
+| `semantic.overlay` | color | `#010432ba` | — |
+| `semantic.rose-opacity` | number | `.3` | — |
+| `semantic.sand-opacity` | number | `.25` | — |
+| `semantic.on-dark` | color | `#FFFFFF` | `{color.white}` |
+| `semantic.voice-background` | asset | `url("assets/signal-rose.jpg")` | `{background.signal-rose}` |
+| `semantic.call-background` | asset | `url("assets/signal.jpg")` | `{background.signal}` |
+| `semantic.services-background` | asset | `url("assets/signal-sand.jpg")` | `{background.signal-sand}` |
+| `semantic.channels-background` | asset | `url("assets/signal-prism.jpg")` | `{background.signal-prism}` |
+| `semantic.wave-accent` | color | `#4CB8E5` | `{color.electric-cyan}` |
+
+### Border
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `border.default` | border | `1px solid #e5e6ea` | `{size.1} solid {semantic.border}` |
+| `border.focus` | border | `3px solid #3778cf` | `{semantic.focus-width} solid {semantic.focus}` |
+
+### Surface
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `surface.fill` | color | `#FFFFFF` | `{semantic.surface}` |
+| `surface.radius` | dimension | `24px` | `{radius.24}` |
+| `surface.padding` | dimension | `26px` | `{size.26}` |
+| `surface.mobile-padding` | dimension | `18px` | `{space.18}` |
+| `surface.mobile-radius` | dimension | `18px` | `{radius.18}` |
+| `surface.shadow` | shadow | `0 14px 38px #00196221,0 2px 5px #0019620a` | `{shadow.raised}` |
+| `surface.sample-shadow` | shadow | `0 3px 12px #01043209` | `{shadow.panel}` |
+| `surface.width` | dimension | `464px` | — |
+
+### Field
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `field.height` | dimension | `44px` | `{size.44}` |
+| `field.inset` | dimension | `13px` | `{space.13}` |
+| `field.radius` | dimension | `12px` | `{radius.card}` |
+| `field.border` | color | `#cdd1dc` | `{semantic.border-field}` |
+| `field.fill` | color | `#FFFFFF` | `{semantic.surface}` |
+
+### Card groups
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `deck.gap` | dimension | `16px` | `{space.16}` |
+| `deck.padding` | dimension | `14px` | `{space.14}` |
+| `deck.radius` | dimension | `16px` | `{radius.16}` |
+| `deck.fill` | color | `#FFFFFF` | `{semantic.surface}` |
+| `deck.title` | dimension | `22px` | `{font-size.22}` |
+
+### Table
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `table.header` | color | `#f7f8fa` | `{color.silver-100}` |
+| `table.line` | color | `#dadce3` | `{color.silver-300}` |
+| `table.row-hover` | color | `#f5faff` | `{semantic.surface-hover}` |
+| `table.cell-x` | dimension | `10px` | `{space.10}` |
+| `table.cell-y` | dimension | `15px` | `{space.15}` |
+| `table.font-size` | dimension | `15px` | `{font-size.15}` |
+| `table.line-height` | number | `1.3` | `{leading.table}` |
+
+### Layout
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `layout.content` | dimension | `1120px` | — |
+| `layout.gutter` | dimension | `clamp(20px,5vw,80px)` | — |
+| `layout.gap` | dimension | `16px` | `{space.16}` |
+| `layout.rail` | dimension | `234px` | — |
+| `layout.showcase` | dimension | `1176px` | — |
+| `layout.stage-height` | dimension | `clamp(400px,32vw,500px)` | — |
+| `layout.stage-mobile` | dimension | `380px` | — |
+| `layout.section` | dimension | `60px` | — |
+| `layout.section-mobile` | dimension | `42px` | `{space.42}` |
+| `layout.prose` | dimension | `720px` | — |
+| `layout.entry` | dimension | `360px` | — |
+| `layout.page-section-min` | dimension | `76px` | `{space.76}` |
+| `layout.page-section-max` | dimension | `122px` | — |
+| `layout.page-width` | dimension | `90%` | — |
+| `layout.page-stack` | dimension | `840px` | — |
+| `layout.page-prose` | dimension | `75ch` | — |
+
+### Responsive breakpoints
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `breakpoint.narrow` | dimension | `360px` | — |
+| `breakpoint.orb-stack` | dimension | `440px` | — |
+| `breakpoint.state-grid` | dimension | `480px` | — |
+| `breakpoint.dialog` | dimension | `520px` | — |
+| `breakpoint.gallery` | dimension | `600px` | — |
+| `breakpoint.states` | dimension | `620px` | — |
+| `breakpoint.table` | dimension | `660px` | — |
+| `breakpoint.orb` | dimension | `680px` | — |
+| `breakpoint.small` | dimension | `700px` | — |
+| `breakpoint.mobile` | dimension | `760px` | — |
+| `breakpoint.tones` | dimension | `800px` | — |
+| `breakpoint.sidebar` | dimension | `850px` | — |
+| `breakpoint.tablet` | dimension | `960px` | — |
+| `breakpoint.palette` | dimension | `1050px` | — |
+| `breakpoint.columns` | dimension | `1120px` | — |
+| `breakpoint.desktop` | dimension | `761px` | — |
+| `breakpoint.guidelines` | dimension | `740px` | — |
+
+### Container queries
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `container.footer-stack` | dimension | `320px` | — |
+| `container.deck-stack` | dimension | `640px` | — |
+| `container.footer-wrap` | dimension | `670px` | — |
+
+### Typography
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `type.en-display-size` | dimension | `64px` | `{font-size.64}` |
+| `type.en-display-line` | number | `1.08` | — |
+| `type.en-display-weight` | number | `400` | `{weight.regular}` |
+| `type.en-display-mobile` | dimension | `44px` | `{font-size.44}` |
+| `type.ar-display-size` | dimension | `64px` | `{font-size.64}` |
+| `type.ar-display-line` | number | `1.35` | — |
+| `type.ar-display-weight` | number | `700` | `{weight.bold}` |
+| `type.ar-display-mobile` | dimension | `44px` | `{font-size.44}` |
+| `type.en-heading-size` | dimension | `40px` | `{font-size.40}` |
+| `type.en-heading-line` | number | `1.20` | — |
+| `type.en-heading-weight` | number | `400` | `{weight.regular}` |
+| `type.en-heading-mobile` | dimension | `32px` | `{font-size.32}` |
+| `type.ar-heading-size` | dimension | `40px` | `{font-size.40}` |
+| `type.ar-heading-line` | number | `1.40` | — |
+| `type.ar-heading-weight` | number | `700` | `{weight.bold}` |
+| `type.ar-heading-mobile` | dimension | `32px` | `{font-size.32}` |
+| `type.en-title-size` | dimension | `24px` | `{font-size.24}` |
+| `type.en-title-line` | number | `1.35` | — |
+| `type.en-title-weight` | number | `500` | `{weight.medium}` |
+| `type.en-title-mobile` | dimension | `24px` | `{font-size.24}` |
+| `type.ar-title-size` | dimension | `24px` | `{font-size.24}` |
+| `type.ar-title-line` | number | `1.50` | — |
+| `type.ar-title-weight` | number | `700` | `{weight.bold}` |
+| `type.ar-title-mobile` | dimension | `24px` | `{font-size.24}` |
+| `type.en-body-size` | dimension | `16px` | `{font-size.16}` |
+| `type.en-body-line` | number | `1.60` | — |
+| `type.en-body-weight` | number | `400` | `{weight.regular}` |
+| `type.en-body-mobile` | dimension | `16px` | `{font-size.16}` |
+| `type.ar-body-size` | dimension | `16px` | `{font-size.16}` |
+| `type.ar-body-line` | number | `1.80` | — |
+| `type.ar-body-weight` | number | `400` | `{weight.regular}` |
+| `type.ar-body-mobile` | dimension | `16px` | `{font-size.16}` |
+| `type.en-label-size` | dimension | `14px` | `{font-size.14}` |
+| `type.en-label-line` | number | `1.45` | — |
+| `type.en-label-weight` | number | `500` | `{weight.medium}` |
+| `type.en-label-mobile` | dimension | `14px` | `{font-size.14}` |
+| `type.ar-label-size` | dimension | `14px` | `{font-size.14}` |
+| `type.ar-label-line` | number | `1.60` | — |
+| `type.ar-label-weight` | number | `400` | `{weight.regular}` |
+| `type.ar-label-mobile` | dimension | `14px` | `{font-size.14}` |
+| `type.en-caption-size` | dimension | `12px` | `{font-size.12}` |
+| `type.en-caption-line` | number | `1.50` | — |
+| `type.en-caption-weight` | number | `400` | `{weight.regular}` |
+| `type.en-caption-mobile` | dimension | `12px` | `{font-size.12}` |
+| `type.ar-caption-size` | dimension | `12px` | `{font-size.12}` |
+| `type.ar-caption-line` | number | `1.70` | — |
+| `type.ar-caption-weight` | number | `400` | `{weight.regular}` |
+| `type.ar-caption-mobile` | dimension | `12px` | `{font-size.12}` |
+| `type.en-immersive-weight` | number | `400` | `{weight.regular}` |
+| `type.ar-immersive-weight` | number | `400` | `{weight.regular}` |
+| `type.en-immersive-line` | number | `1.05` | — |
+| `type.ar-immersive-line` | number | `1.21` | — |
+| `type.en-immersive-tracking` | dimension | `-.04em` | `{tracking.display}` |
+| `type.ar-immersive-tracking` | dimension | `0em` | `{tracking.body}` |
+
+### Font families
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `font.en` | fontFamily | `"IBM Plex Sans", sans-serif` | — |
+| `font.ar` | fontFamily | `"Almarai", sans-serif` | — |
+| `font.mono` | fontFamily | `ui-monospace, "SFMono-Regular", Consolas, monospace` | — |
+| `font.icon` | fontFamily | `Lucide` | — |
+
+### Type sizes
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `font-size.12` | dimension | `12px` | — |
+| `font-size.13` | dimension | `13px` | — |
+| `font-size.14` | dimension | `14px` | — |
+| `font-size.15` | dimension | `15px` | — |
+| `font-size.16` | dimension | `16px` | — |
+| `font-size.17` | dimension | `17px` | — |
+| `font-size.18` | dimension | `18px` | — |
+| `font-size.19` | dimension | `19px` | — |
+| `font-size.20` | dimension | `20px` | — |
+| `font-size.22` | dimension | `22px` | — |
+| `font-size.24` | dimension | `24px` | — |
+| `font-size.26` | dimension | `26px` | — |
+| `font-size.27` | dimension | `27px` | — |
+| `font-size.30` | dimension | `30px` | — |
+| `font-size.32` | dimension | `32px` | — |
+| `font-size.36` | dimension | `36px` | — |
+| `font-size.40` | dimension | `40px` | — |
+| `font-size.42` | dimension | `42px` | — |
+| `font-size.44` | dimension | `44px` | — |
+| `font-size.56` | dimension | `56px` | — |
+| `font-size.64` | dimension | `64px` | — |
+
+### Weight
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `weight.regular` | number | `400` | — |
+| `weight.medium` | number | `500` | — |
+| `weight.bold` | number | `700` | — |
+| `weight.book` | number | `400` | — |
+
+### Line heights
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `leading.tight` | number | `1.1` | — |
+| `leading.text` | number | `1.5` | — |
+| `leading.table` | number | `1.3` | — |
+
+### Letter spacing
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `tracking.title` | dimension | `-.03em` | — |
+| `tracking.label` | dimension | `-.02em` | — |
+| `tracking.brand` | dimension | `-.035em` | — |
+| `tracking.display` | dimension | `-.04em` | — |
+| `tracking.counter` | dimension | `.05em` | — |
+| `tracking.body` | dimension | `0em` | — |
+
+### Color
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `color.signal-ice` | color | `#B2E8FF` | — |
+| `color.electric-cyan` | color | `#4CB8E5` | — |
+| `color.deep-blue` | color | `#001962` | — |
+| `color.midnight` | color | `#010432` | — |
+| `color.black` | color | `#000000` | — |
+| `color.white` | color | `#FFFFFF` | — |
+| `color.slate-600` | color | `#5d6273` | — |
+| `color.slate-100` | color | `#e5e6ea` | — |
+| `color.mist` | color | `#f5f6f8` | — |
+| `color.frost` | color | `#fafbfc` | — |
+| `color.midnight-4` | color | `#01043209` | — |
+| `color.sky-50` | color | `#f5faff` | — |
+| `color.sky-100` | color | `#e7f5ff` | — |
+| `color.sky-200` | color | `#dff3ff` | — |
+| `color.slate-200` | color | `#dedfe6` | — |
+| `color.slate-300` | color | `#cdd1dc` | — |
+| `color.slate-400` | color | `#b4b9c6` | — |
+| `color.slate-500` | color | `#808899` | — |
+| `color.slate-700` | color | `#45495e` | — |
+| `color.blue-50` | color | `#e8edf6` | — |
+| `color.blue-100` | color | `#e7eefb` | — |
+| `color.blue-200` | color | `#e5efff` | — |
+| `color.blue-300` | color | `#cbdaf2` | — |
+| `color.blue-500` | color | `#3778cf` | — |
+| `color.blue-600` | color | `#1258a7` | — |
+| `color.blue-700` | color | `#1850a3` | — |
+| `color.blue-800` | color | `#182f78` | — |
+| `color.green-700` | color | `#166446` | — |
+| `color.red-600` | color | `#bc283a` | — |
+| `color.red-700` | color | `#a72035` | — |
+| `color.amber-100` | color | `#fff0d5` | — |
+| `color.silver-100` | color | `#f7f8fa` | — |
+| `color.silver-200` | color | `#dce0e8` | — |
+| `color.silver-300` | color | `#dadce3` | — |
+| `color.silver-400` | color | `#aebbd0` | — |
+| `color.silver-500` | color | `#9dafc8` | — |
+| `color.cloud-100` | color | `#f0f2f6` | — |
+| `color.cloud-200` | color | `#e3f2ff` | — |
+| `color.cloud-300` | color | `#01043212` | — |
+| `color.cloud-400` | color | `#01043255` | — |
+| `color.white-96` | color | `#fffffff5` | — |
+| `color.white-44` | color | `#ffffff70` | — |
+| `color.white-9` | color | `#ffffff16` | — |
+| `color.white-50` | color | `#ffffff80` | — |
+| `color.white-22` | color | `#ffffff38` | — |
+
+### Gradient
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `gradient.afterlight` | gradient | `linear-gradient(110deg,#010432,#B2E8FF)` | `linear-gradient(110deg,{color.midnight},{color.signal-ice})` |
+| `gradient.signal` | gradient | `linear-gradient(110deg,#010432,#4CB8E5)` | `linear-gradient(110deg,{color.midnight},{color.electric-cyan})` |
+| `gradient.emergence` | gradient | `linear-gradient(90deg,#000000 5%,#010432 48%,#B2E8FF 100%)` | `linear-gradient(90deg,{color.black} 5%,{color.midnight} 48%,{color.signal-ice} 100%)` |
+| `gradient.feature` | gradient | `linear-gradient(140deg,#fafbfc,#e7f5ff)` | `linear-gradient(140deg,{color.frost},{color.sky-100})` |
+| `gradient.plan` | gradient | `linear-gradient(#ffffffde,transparent 55%,#010432db)` | — |
+| `gradient.glass` | gradient | `linear-gradient(180deg,#0104321c,#01043238 65%,#01043285)` | — |
+| `gradient.brand` | gradient | `linear-gradient(95deg,#010432fa,#001962ee 38%,#00196240)` | — |
+| `gradient.brand-mobile` | gradient | `linear-gradient(#010432f2,#001962b8)` | — |
+| `gradient.stage` | gradient | `linear-gradient(transparent 65%,rgba(0,0,12,.62) 87%,rgba(0,0,12,.72) 100%)` | — |
+| `gradient.art-light` | gradient | `radial-gradient(ellipse 95% 90% at 15% 10%,#ffffffeb 0%,#ffffffc7 44%,transparent 86%)` | — |
+| `gradient.art-dark` | gradient | `radial-gradient(ellipse 90% 80% at 12% 8%,#0104329e,transparent 80%)` | — |
+
+### Background
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `background.midnight-arc` | asset | `url("assets/backgrounds/agenty-midnight-arc.png")` | — |
+| `background.ice-arc` | asset | `url("assets/backgrounds/agenty-ice-arc.png")` | — |
+| `background.cobalt-arc` | asset | `url("assets/backgrounds/agenty-cobalt-arc.png")` | — |
+| `background.blue-hour-arc` | asset | `url("assets/backgrounds/agenty-blue-hour-arc.png")` | — |
+| `background.silver-arc` | asset | `url("assets/backgrounds/agenty-silver-arc.png")` | — |
+| `background.daylight-paper` | asset | `url("assets/backgrounds/agenty-daylight-paper.png")` | — |
+| `background.midnight-horizon` | asset | `url("assets/backgrounds/agenty-midnight-horizon.png")` | — |
+| `background.signal-prism` | asset | `url("assets/signal-prism.jpg")` | — |
+| `background.signal` | asset | `url("assets/signal.jpg")` | — |
+| `background.signal-amber` | asset | `url("assets/signal-amber.jpg")` | — |
+| `background.signal-coral` | asset | `url("assets/signal-coral.jpg")` | — |
+| `background.signal-rose` | asset | `url("assets/signal-rose.jpg")` | — |
+| `background.signal-sand` | asset | `url("assets/signal-sand.jpg")` | — |
+
+### Glass orb palettes
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `orb.signal.shadow` | color | `#001962` | `{color.deep-blue}` |
+| `orb.signal.body` | color | `#0875dc` | — |
+| `orb.signal.light` | color | `#a8edff` | — |
+| `orb.signal.reflection` | color | `#299de5` | — |
+| `orb.signal.angle` | number | `.25` | — |
+| `orb.prism.shadow` | color | `#030941` | — |
+| `orb.prism.body` | color | `#1645ff` | — |
+| `orb.prism.light` | color | `#ffbd68` | — |
+| `orb.prism.reflection` | color | `#5bbaff` | — |
+| `orb.prism.angle` | number | `.08` | — |
+| `orb.amber.shadow` | color | `#271333` | — |
+| `orb.amber.body` | color | `#f78b06` | — |
+| `orb.amber.light` | color | `#fff0a5` | — |
+| `orb.amber.reflection` | color | `#c27628` | — |
+| `orb.amber.angle` | number | `-.94` | — |
+| `orb.coral.shadow` | color | `#391134` | — |
+| `orb.coral.body` | color | `#fa4629` | — |
+| `orb.coral.light` | color | `#ffbca1` | — |
+| `orb.coral.reflection` | color | `#f55b54` | — |
+| `orb.coral.angle` | number | `.60` | — |
+| `orb.rose.shadow` | color | `#390d45` | — |
+| `orb.rose.body` | color | `#ed3172` | — |
+| `orb.rose.light` | color | `#ffd0cf` | — |
+| `orb.rose.reflection` | color | `#c44987` | — |
+| `orb.rose.angle` | number | `-.36` | — |
+| `orb.sand.shadow` | color | `#291c32` | — |
+| `orb.sand.body` | color | `#bb865d` | — |
+| `orb.sand.light` | color | `#ffebc8` | — |
+| `orb.sand.reflection` | color | `#af927d` | — |
+| `orb.sand.angle` | number | `-.09` | — |
+
+### Logo
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `logo.lockup-min` | dimension | `130px` | — |
+| `logo.wordmark-min` | dimension | `96px` | — |
+| `logo.symbol-min` | dimension | `16px` | — |
+| `logo.navigation` | dimension | `22px` | `{size.22}` |
+| `logo.clear-space` | number | `0.25` | — |
+| `logo.brand-lockup-light` | asset | `url("assets/logo/agenty-brand-lockup-light.svg")` | — |
+| `logo.brand-lockup-dark` | asset | `url("assets/logo/agenty-brand-lockup-dark.svg")` | — |
+| `logo.wordmark-light` | asset | `url("assets/logo/agenty-wordmark-light.svg")` | — |
+| `logo.wordmark-dark` | asset | `url("assets/logo/agenty-wordmark-dark.svg")` | — |
+| `logo.symbol-light` | asset | `url("assets/logo/agenty-symbol-light.svg")` | — |
+| `logo.symbol-dark` | asset | `url("assets/logo/agenty-symbol-dark.svg")` | — |
+
+### Icon
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `icon.stroke` | number | `1.8` | — |
+| `icon.strong-stroke` | number | `2.2` | — |
+| `icon.heavy-stroke` | number | `2.6` | — |
+| `icon.medium-stroke` | number | `2` | — |
+| `icon.feature-stroke` | number | `1.7` | — |
+| `icon.small` | dimension | `14px` | `{size.14}` |
+| `icon.inline` | dimension | `16px` | `{size.16}` |
+| `icon.default` | dimension | `18px` | `{size.18}` |
+| `icon.control` | dimension | `20px` | `{size.20}` |
+| `icon.feature` | dimension | `26px` | `{size.26}` |
+
+### Motion
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `motion.duration` | duration | `160ms` | — |
+| `motion.ease` | css | `cubic-bezier(.22,1,.36,1)` | — |
+| `motion.appear` | duration | `300ms` | — |
+| `motion.spinner` | duration | `850ms` | — |
+| `motion.lift` | dimension | `-3px` | — |
+| `motion.hover` | dimension | `-1px` | — |
+| `motion.offset` | dimension | `5px` | — |
+| `motion.enter-ease` | css | `ease` | — |
+| `motion.spin-ease` | css | `linear` | — |
+
+### Shadow
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `shadow.button` | shadow | `0 2px 3px #01043209` | `0 2px 3px {color.midnight-4}` |
+| `shadow.raised` | shadow | `0 14px 38px #00196221,0 2px 5px #0019620a` | — |
+| `shadow.selection` | shadow | `0 1px 4px #01043220` | — |
+| `shadow.panel` | shadow | `0 3px 12px #01043209` | `0 3px 12px {color.midnight-4}` |
+| `shadow.rail` | shadow | `0 15px 25px #01043212` | `0 15px 25px {color.cloud-300}` |
+| `shadow.icon` | shadow | `0 3px 9px #0019620b,0 1px 2px #00196210` | — |
+| `shadow.lift` | shadow | `0 8px 24px #0019621c` | — |
+
+### Spacing
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `space.1` | dimension | `1px` | — |
+| `space.2` | dimension | `2px` | — |
+| `space.3` | dimension | `3px` | — |
+| `space.4` | dimension | `4px` | — |
+| `space.5` | dimension | `5px` | — |
+| `space.6` | dimension | `6px` | — |
+| `space.7` | dimension | `7px` | — |
+| `space.8` | dimension | `8px` | — |
+| `space.9` | dimension | `9px` | — |
+| `space.10` | dimension | `10px` | — |
+| `space.11` | dimension | `11px` | — |
+| `space.12` | dimension | `12px` | — |
+| `space.13` | dimension | `13px` | — |
+| `space.14` | dimension | `14px` | — |
+| `space.15` | dimension | `15px` | — |
+| `space.16` | dimension | `16px` | — |
+| `space.17` | dimension | `17px` | — |
+| `space.18` | dimension | `18px` | — |
+| `space.20` | dimension | `20px` | — |
+| `space.21` | dimension | `21px` | — |
+| `space.22` | dimension | `22px` | — |
+| `space.23` | dimension | `23px` | — |
+| `space.24` | dimension | `24px` | — |
+| `space.26` | dimension | `26px` | — |
+| `space.28` | dimension | `28px` | — |
+| `space.30` | dimension | `30px` | — |
+| `space.32` | dimension | `32px` | — |
+| `space.34` | dimension | `34px` | — |
+| `space.36` | dimension | `36px` | — |
+| `space.38` | dimension | `38px` | — |
+| `space.40` | dimension | `40px` | — |
+| `space.42` | dimension | `42px` | — |
+| `space.44` | dimension | `44px` | — |
+| `space.48` | dimension | `48px` | — |
+| `space.54` | dimension | `54px` | — |
+| `space.56` | dimension | `56px` | — |
+| `space.64` | dimension | `64px` | — |
+| `space.72` | dimension | `72px` | — |
+| `space.76` | dimension | `76px` | — |
+| `space.84` | dimension | `84px` | — |
+| `space.88` | dimension | `88px` | — |
+| `space.90` | dimension | `90px` | — |
+| `space.96` | dimension | `96px` | — |
+| `space.98` | dimension | `98px` | — |
+| `space.110` | dimension | `110px` | — |
+
+### Radius
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `radius.card` | dimension | `12px` | — |
+| `radius.pill` | dimension | `999px` | — |
+| `radius.circle` | dimension | `50%` | — |
+| `radius.4` | dimension | `4px` | — |
+| `radius.9` | dimension | `9px` | — |
+| `radius.13` | dimension | `13px` | — |
+| `radius.15` | dimension | `15px` | — |
+| `radius.16` | dimension | `16px` | — |
+| `radius.17` | dimension | `17px` | — |
+| `radius.18` | dimension | `18px` | — |
+| `radius.20` | dimension | `20px` | — |
+| `radius.24` | dimension | `24px` | — |
+| `radius.32` | dimension | `32px` | — |
+
+### Dimensions
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `size.1` | dimension | `1px` | — |
+| `size.2` | dimension | `2px` | — |
+| `size.3` | dimension | `3px` | — |
+| `size.4` | dimension | `4px` | — |
+| `size.6` | dimension | `6px` | — |
+| `size.8` | dimension | `8px` | — |
+| `size.9` | dimension | `9px` | — |
+| `size.10` | dimension | `10px` | — |
+| `size.12` | dimension | `12px` | — |
+| `size.13` | dimension | `13px` | — |
+| `size.14` | dimension | `14px` | — |
+| `size.16` | dimension | `16px` | — |
+| `size.18` | dimension | `18px` | — |
+| `size.19` | dimension | `19px` | — |
+| `size.20` | dimension | `20px` | — |
+| `size.22` | dimension | `22px` | — |
+| `size.24` | dimension | `24px` | — |
+| `size.26` | dimension | `26px` | — |
+| `size.28` | dimension | `28px` | — |
+| `size.30` | dimension | `30px` | — |
+| `size.32` | dimension | `32px` | — |
+| `size.34` | dimension | `34px` | — |
+| `size.36` | dimension | `36px` | — |
+| `size.38` | dimension | `38px` | — |
+| `size.40` | dimension | `40px` | — |
+| `size.42` | dimension | `42px` | — |
+| `size.44` | dimension | `44px` | — |
+| `size.48` | dimension | `48px` | — |
+| `size.54` | dimension | `54px` | — |
+| `size.56` | dimension | `56px` | — |
+| `size.62` | dimension | `62px` | — |
+| `size.80` | dimension | `80px` | — |
+| `size.82` | dimension | `82px` | — |
+| `size.90` | dimension | `90px` | — |
+| `size.100` | dimension | `100px` | — |
+| `size.112` | dimension | `112px` | — |
+| `size.124` | dimension | `124px` | — |
+| `size.126` | dimension | `126px` | — |
+| `size.130` | dimension | `130px` | — |
+| `size.140` | dimension | `140px` | — |
+| `size.144` | dimension | `144px` | — |
+| `size.150` | dimension | `150px` | — |
+| `size.156` | dimension | `156px` | — |
+| `size.170` | dimension | `170px` | — |
+| `size.220` | dimension | `220px` | — |
+| `size.225` | dimension | `225px` | — |
+| `size.270` | dimension | `270px` | — |
+| `size.310` | dimension | `310px` | — |
+| `size.400` | dimension | `400px` | — |
+| `size.420` | dimension | `420px` | — |
+| `size.440` | dimension | `440px` | — |
+| `size.460` | dimension | `460px` | — |
+| `size.560` | dimension | `560px` | — |
+| `size.570` | dimension | `570px` | — |
+| `size.600` | dimension | `600px` | — |
+| `size.660` | dimension | `660px` | — |
+| `size.740` | dimension | `740px` | — |
+| `size.760` | dimension | `760px` | — |
+
+## Approved signature
+
+Dark artwork for a light surface. Scale the complete SVG proportionally.
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 114" width="478" height="114" fill="#080313">
+  <title>Agenty</title>
+  <g transform="translate(0 1.35) scale(0.94)">  <path  fill-rule="evenodd" transform="translate(0 4.5) scale(0.614285714)" d="M70 0C108 0 140 17 140 35C140 42 136 48 130 53C118 42 96 34 70 34Z M70 34C33 34 0 50 0 68C0 75 4 81 10 86C23 73 45 67 70 67Z M130 53C136 58 140 64 140 71C140 90 108 107 70 107L70 74C97 74 119 66 130 53Z M10 86C22 99 45 107 70 107L70 140C32 140 0 123 0 104C0 97 4 91 10 86Z"/></g>
+  <g transform="translate(100.84 86)"><path transform="translate(0 0) scale(0.12034383954154727 -0.12034383954154727)" d="M638 0H520L459 189H198L136 0H22L260 698H401ZM431 286 362 493 330 594H325L293 493L224 286Z"/><path transform="translate(75.4269340974212 0) scale(0.12034383954154727 -0.12034383954154727)" d="M514 520V23Q514 -86 452.0 -149.0Q390 -212 273 -212Q204 -212 156.5 -191.5Q109 -171 79 -139L140 -68Q165 -94 198.0 -108.0Q231 -122 272 -122Q337 -122 371.0 -86.5Q405 -51 405 15V92H400Q382 46 344.0 20.0Q306 -6 254 -6Q189 -6 142.5 26.0Q96 58 71.5 118.5Q47 179 47 263Q47 347 71.5 407.5Q96 468 142.5 500.0Q189 532 254 532Q306 532 345.0 506.5Q384 481 400 434H405V520ZM288 86Q321 86 347.5 97.0Q374 108 389.5 129.0Q405 150 405 180V350Q405 377 389.5 397.0Q374 417 347.5 428.0Q321 439 288 439Q232 439 197.0 401.5Q162 364 162 304V222Q162 162 197.0 124.0Q232 86 288 86Z"/><path transform="translate(142.67048710601716 0) scale(0.12034383954154727 -0.12034383954154727)" d="M283 -12Q209 -12 155.0 21.5Q101 55 71.5 116.0Q42 177 42 260Q42 343 71.0 403.5Q100 464 153.0 498.0Q206 532 280 532Q357 532 408.5 497.5Q460 463 486.0 404.0Q512 345 512 273V232H156V215Q156 155 191.5 116.5Q227 78 293 78Q341 78 374.0 99.0Q407 120 429 156L494 93Q464 46 409.5 17.0Q355 -12 283 -12ZM282 447Q244 447 215.5 429.5Q187 412 171.5 381.5Q156 351 156 311V304H398V314Q398 354 384.0 384.0Q370 414 344.0 430.5Q318 447 282 447Z"/><path transform="translate(205.46131805157592 0) scale(0.12034383954154727 -0.12034383954154727)" d="M187 0H78V520H187V434H192Q209 476 243.5 504.0Q278 532 338 532Q418 532 462.5 479.0Q507 426 507 330V0H398V317Q398 378 374.5 408.5Q351 439 300 439Q271 439 245.5 429.5Q220 420 203.5 400.0Q187 380 187 350Z"/><path transform="translate(271.26074498567334 0) scale(0.12034383954154727 -0.12034383954154727)" d="M317 0H222Q166 0 136.5 30.5Q107 61 107 114V431H26V520H70Q97 520 107.5 532.0Q118 544 118 571V662H216V520H325V431H216V89H317Z"/><path transform="translate(311.1862464183381 0) scale(0.12034383954154727 -0.12034383954154727)" d="M293 214 397 520H502L283 -103Q271 -138 254.5 -159.5Q238 -181 212.5 -190.5Q187 -200 146 -200H83V-111H171L201 -23L12 520H121L225 214L255 101H260Z"/></g>
+</svg>
+```
