@@ -174,12 +174,13 @@ function createStage(){
  return {scene,camera,update,setTitle};
 }
 // Render the loaded typeface once per word. Units match the orthographic camera.
-function wordTexture(canvas,word,ar,size,side){
+function wordTexture(canvas,word,ar,type,side){
+ const {size,family,weight,spacing}=type;
  const em=368,ctx=canvas.getContext('2d');
  if(!ctx||!ctx.measureText||!side||!size)return null;
  function setup(){
-   ctx.font=(ar?'500 ':'400 ')+em+'px '+(ar?'"Tajawal"':'"IBM Plex Sans"')+', sans-serif';
-   if('letterSpacing' in ctx)ctx.letterSpacing=ar?'0px':(-.059*em)+'px';
+   ctx.font=weight+' '+em+'px '+family;
+   if('letterSpacing' in ctx)ctx.letterSpacing=(spacing/size*em)+'px';
    ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.direction=ar?'rtl':'ltr';
  }
  setup();

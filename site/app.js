@@ -59,12 +59,12 @@
   function sizeArt(){
     if(!art)return;
     side=models[0].offsetWidth;
-    const sizes=titles.map(el=>parseFloat(getComputedStyle(el).fontSize));
-    const key=[side,ar,...sizes,window.devicePixelRatio].join('-');
+    const types=titles.map(el=>{const c=getComputedStyle(el);return {size:parseFloat(c.fontSize),family:c.fontFamily,weight:c.fontWeight,spacing:parseFloat(c.letterSpacing)||0}});
+    const key=[side,ar,...types.flatMap(t=>[t.size,t.family,t.weight,t.spacing]),window.devicePixelRatio].join('-');
     if(key===metricsKey)return;
     releaseType();
     masks=titles.map((el,i)=>AgentyArt.wordTexture(document.createElement('canvas'),
-      ar?el.textContent:el.textContent.toUpperCase(),ar,sizes[i],side));
+      ar?el.textContent:el.textContent.toUpperCase(),ar,types[i],side));
     if(masks.some(m=>!m))throw Error('Title texture unavailable');
     metricsKey=key;
     // Bound the pixel count for each surface, even on a 3x phone or a 4K screen.

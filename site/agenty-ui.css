@@ -11,17 +11,17 @@
   color:var(--muted);line-height:var(--ag-leading-text);font-weight:var(--ag-weight-regular);margin:0 0 var(--ag-space-16)
 }
 .statement,.quote{
-  font-weight:var(--ag-weight-regular);font-size:clamp(var(--ag-type-en-heading-mobile),3.55vw,var(--ag-size-48));letter-spacing:var(--ag-tracking-title);line-height:var(--ag-leading-tight);text-wrap:balance
+  font-weight:var(--ag-type-en-heading-weight);font-size:clamp(var(--ag-type-en-heading-mobile),3.55vw,var(--ag-type-en-heading-size));letter-spacing:var(--ag-tracking-title);line-height:var(--ag-type-en-heading-line);text-wrap:balance
 }
-.statement:lang(ar),.quote:lang(ar){line-height:1.32;font-weight:500}
+.statement:lang(ar),.quote:lang(ar){line-height:var(--ag-type-ar-heading-line);font-weight:var(--ag-type-ar-heading-weight)}
 .eyebrow:lang(ar){font-size:16px}
 .demo-top{margin-inline:var(--edge);flex:none;max-width:calc(100% - var(--edge)*2)}
 
-.deck h3,#form-title{font-size:var(--ag-type-en-title-size);font-weight:500;line-height:1.18;letter-spacing:-.025em}
+.deck h3,#form-title{font-size:var(--ag-type-en-title-size);font-weight:var(--ag-type-en-title-weight);line-height:var(--ag-type-en-title-line);letter-spacing:var(--ag-tracking-label)}
 .deck h3{font-size:var(--ag-deck-title);font-weight:var(--ag-weight-medium);letter-spacing:var(--ag-tracking-label)}
-.deck p{color:var(--muted);font-size:var(--ag-type-en-body-size);margin-block:var(--ag-space-12) var(--ag-space-16);line-height:var(--ag-leading-text);text-wrap:pretty}
-.deck h3:lang(ar),#form-title:lang(ar){line-height:1.4}
-.deck p:lang(ar),.answer:lang(ar),.about-copy:lang(ar){line-height:1.65}
+.deck p{color:var(--muted);font-size:var(--ag-type-en-body-size);margin-block:var(--ag-space-12) var(--ag-space-16);line-height:var(--ag-type-en-body-line);letter-spacing:var(--ag-tracking-body);text-wrap:pretty}
+.deck h3:lang(ar),#form-title:lang(ar){line-height:var(--ag-type-ar-title-line);font-weight:var(--ag-type-ar-title-weight)}
+.deck p:lang(ar),.answer:lang(ar),.about-copy:lang(ar){line-height:var(--ag-type-ar-body-line)}
 /* The two-column entries share one baseline and collapse in reading order. */
 .section{
   display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);
