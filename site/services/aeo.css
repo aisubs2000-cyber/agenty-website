@@ -19,7 +19,6 @@ nav{gap:30px;font-size:var(--ag-type-en-label-size)}
 nav a:hover,.foot a:hover,.foot button:hover{color:#1363ad}
 .pill{width:fit-content;justify-content:center;border-radius:var(--ag-radius-pill);background:var(--ink);color:white;gap:10px;padding:0 21px;height:46px;font-weight:var(--ag-type-en-label-weight);font-size:var(--ag-type-en-label-size)}
 .bar .book{margin-left:auto;height:42px}
-.pill:hover{transform:translateY(-2px);background:var(--navy)}
 #menu{display:none}
 .hero{padding-top:clamp(40px,4vw,66px)}
 .eyebrow{gap:9px;font-size:15px;margin-bottom:16px;color:var(--gray)}
@@ -93,8 +92,6 @@ details{border-top:1px solid var(--line);padding:22px 0}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:19px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:'+'}
-details[open] summary:after{content:'−'}
 details p{font-size:16px;margin-top:10px}
 @media(max-width:620px){
 #examples{border-radius:20px;gap:20px}

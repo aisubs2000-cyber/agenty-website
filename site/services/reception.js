@@ -31,66 +31,49 @@ const voices=[
  ['Majed','Emirati','amber','مرحبا الساع، وياك ماجد من إيجنتي. تبغي تحجز موعد للعرض التجريبي؟ أي يوم يناسبك؟'],
  ['Jake','American','prism','Hi, this is Jake from Agenty. Would you like to book a demo? What day works for you?']
 ]
-const player=$('#sample'),toggle=$('#audio-toggle'),seek=$('#seek'),speed=$('#rate')
-const bars=Array.from({length:84},(_,i)=>{
- const bar=document.createElement('b')
- bar.style.height=(5+31*Math.abs(Math.sin(i*.75)*Math.sin(i*.17)))+'px'
- $('.timeline').append(bar)
- return bar
-})
-function progress(){
- const fraction=player.duration?player.currentTime/player.duration:0
- seek.value=1000*fraction
- bars.forEach((bar,i)=>bar.classList.toggle('past',i/bars.length<fraction))
- $('#clock').textContent='0:'+String(Math.ceil((player.duration||0)-player.currentTime)).padStart(2,'0')
-}
+const player=$('#sample')
 const voiceFile=(name,step=0)=>'assets/voices/'+name.toLowerCase()+(step||'')+'.mp3?v=agent-tee-1'
-let sampleTimer, greetingTimer
-function cancelSample(){
- clearTimeout(sampleTimer)
- if(sampleTimer)player.onpause()
- sampleTimer=null
- player.pause()
+let greetingTimer,selected=0
+// Short-term energy in 192 time windows from the original MP3s, scaled to 0–35.
+const recordings={
+ Salim:{duration:4.8,peaks:'0018lwshejquruwk978dgc544434hrutprtqg9bikjwywxsuxrqqqomjjosjcfqsmb7799eec7321111114hulnvicssgcadksngjsvxwvrossjfelwtqpkqtnlcbmj8547dojccjghpstofekibceeqwroqyyvsnnnlkkifaa8322352113211100000000'},
+ Arwa:{duration:7.52,peaks:'000000000000000000000003iuustwtspivr81221111114pyxtpf9oumsrwxywyzzywl9nwuljwwsd219jrqk920000003itsf6kqorjqqnwtbcokfisphiurqrrmnktyyraqwljussrimuwwk400001014lvrnsrqqttrrrrpqm8atpoob211000000000'},
+ Majed:{duration:5.92,peaks:'alrvskggkqmpwuib9bouvurlgb779ensuwxyuk9aiqtuutnglqhhnssqmghmojhputqj87gjgb73111115lvriikowxob8oulgjhgrxrmpuwyytnlqslgkpommloqlhcilc46joielnosqieijgc7211129pxzyyzzzyuuvxuvxyvlb8ccgf724211100000'},
+ Jake:{duration:4.32,peaks:'37juyzxvrkddmoieeeiljfb635dnxxvqg95657bjikhjknqpgaacghgc636a9fhfdb94211111111111211128kqpjkuxrsyyunb55eokgerwpb6bojfddnstttusrokgda7421112225eqtm834jwxxwqnostoc57a9876ahhfghffb8632212221000000'}
 }
-function playSample(){sampleTimer=null;player.play().catch(e=>{if(e.name!=='AbortError')toggle.textContent='Try again'})}
-let selected=0
+const transport=AgentyVoice.mount($('.ag-player'),player,{
+ useIds:true,
+ onPlaying:playing=>document.querySelectorAll('#choices ag-orb').forEach((orb,i)=>orb.toggleAttribute('active',i===selected&&playing))
+})
 function selectVoice(i){
- cancelSample()
  selected=i
- const [name,dialect,art,script]=voices[i]
+ const [name,dialect,art]=voices[i]
  $('#choices').querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
  $('.ai-call ag-orb').setAttribute('tone',art)
- $('#spoken').textContent=script
- $('#spoken').dir=i===3?'ltr':'rtl'
- $('#spoken').lang=i===3?'en':'ar'
+ $('.transcript').querySelectorAll('p').forEach((p,j)=>p.id=i===j?'spoken':'')
  $('#dialect').textContent=dialect+(i===3?' English':' Arabic')
- player.src=voiceFile(name)
- player.defaultPlaybackRate=player.playbackRate=Number(speed.value)
- progress()
+ transport.load(recordings[name],voiceFile(name))
 }
-voices.forEach(([name,dialect,art],i)=>{
+voices.forEach(([name,dialect,art,script],i)=>{
+ // Stack the transcripts so a change of language never moves the controls.
+ const p=document.createElement('p')
+ p.lang=i===3?'en':'ar'
+ p.dir=i===3?'ltr':'rtl'
+ p.textContent=script
+ $('.transcript').append(p)
  const b=document.createElement('button')
  b.innerHTML='<ag-orb tone="'+art+'" aria-hidden="true"></ag-orb><span><strong>'+name+'</strong><small>'+dialect+'</small></span>'
  b.onclick=()=>{
+  if(i===selected)return transport.toggle()
   selectVoice(i)
-  toggle.textContent='Cancel'
-  sampleTimer=setTimeout(playSample,800)
+  transport.cue(800)
  }
  b.querySelector('ag-orb').media=player
  $('#choices').append(b)
 })
-player.ontimeupdate=player.onloadedmetadata=progress
-player.onplay=()=>toggle.innerHTML='<svg class="lucide lucide-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>Pause'
-player.onpause=()=>toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>Play voice'
-for(const event of ['playing','pause','ended'])player.addEventListener(event,()=>{
- document.querySelectorAll('#choices ag-orb').forEach((orb,i)=>orb.toggleAttribute('active',i===selected&&!player.paused))
-})
 $('.ai-call').onpointerenter=()=>$('.ai-call ag-orb').setAttribute('active','')
 $('.ai-call').onpointerleave=()=>$('.ai-call ag-orb').removeAttribute('active')
-player.onended=()=>{player.currentTime=0;progress()}
-toggle.onclick=()=>sampleTimer||!player.paused?cancelSample():playSample()
-speed.onchange=()=>player.playbackRate=Number(speed.value)
-seek.oninput=()=>{if(player.duration)player.currentTime=player.duration*seek.value/1000}
+function cancelSample(){transport.cancel()}
 video.onplay=cancelSample
 selectVoice(0)
 const channels=[

@@ -34,14 +34,11 @@
 .section-top{max-width:440px}
 .services{border-bottom:var(--ag-border-default)}
 .services details{border-top:var(--ag-border-default)}
-.services summary{display:flex;align-items:center;justify-content:space-between;gap:var(--ag-space-16);list-style:none;padding:var(--ag-space-22) 0;cursor:pointer;font-size:var(--ag-component-accordion-question);line-height:1.35}
+.services summary{display:flex;align-items:center;justify-content:space-between;gap:var(--ag-space-16);list-style:none;padding:var(--ag-space-22) 0;padding-inline-end:var(--ag-space-32);cursor:pointer;font-size:var(--ag-component-accordion-question);line-height:1.35}
 .services summary::-webkit-details-marker{display:none}
 .services summary:hover{color:var(--blue)}
-.services summary i{width:var(--ag-component-accordion-icon);height:var(--ag-component-accordion-icon);position:relative;flex:none;margin-inline:var(--ag-space-4)}
-.services summary i{background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22lucide%20lucide-plus%22%20aria-hidden%3D%22true%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22/%3E%3Cpath%20d%3D%22M12%205v14%22/%3E%3C/svg%3E") center/contain no-repeat}
-.services details[open] i{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22lucide%20lucide-minus%22%20aria-hidden%3D%22true%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22/%3E%3C/svg%3E") center/contain no-repeat}
 .answer,.about-copy{display:grid;justify-items:start;gap:var(--ag-space-16);color:var(--muted);max-width:62ch}
-.answer{padding-bottom:var(--ag-space-24);font-size:var(--ag-component-accordion-answer);animation:enter .28s var(--ease)}
+.answer{padding-bottom:var(--ag-space-24);font-size:var(--ag-component-accordion-answer);}
 .about-copy{padding-top:var(--ag-space-36);font-size:var(--ag-font-size-18)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;

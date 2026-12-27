@@ -1,6 +1,6 @@
 # Agenty Design System
 
-Version 1.2.0 · 599 tokens · 21 components · 90 preview states · English and Arabic
+Version 1.3.0 · 612 tokens · 21 components · 90 preview states · English and Arabic
 
 Use this reference to build Agenty pages, review designs or brief an AI coding tool. The rules, component specifications, aliases and resolved values are included here. Asset paths identify files in the source kit. The companion HTML contains the artwork, fonts, voice sample and interactive examples.
 
@@ -69,7 +69,9 @@ Set `lang="en" dir="ltr"` and `lang="ar" dir="rtl"` on localized blocks. Use log
 
 Use Lucide on a 24-unit grid with rounded caps and joins. Use 16px for inline actions, 20px for controls and 26px inside a 56px tile for feature cards. Set a text alternative on icon-only buttons and hide decorative glyphs from screen readers.
 
-Controls transition over 160ms with `cubic-bezier(.22,1,.36,1)`. Panels enter over 300ms. Use `border.focus` with a 3px offset, native labels, keyboard access and text feedback in addition to color. Disable nonessential motion when the visitor prefers reduced motion. Start playback on request, pause the previous sample and provide a transcript or captions.
+Controls transition over 160ms with `cubic-bezier(.22,1,.36,1)`. Accordions and contact dialogs open over 380ms and close over 300ms. Animate the measured height, fade the answer and rotate the vertical stroke. Respect reduced motion and reverse from the current height. Use `border.focus` with a 3px offset, native labels, keyboard access and text feedback in addition to color. Disable nonessential motion when the visitor prefers reduced motion. Start playback on request, pause the previous sample and provide a transcript or captions.
+
+Keep the play button, elapsed time, total time and three speed choices in fixed positions. Draw the waveform from the recording. Preview time while dragging, seek once on release and resume only if the sample was playing. Arrow keys move a quarter second. Preserve the selected speed when switching voices.
 
 ### Wave backgrounds and glass orbs
 
@@ -90,12 +92,12 @@ Lead with a short headline and a single sentence above the video. Follow with vo
 
 | Section | Artwork | Interaction |
 | --- | --- | --- |
-| Voice player | Rose at 30% | Keep the background fixed while the visitor changes voices. |
+| Voice player | Rose at 30% | Keep the background and control positions fixed. Use one heading color. |
 | Call example | Signal | Pair a short explanation with a playback CTA. |
 | Capabilities | Sand at 25% | Show one example per card. |
 | Channels | Prism | Pair WhatsApp, phone and web chat icons with labels beside the example. |
 
-Use “Book a demo” in the header and “Call AI receptionist” at the end. Carry the selected voice into the call. Explain speech processing before requesting the microphone and offer tap replies. Use Doha time for the Qatar demo. Make preview status clear before and after a simulated booking.
+Use “Book a demo” in the header and “Call AI receptionist” at the end. Start the booking preview in English and recall the selected Arabic voice when the visitor switches languages. Explain speech processing before requesting the microphone and offer tap replies. Use Doha time for the Qatar demo. Make preview status clear before and after a simulated booking.
 
 ## Implementation
 
@@ -106,8 +108,10 @@ The source kit is available from **Download kit** in the HTML. Load the shared f
 ```html
 <link rel="stylesheet" href="brand-tokens.css">
 <link rel="stylesheet" href="system.css">
+<link rel="stylesheet" href="interactions.css">
 <div id="language"></div>
 <script src="glass.js"></script>
+<script src="interactions.js"></script>
 <script src="components.js"></script>
 <script>
   AgentyUI.mount(document.getElementById('language'), 'language-picker')
@@ -124,9 +128,9 @@ Each entry lists the reusable ID, preview states, related groups and component-s
 
 ### 01 / Voice player · `voice-player`
 
-Pair a short audio sample with its language and transcript. Play, pause or scrub the waveform.
+Use a real waveform and a fixed play button. Drag to preview, release to seek, or use the arrow keys. Offer three playback speeds.
 
-48px play control · 62px avatar · 24px radius
+48px play control · 48px seek area · 0.25 s keyboard steps
 
 **States** · Ready · Playing · Paused · Disabled
 
@@ -139,15 +143,19 @@ Pair a short audio sample with its language and transcript. Play, pause or scrub
 | `component.voice-player.play-size` | dimension | `48px` | `{size.48}` |
 | `component.voice-player.play-icon` | dimension | `22px` | `{size.22}` |
 | `component.voice-player.wave-height` | dimension | `48px` | `{size.48}` |
-| `component.voice-player.wave-gap` | dimension | `2px` | `{space.2}` |
+| `component.voice-player.wave-gap` | dimension | `2.6px` | — |
 | `component.voice-player.wave-fill` | color | `#aebbd0` | `{color.silver-400}` |
 | `component.voice-player.progress` | color | `#001962` | `{semantic.primary}` |
 | `component.voice-player.wave-min` | dimension | `4px` | `{size.4}` |
-| `component.voice-player.wave-range` | dimension | `36px` | `{size.36}` |
+| `component.voice-player.wave-range` | dimension | `34px` | `{size.34}` |
+| `component.voice-player.thumb` | dimension | `14px` | `{size.14}` |
+| `component.voice-player.stroke` | dimension | `2.8px` | — |
+| `component.voice-player.rate-width` | dimension | `48px` | `{size.48}` |
+| `component.voice-player.rate-height` | dimension | `32px` | `{size.32}` |
 
 ### 02 / Buttons · `buttons`
 
-Use a filled pill for the main action and an outlined pill for a second choice. Never add arrows or chevrons to CTAs.
+Use a filled pill for the main action, an outline for a second choice and a white pill on dark artwork. Keep CTA labels free of arrows and chevrons.
 
 44px height · 20px horizontal padding · 160ms transition
 
@@ -178,6 +186,9 @@ Use a filled pill for the main action and an outlined pill for a second choice. 
 | `component.buttons.secondary-hover` | color | `#e8edf6` | `{semantic.action-secondary-hover}` |
 | `component.buttons.secondary-pressed` | color | `#cbdaf2` | `{semantic.action-secondary-pressed}` |
 | `component.buttons.secondary-pressed-border` | color | `#9dafc8` | `{color.silver-500}` |
+| `component.buttons.inverse-fill` | color | `#FFFFFF` | `{color.white}` |
+| `component.buttons.inverse-text` | color | `#010432` | `{color.midnight}` |
+| `component.buttons.inverse-ring` | color | `#ffffff80` | `{color.white-50}` |
 
 ### 03 / Segmented control · `segmented-control`
 
@@ -218,9 +229,9 @@ Introduce one service with a brief outcome and a single action that reveals more
 
 ### 05 / Accordion · `accordion`
 
-Keep answers close to their questions. Use native disclosure controls for keyboard access.
+Let people scan questions, then open an answer with a click, Enter or Space. Reverse smoothly if they change their mind.
 
-17px question · 15px answer · plus and minus states
+380ms open · 300ms close · instant with reduced motion
 
 **States** · Collapsed · Expanded · Focus · Disabled
 
@@ -231,6 +242,9 @@ Keep answers close to their questions. Use native disclosure controls for keyboa
 | `component.accordion.question` | dimension | `17px` | `{font-size.17}` |
 | `component.accordion.answer` | dimension | `15px` | `{font-size.15}` |
 | `component.accordion.icon` | dimension | `20px` | `{icon.control}` |
+| `component.accordion.open` | duration | `380ms` | `{motion.expand}` |
+| `component.accordion.close` | duration | `300ms` | `{motion.collapse}` |
+| `component.accordion.easing` | css | `cubic-bezier(.25,.85,.25,1)` | `{motion.disclosure-ease}` |
 
 ### 06 / Chat composer · `chat-composer`
 
@@ -379,7 +393,7 @@ Move between related examples without changing the surrounding layout.
 
 Keep longer supporting information available without leaving the current view.
 
-Native dialog · Escape to close
+380ms open · 300ms close · Escape to dismiss
 
 **States** · Closed · Open · Focus · Disabled
 
@@ -996,6 +1010,9 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `motion.offset` | dimension | `5px` | — |
 | `motion.enter-ease` | css | `ease` | — |
 | `motion.spin-ease` | css | `linear` | — |
+| `motion.expand` | duration | `380ms` | — |
+| `motion.collapse` | duration | `300ms` | — |
+| `motion.disclosure-ease` | css | `cubic-bezier(.25,.85,.25,1)` | — |
 
 ### Shadow
 

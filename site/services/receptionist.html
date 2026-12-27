@@ -6,9 +6,11 @@
 <title>Receptionist AI | Agenty</title>
 <meta name="description" content="Agenty builds AI receptionists for businesses in Qatar. Answer calls in Arabic and English, manage appointments and pass complex requests to your team.">
 <link rel="icon" href="assets/logo/agenty-symbol-dark.svg">
-<link rel="stylesheet" href="brand-tokens.css?v=almarai-2">
-<link rel="stylesheet" href="reception.css?v=white-call-2">
-<script defer src="glass.js"></script><script defer src="reception.js?v=agent-tee-1"></script>
+<link rel="stylesheet" href="brand-tokens.css?v=linear-3">
+<link rel="stylesheet" href="reception.css?v=linear-3">
+<link rel="stylesheet" href="../interactions.css?v=linear-3">
+<script defer src="../interactions.js?v=linear-3"></script>
+<script defer src="glass.js"></script><script defer src="reception.js?v=linear-3"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -43,14 +45,9 @@
 
 <div class="studio">
 <div id="choices" aria-label="Receptionist voices"></div>
-<div id="spoken" dir="rtl" lang="ar"></div>
-<div class="transport">
-<button id="audio-toggle" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>Play voice</button>
-<div class="timeline"><input type="range" id="seek" aria-label="Voice sample position" min="0" max="1000" value="0"></div>
-<time id="clock">0:00</time>
-<div class="speed"><select aria-label="Playback speed" id="rate"><option value=".8">0.8×</option><option selected value="1">1.0×</option><option value="1.2">1.2×</option></select><svg class="lucide lucide-chevron-down" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
-</div>
-<audio id="sample" preload="metadata"></audio>
+<div class="transcript" aria-live="polite"></div>
+<div class="ag-player"></div>
+<audio id="sample" preload="auto"></audio>
 </div>
 
 </section>
