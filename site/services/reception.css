@@ -140,7 +140,6 @@ p,.hero p{font-size:var(--ag-type-en-body-mobile)}h2{font-size:var(--ag-type-en-
 .channel-scene{padding:28px 6%}
 }
 #inquiry{width:min(94vw,480px);max-width:calc(100vw - 20px);max-height:95dvh;padding:0;text-align:center;background:white;box-shadow:0 22px 72px #01043233;overscroll-behavior:contain}
-#inquiry::before{content:"";position:absolute;inset:0 0 auto;height:208px;background:linear-gradient(#ffffffa8,white),url(assets/signal.jpg) center 48%/cover;pointer-events:none}
 #inquiry [hidden]{display:none}
 .call-top,.call-actions,#answers,.call-meta{display:flex;align-items:center;justify-content:center;gap:10px}
 .call-top{position:relative;padding:16px 18px 0 24px;padding-inline:24px 18px}
@@ -166,7 +165,7 @@ p,.hero p{font-size:var(--ag-type-en-body-mobile)}h2{font-size:var(--ag-type-en-
 }
 #title{outline:none;font-size:21px;letter-spacing:-.025em;font-weight:500}
 #title:lang(ar){letter-spacing:0}
-#mic-state,#notice,#answers small,.call-meta{color:var(--gray);font-size:14px}
+#mic-state,#answers small,.call-meta{color:var(--gray);font-size:14px}
 #mic-state{min-height:22px;margin-top:3px}
 #inquiry[data-state=listening] #mic-state{color:var(--navy);font-weight:600}
 #talk{margin:20px auto;font-size:17px;line-height:1.5;text-wrap:balance;outline:none}
@@ -189,8 +188,6 @@ p,.hero p{font-size:var(--ag-type-en-body-mobile)}h2{font-size:var(--ag-type-en-
 #hang svg{transform:rotate(135deg)}
 #replay svg{width:17px}
 #mic[aria-pressed=true]{background:var(--navy);box-shadow:0 0 0 4px var(--ag-color-signal-ice)}
-#notice{display:block;margin:14px auto 0;font-size:13px;text-wrap:balance}
-#notice:lang(ar){font-size:14px}
 @media(hover:hover){
  #answers button:hover,#language:hover,#inquiry .close:hover,#replay:hover{background:#ebf3ff;border-color:#93b9ef}
  #hang:hover{background:#ffdce1}
@@ -198,7 +195,6 @@ p,.hero p{font-size:var(--ag-type-en-body-mobile)}h2{font-size:var(--ag-type-en-
 @media(max-width:380px),(max-height:670px){
  .call-top{padding:10px 12px 0;gap:6px}
  .call-body{padding:8px 14px 12px}
- #notice{margin-top:10px}
  #answers button{padding:9px 4px}
  #call-avatar{width:60px;height:60px;margin-bottom:6px}
  #talk{margin:12px auto}

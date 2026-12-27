@@ -129,7 +129,7 @@ function endMic(){
 }
 function beginCall(){
  player.pause()
- callVoice=selected
+ callVoice=3 // Start each call in English. The language switch recalls the selected Arabic voice.
  calendar=[1,2].map(offset=>{
   const date=new Date(Date.now()+offset*86400000)
   const format=(locale,opts)=>new Intl.DateTimeFormat(locale,{...opts,timeZone:'Asia/Qatar'}).format(date)
@@ -200,8 +200,6 @@ function renderTurn(n){
  $('#done').textContent=tr('Done','تم')
  $('#hang').hidden=n===2
  mic.hidden=n===2||!Recognition
- $('#notice').textContent=n===2?'':tr('Preview only. No slot is reserved.','للتجربة فقط. لن يُحجز أي موعد.')+(mic.hidden?'':tr(' Your browser may send speech to its recognition service.',' قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام.'))
- $('#notice').hidden=n===2
  const focusTarget=complete?$('#title'):message
  focusTarget.focus({preventScroll:true})
  inquiry.scrollTop=0

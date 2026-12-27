@@ -7,8 +7,8 @@
 <meta name="description" content="Agenty builds AI receptionists for businesses in Qatar. Answer calls in Arabic and English, manage appointments and pass complex requests to your team.">
 <link rel="icon" href="assets/logo/agenty-symbol-dark.svg">
 <link rel="stylesheet" href="brand-tokens.css?v=almarai-2">
-<link rel="stylesheet" href="reception.css?v=voices-2">
-<script defer src="glass.js"></script><script defer src="reception.js?v=confirmation-1"></script>
+<link rel="stylesheet" href="reception.css?v=white-call-2">
+<script defer src="glass.js"></script><script defer src="reception.js?v=white-call-2"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -87,7 +87,7 @@
 <div><strong>Demo</strong><a href="Reception-Agenty-1080p.mp4" data-play="0">Watch demo</a><button class="book">Book a demo</button></div></div>
 <div class="base"><span>© Agenty · Doha, Qatar</span><a href="#top">Back to top <svg class="lucide lucide-arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div></div></footer>
 <dialog id="movie" aria-label="Receptionist AI demo"><button class="close" aria-label="Close video"><svg class="lucide lucide-x" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><video controls playsinline preload="none" poster="poster-1080p.jpg" src="Reception-Agenty-1080p.mp4"><track kind="captions" label="English" srclang="en" src="en.vtt"><track kind="captions" label="العربية" srclang="ar" src="ar.vtt"></video></dialog>
-<dialog id="inquiry" aria-labelledby="call-label" aria-describedby="notice">
+<dialog id="inquiry" aria-labelledby="call-label">
 <div class="call-top">
 <h2 id="call-label"></h2>
 <button id="language"></button>
@@ -102,11 +102,10 @@
 <div id="answers"></div>
 <div class="call-actions">
 <button id="replay"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg></button>
-<button id="mic" class="pill" aria-describedby="notice"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg><span></span></button>
+<button id="mic" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg><span></span></button>
 <button id="hang"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#phone"/></svg></button>
 <button id="done" class="pill" hidden></button>
 </div>
-<small id="notice"></small>
 </div>
 <audio id="prompt"></audio>
 </dialog>
