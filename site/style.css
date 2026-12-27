@@ -64,10 +64,22 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid cur
 }
 .circle svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 @media(hover:hover){.circle:hover{color:white;background:var(--ink);border-color:var(--ink)}}
-.scroll{flex-direction:column;justify-content:center;gap:10px;min-height:46px;padding-inline:8px;font-size:.785rem;text-transform:uppercase;font-weight:500;letter-spacing:.025em}
-.scroll:lang(ar){font-size:1rem}
-.scroll svg{animation:tip 2s ease-in-out infinite}
-@keyframes tip{0%,100%{transform:translateY(-1px)}50%{transform:translateY(4px)}}
+/* A persistent chapter navigation button, identical on touch and desktop. */
+.scroll{
+  position:fixed;z-index:8;left:calc(var(--pad) + env(safe-area-inset-left,0px));
+  bottom:calc(var(--ag-space-24) + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;justify-content:center;gap:var(--ag-space-8);
+  min-height:var(--ag-size-44);padding:var(--ag-space-8) var(--ag-space-16);
+  color:var(--ag-component-buttons-secondary-text);background:var(--ag-component-buttons-secondary-fill);
+  border:1px solid var(--ag-component-buttons-secondary-border);border-radius:var(--ag-radius-pill);
+  box-shadow:var(--ag-shadow-button);font-size:var(--ag-font-size-13);font-weight:500;line-height:1.2;
+  transition:transform .32s var(--ease),background .25s,border-color .25s
+}
+.scroll[hidden]{display:none}
+.scroll svg{flex:none;width:var(--ag-size-20);height:var(--ag-size-20)}
+.scroll:focus-visible{outline:var(--ag-border-focus);outline-offset:var(--ag-semantic-focus-offset)}
+@media(hover:hover){.scroll:hover{background:var(--ag-component-buttons-secondary-hover);transform:translateY(-2px)}}
+.scroll:active{transform:scale(var(--ag-semantic-press-scale));background:var(--ag-component-buttons-secondary-pressed)}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #home{position:relative}
 #stage{position:relative;overflow:hidden}
@@ -98,7 +110,6 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid cur
 .model canvas{width:var(--frame,100%);max-width:none}
 .model.live img{visibility:hidden}
 .etch{position:absolute;z-index:1;top:73%;left:50%;transform:translate(-50%,-50%);font:500 4.15cqw/1 var(--ag-font-en);letter-spacing:.13em;padding-left:.13em;color:rgb(3 23 70/.21);text-shadow:0 1px 1px #ffffff52}
-.scroll{display:none;position:absolute;bottom:max(4svh,20px);left:50%;transform:translateX(-50%);pointer-events:none}
 @media (prefers-reduced-motion:no-preference) and (min-height:430px){
  .motion #home{height:570svh}
  .motion #stage{position:sticky;top:0;height:100svh;perspective:max(1200px,155svh);isolation:isolate}
@@ -106,7 +117,6 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid cur
  .motion .chapter{visibility:hidden}
  .motion .chapter.onstage{will-change:transform,opacity}
  .motion .chapter .copy{transform-style:preserve-3d}
- .motion .scroll{display:flex}
 }
 /* Keep the first and last active cards inside the frame. On phones each
    comes to the center, with identical travel in either reading direction. */
@@ -204,19 +214,16 @@ body:has(dialog[open]),body.menu{overflow:hidden}
  .chapter:not(.opener) p{margin:20px auto 0;max-width:min(86vw,22em)}
  .chapter h1{font-size:clamp(1.5rem,8.44vw,3.65rem);line-height:1.085}
  .opener p{max-width:23em;line-height:1.44;margin-top:20px;text-wrap:pretty}
- .scroll{font-size:.72rem}
- .scroll:lang(ar){font-size:.94rem}
 }
 @media(max-height:600px) and (orientation:landscape){
  :root{--header:60px}
  #bar .pill{min-height:36px;padding-block:7px}
  .chapter{min-height:100svh;padding-block:54px 24px}
- .scroll{bottom:10px;min-height:22px}
+ .scroll{bottom:calc(var(--ag-space-12) + env(safe-area-inset-bottom,0px))}
  .chapter:not(.opener){--size:min(46vw,54svh)}
  .chapter .word{font-size:min(var(--word),24svh)}
 
  .chapter:not(.opener) p{margin-top:8px;max-width:min(86vw,40em)}
- .scroll span{display:none}
  .opener p,.chapter p{font-size:1rem}
  .opener h1{font-size:min(7vw,10svh)}
 }

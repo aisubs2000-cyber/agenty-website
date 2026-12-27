@@ -137,6 +137,7 @@
   function read(){
     const scroll=window.scrollY;
     inView=scroll<homeEnd;
+    hint.hidden=scroll>=homeEnd-Math.min(barHeight,stageHeight*.1);
     // Let the animated background meet the top edge throughout the intro.
     bar.classList.toggle('frost',animated?scroll>length+stageHeight*.12:scroll>20);
     // The first downward swipe should move the opener straight away. The
@@ -152,6 +153,20 @@
     progress=demoLength>1?Math.max(-.2,Math.min(1.2,(scroll-offset)/demoLength)):0;
     renderNeeded();
   }
+  // Advance one chapter, without changing or intercepting native scrolling.
+  hint.addEventListener('click',()=>{
+    if(animated&&anchor<lastScene){
+      goTo(length*(anchor+1)/stepsOfScroll);
+      return;
+    }
+    if(!animated){
+      const next=panels.find(panel=>rectTop(panel)>window.scrollY+barHeight+24);
+      if(next){goTo(Math.max(0,rectTop(next)-barHeight));return;}
+    }
+    workflow.setAttribute('tabindex','-1');
+    workflow.focus({preventScroll:true});
+    goTo(rectTop(workflow)-(demoLength>1?0:barHeight));
+  });
   function layout(){
     if(narrow.matches&&language.parentElement!==nav)nav.append(language);
     else if(!narrow.matches&&language.parentElement!==$('.actions'))$('.actions').prepend(language);
@@ -162,7 +177,7 @@
     if(!animated){
       slots.forEach(slot=>{free(slot);slot.canvas.remove()});
       panels.forEach(el=>{el.removeAttribute('style');el.classList.remove('onstage')});
-      hint.style.opacity='';shown.clear();
+      shown.clear();
     }
     homeEnd=home.offsetHeight;stageHeight=stage.offsetHeight;
     length=Math.max(1,homeEnd-stageHeight);
@@ -239,7 +254,6 @@
     if(animated&&inView){
       const moved=position!==prevPaint;
       if(moved){
-        hint.style.opacity=String(1-ease(position/.26));
         panels.forEach((el,i)=>pose(el,i,position-i));
         prevPaint=position;
       }
