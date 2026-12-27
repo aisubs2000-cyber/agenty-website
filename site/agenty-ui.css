@@ -83,14 +83,13 @@
 #project[open]{animation:enter .25s var(--ease)}
 #form-title{margin:8px 0 24px;padding-inline-end:48px}
 #close{position:absolute;inset-inline-end:24px;top:var(--ag-space-24);width:var(--ag-component-dialog-close-size);border-color:var(--hair)}
-#brief-service{font-weight:500;margin:-8px 0 20px;color:var(--blue)}
-#brief label{display:block;margin-bottom:16px;font-size:15px}
+#contact-note{margin:-12px 0 24px;color:var(--muted)}
+#callback label{display:block;font-size:15px}
 .field{
   display:block;width:100%;height:var(--ag-field-height);margin-top:var(--ag-space-8);padding:0 var(--ag-field-inset);
   background:var(--ag-field-fill);color:var(--ink);border:1px solid var(--ag-field-border);border-radius:var(--ag-field-radius);font-size:var(--ag-type-en-body-size)
 }
-textarea.field{min-height:84px;padding-block:10px;resize:vertical}
-#brief p,#result{font-size:14px;color:var(--muted)}
+#result{font-size:14px;color:var(--muted)}
 .form-actions{gap:10px;margin-top:24px;flex-wrap:wrap}
 #result:not(:empty){display:block;margin-block-start:12px}
 

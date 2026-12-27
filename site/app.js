@@ -5,7 +5,7 @@
   const root = document.documentElement;
   const bar = $('#bar'), nav = $('#nav'), toggle = $('#toggle'), language = $('#language');
   const workflow = $('#workflow'), strip = $('.steps'), steps = all('.steps article');
-  const form = $('#brief'), modal = $('#project'), result = $('#result');
+  const form = $('#callback'), modal = $('#project'), result = $('#result');
   $('#year').textContent=new Date().getFullYear();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 620px)');
@@ -381,13 +381,15 @@
     if(modal.open)return;
     if(e.key==='Escape'&&document.body.classList.contains('menu')){menu(false);toggle.focus();return}
   });
+  const description=$('meta[name=description]'), englishDescription=description.content;
   language.onclick=()=>{
     ar=!ar;
     root.lang=choose('en','ar');root.dir=choose('ltr','rtl');
     localized.forEach(el=>el.textContent=el.dataset[root.lang]);
     language.textContent=choose('العربية','English');
     language.lang=choose('ar','en');language.dir=choose('rtl','ltr');
-    document.title=choose('Agenty — What happens when your business meets AI?','أجينتي — ماذا يحدث عندما تلتقي أعمالك بالذكاء الاصطناعي؟');
+    document.title=choose('Agenty — What happens when your business meets AI?','أجينتي — ماذا يضيف الذكاء الاصطناعي إلى أعمالك؟');
+    description.content=choose(englishDescription,'نساعد الشركات في قطر على استخدام الذكاء الاصطناعي في أعمالها اليومية. نطوّر وكلاء أذكياء ونربط الأنظمة وندرّب فرق العمل.');
     $('#close').setAttribute('aria-label',choose('Close','إغلاق'));
     nav.setAttribute('aria-label',choose('Navigation','القائمة الرئيسية'));
     menu(false);result.textContent='';
@@ -399,11 +401,10 @@
       metricsKey='';layout();renderNeeded();
     });
   };
-  const briefService=$('#brief-service');
+  const contactDetail=$('#contact-detail');
   all('[data-project]').forEach(button=>button.onclick=()=>{
-    const service=button.closest('details')?.querySelector('summary span');
-    briefService.hidden=!service;
-    briefService.textContent=service?.textContent||'';
+    form.reset();
+    contactDetail.setCustomValidity('');
     previousFocus=button;menu(false);result.textContent='';modal.showModal();
   });
   $('#close').onclick=()=>modal.close();
@@ -412,40 +413,32 @@
     const r=modal.getBoundingClientRect();
     if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close();
   });
-  form.oninput=e=>{e.target.setCustomValidity('');result.textContent=''};
-  form.onsubmit=async e=>{
-    e.preventDefault();
-    const fields=all('#brief input,#brief textarea').filter(field=>
-      field.hasAttribute('required')||field.value.trim());
-    for(const field of fields){
-      if(!field.value.trim()){
-        field.setCustomValidity(choose('Please fill in this field.','يرجى تعبئة هذا الحقل.'));field.reportValidity();return;
-      }
-    }
-    const heading=[$('#form-title').textContent,briefService.textContent,'Agenty'].filter(Boolean).join(' — ');
-    const content=heading+'\n\n'+fields.map(field=>
-      field.previousElementSibling.textContent.replace(/\s*\([^)]*\)$/,'')+'\n'+field.value.trim()).join('\n\n');
-    if(e.submitter?.value==='copy'){
-      try{
-        await navigator.clipboard.writeText(content);
-        result.textContent=choose('Brief copied.','تم نسخ الملخّص.');
-        return;
-      }catch{
-        const field=document.createElement('textarea');
-        field.value=content;modal.append(field);field.select();
-        let ok=false;
-        try{ok=document.execCommand('copy')}catch{}
-        field.remove();
-        result.textContent=ok?choose('Brief copied.','تم نسخ الملخّص.'):choose('Copy is unavailable here. Download the brief instead.','النسخ غير متاح هنا. يمكنك تنزيل الملخّص.');
-        return;
-      }
-    }
-    const file=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
-    const link=document.createElement('a');link.href=file;link.download='Agenty-Project-Brief.txt';modal.append(link);link.click();link.remove();
-    setTimeout(()=>URL.revokeObjectURL(file),5000);
-    result.textContent=choose('Brief prepared for download.','الملخّص جاهز للتنزيل.');
+  contactDetail.oninvalid=()=>{
+    if(contactDetail.validity.valueMissing)contactDetail.setCustomValidity(choose('Enter your email or WhatsApp number.','أدخل بريدك الإلكتروني أو رقم واتساب.'));
   };
-
+  form.oninput=e=>{e.target.setCustomValidity('');result.textContent=''};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const raw=contactDetail.value.trim();
+    const value=raw.includes('@')?raw:raw.replace(/[٠-٩۰-۹]/g,digit=>String(digit.charCodeAt(0)%16));
+    const email=/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(value);
+    const phone=value.replace(/[\s().-]/g,'');
+    if(!email&&!/^\+?\d{7,15}$/.test(phone)){
+      contactDetail.setCustomValidity(choose('Enter a valid email address or WhatsApp number.','تأكّد من كتابة البريد الإلكتروني أو رقم واتساب بشكل صحيح.'));
+      contactDetail.reportValidity();
+      return;
+    }
+    const inbox=form.dataset.inbox;
+    if(inbox.endsWith('.example')){
+      result.textContent=choose('Preview only. Your details haven’t been sent.','هذا نموذج تجريبي. لم نرسل بياناتك.');
+      return;
+    }
+    const service=previousFocus?.closest('details')?.querySelector('summary span')?.textContent;
+    const subject=[choose('Agenty contact request','طلب تواصل مع أجينتي'),service].filter(Boolean).join(' — ');
+    const message=choose('Please contact me via '+(email?'email':'WhatsApp')+' at ',email?'يرجى التواصل معي عبر البريد الإلكتروني ':'يرجى التواصل معي على واتساب عبر الرقم ')+value;
+    result.textContent=choose('Send the draft in your email app to complete your request.','لإتمام طلبك، أرسل الرسالة من تطبيق البريد الإلكتروني.');
+    location.href='mailto:'+inbox+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+  };
 
   // Open at the headline even after refreshing halfway through a slide.
   // Leave explicit section links to native fragment navigation.

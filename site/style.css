@@ -264,3 +264,8 @@ section[tabindex="-1"]:focus{outline:none}
 }
 @media(prefers-reduced-motion:reduce){#loader{display:none}}
 @media print{#bar,.scroll,#loader,#contact button,footer button{display:none!important}#home,#stage,.chapter,#workflow,.workflow-inner{position:relative!important;height:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}.chapter{padding:1cm}}
+
+/* Allow longer Arabic scene titles to stay within the glass artwork. */
+.chapter:nth-child(2) .word:lang(ar){font-size:min(12.8vw,18svh,200px)}
+.chapter:nth-child(4) .word:lang(ar){font-size:min(15vw,19svh,218px)}
+.etch:lang(ar){font-family:var(--ag-font-ar);padding:0}
