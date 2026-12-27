@@ -10,6 +10,7 @@ document.addEventListener('click',event=>{
  navigation(menu.contains(event.target)&&!links.classList.contains('open'))
  if(button){
   event.preventDefault()
+  cancelSample()
   movie.showModal()
   video.currentTime=Number(button.dataset.play)
   video.play().catch(()=>{if(movie.open)video.controls=true})
@@ -25,9 +26,9 @@ movie.onclose=()=>video.pause()
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){navigation(false);menu.focus()}})
 const $=s=>document.querySelector(s)
 const voices=[
- ['Salim','Qatari','signal','يا هلا فيك، معاك سالم من أجنتي. تبي تحجز موعد للعرض التجريبي؟ أي يوم يناسبك؟'],
- ['Arwa','Fusha','rose','أهلاً بك، معك أروى من أجنتي. هل ترغب في حجز عرض تجريبي؟ أي يوم يناسبك؟'],
- ['Majed','Emirati','amber','مرحبا الساع، وياك ماجد من أجنتي. تبغي تحجز موعد للعرض التجريبي؟ أي يوم يناسبك؟'],
+ ['Salim','Qatari','signal','يا هلا فيك، معاك سالم من إيجنتي. تبي تحجز موعد للعرض التجريبي؟ أي يوم يناسبك؟'],
+ ['Arwa','Fusha','rose','أهلاً بك، معك أروى من إيجنتي. هل ترغب في حجز عرض تجريبي؟ أي يوم يناسبك؟'],
+ ['Majed','Emirati','amber','مرحبا الساع، وياك ماجد من إيجنتي. تبغي تحجز موعد للعرض التجريبي؟ أي يوم يناسبك؟'],
  ['Jake','American','prism','Hi, this is Jake from Agenty. Would you like to book a demo? What day works for you?']
 ]
 const player=$('#sample'),toggle=$('#audio-toggle'),seek=$('#seek'),speed=$('#rate')
@@ -43,11 +44,19 @@ function progress(){
  bars.forEach((bar,i)=>bar.classList.toggle('past',i/bars.length<fraction))
  $('#clock').textContent='0:'+String(Math.ceil((player.duration||0)-player.currentTime)).padStart(2,'0')
 }
-function playSample(){player.play().catch(e=>{if(e.name!=='AbortError')toggle.textContent='Try again'})}
+const voiceFile=(name,step=0)=>'assets/voices/'+name.toLowerCase()+(step||'')+'.mp3?v=agent-tee-1'
+let sampleTimer, greetingTimer
+function cancelSample(){
+ clearTimeout(sampleTimer)
+ if(sampleTimer)player.onpause()
+ sampleTimer=null
+ player.pause()
+}
+function playSample(){sampleTimer=null;player.play().catch(e=>{if(e.name!=='AbortError')toggle.textContent='Try again'})}
 let selected=0
 function selectVoice(i){
+ cancelSample()
  selected=i
- player.pause()
  const [name,dialect,art,script]=voices[i]
  $('#choices').querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
  $('.ai-call ag-orb').setAttribute('tone',art)
@@ -55,14 +64,18 @@ function selectVoice(i){
  $('#spoken').dir=i===3?'ltr':'rtl'
  $('#spoken').lang=i===3?'en':'ar'
  $('#dialect').textContent=dialect+(i===3?' English':' Arabic')
- player.src='assets/voices/'+name.toLowerCase()+'.mp3'
+ player.src=voiceFile(name)
  player.defaultPlaybackRate=player.playbackRate=Number(speed.value)
  progress()
 }
 voices.forEach(([name,dialect,art],i)=>{
  const b=document.createElement('button')
  b.innerHTML='<ag-orb tone="'+art+'" aria-hidden="true"></ag-orb><span><strong>'+name+'</strong><small>'+dialect+'</small></span>'
- b.onclick=()=>{selectVoice(i);playSample()}
+ b.onclick=()=>{
+  selectVoice(i)
+  toggle.textContent='Cancel'
+  sampleTimer=setTimeout(playSample,800)
+ }
  b.querySelector('ag-orb').media=player
  $('#choices').append(b)
 })
@@ -75,10 +88,10 @@ for(const event of ['playing','pause','ended'])player.addEventListener(event,()=
 $('.ai-call').onpointerenter=()=>$('.ai-call ag-orb').setAttribute('active','')
 $('.ai-call').onpointerleave=()=>$('.ai-call ag-orb').removeAttribute('active')
 player.onended=()=>{player.currentTime=0;progress()}
-toggle.onclick=()=>player.paused?playSample():player.pause()
+toggle.onclick=()=>sampleTimer||!player.paused?cancelSample():playSample()
 speed.onchange=()=>player.playbackRate=Number(speed.value)
 seek.oninput=()=>{if(player.duration)player.currentTime=player.duration*seek.value/1000}
-video.onplay=()=>player.pause()
+video.onplay=cancelSample
 selectVoice(0)
 const channels=[
  ['When’s my appointment?','Tuesday at 10:30 AM, West Bay branch.'],
@@ -128,7 +141,7 @@ function endMic(){
  $('#mic span').textContent=tr('Speak','تحدث')
 }
 function beginCall(){
- player.pause()
+ cancelSample()
  callVoice=3 // Start each call in English. The language switch recalls the selected Arabic voice.
  calendar=[1,2].map(offset=>{
   const date=new Date(Date.now()+offset*86400000)
@@ -144,6 +157,7 @@ language.onclick=()=>{
  renderTurn(turn)
 }
 function renderTurn(n){
+ clearTimeout(greetingTimer)
  turn=n
  if(!turn)day=null
  if(turn<2)slot=null
@@ -203,8 +217,11 @@ function renderTurn(n){
  const focusTarget=complete?$('#title'):message
  focusTarget.focus({preventScroll:true})
  inquiry.scrollTop=0
- voiceAudio.src='assets/voices/'+name.toLowerCase()+(n||'')+'.mp3'
- speak()
+ voiceAudio.src=voiceFile(name,n)
+ if(n===0){
+  status('connecting',tr('Connecting…','جارٍ الاتصال…'))
+  greetingTimer=setTimeout(speak,1600)
+ }else speak()
 }
 function choose(i){
  if(turn===0)day=i
@@ -213,10 +230,13 @@ function choose(i){
  renderTurn(turn+1)
 }
 function speak(){
+ clearTimeout(greetingTimer)
+ if(!inquiry.open)return
  endMic()
  status('speaking',tr('Speaking…','يتحدث الآن…'))
  voiceAudio.play().catch(e=>{
-  if(inquiry.open&&e.name!=='AbortError')status('idle',tr('Audio unavailable. Read the message below.','الصوت غير متاح. اقرأ الرسالة أدناه.'))
+  if(inquiry.open&&e.name==='NotAllowedError')status('idle',tr('Press play to hear the greeting.','اضغط على زر التشغيل لسماع الترحيب.'))
+  else if(inquiry.open&&e.name!=='AbortError')status('idle',tr('Audio unavailable. Read the message below.','الصوت غير متاح. اقرأ الرسالة أدناه.'))
  })
 }
 replay.onclick=()=>{
@@ -251,6 +271,7 @@ mic.onclick=()=>{
   return
  }
  if(!Recognition||turn===2)return
+ clearTimeout(greetingTimer)
  voiceAudio.pause()
  const unavailable=tr('Microphone unavailable. Tap a reply.','الميكروفون غير متاح. اختر إجابة.')
  const retry=tr('No speech detected. Try again or tap a reply.','لم نسمعك. حاول مرة أخرى أو اختر إجابة.')
@@ -275,4 +296,4 @@ mic.onclick=()=>{
  try{rec.start()}catch{fail(unavailable)}
 }
 $('#done').onclick=$('#hang').onclick=()=>inquiry.close()
-inquiry.onclose=()=>{voiceAudio.pause();endMic();avatar.removeAttribute('active')}
+inquiry.onclose=()=>{clearTimeout(greetingTimer);voiceAudio.pause();endMic();avatar.removeAttribute('active')}
