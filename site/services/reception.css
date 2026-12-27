@@ -98,7 +98,7 @@ p,.hero p{font-size:var(--ag-type-en-body-mobile)}h2{font-size:var(--ag-type-en-
 @media(max-width:370px){.bar img{content:url(assets/logo/agenty-symbol-dark.svg);width:27px}.announce{font-size:11px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 #voices{text-align:center;padding:62px 4%;border-radius:30px;background:linear-gradient(165deg,#fff9fcf5 12%,#fff7f9c9 62%,#eef4ffde),url(assets/signal-rose.jpg) center/cover}
-#voices h2 span{display:block;color:#1356a3}
+#voices h2 span{display:block}
 
 .studio{background:white;border:1px solid #dce4ee;box-shadow:0 14px 40px #00196209;border-radius:24px;padding:26px;max-width:830px;margin:34px auto 0;text-align:left}
 #choices,.transport,#choices button,#channels-list,.chat-name{display:flex;align-items:center}
