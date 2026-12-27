@@ -1,0 +1,249 @@
+/* Reusable 16:9 background plates. Blue Arc colors and falloff are shared with the guide. */
+.agenty-background {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: var(--agenty-background-ratio, 16 / 9);
+}
+
+.agenty-background[data-family="blue-arc"] {
+  --arc-x: -4%;
+  --arc-y: 106%;
+  --arc-period: 22s;
+  background: var(--arc-base, #010432);
+}
+
+.agenty-background[data-family="blue-arc"]::before {
+  content: "";
+  position: absolute;
+  left: var(--arc-x);
+  top: var(--arc-y);
+  width: 184%;
+  height: 212%;
+  translate: -50% -50%;
+  background: radial-gradient(ellipse closest-side in srgb,
+    transparent 20%,
+    color-mix(in srgb, var(--arc-depth) 15%, transparent) 32%,
+    color-mix(in srgb, var(--arc-blue) 34%, transparent) 44%,
+    color-mix(in srgb, var(--arc-blue) 72%, transparent) 56%,
+    color-mix(in srgb, var(--arc-light) 76%, transparent) 65%,
+    color-mix(in srgb, var(--arc-light) 46%, transparent) 75%,
+    color-mix(in srgb, var(--arc-light) 15%, transparent) 88%,
+    color-mix(in srgb, var(--arc-light) 3%, transparent) 96%,
+    transparent 100%);
+  filter: blur(clamp(10px, 4cqw, 68px));
+  animation: agenty-blue-arc-drift var(--arc-period) ease-in-out infinite;
+}
+
+.agenty-background[data-shade="midnight-arc"] {
+  --arc-base: #010432;
+  --arc-depth: #001455;
+  --arc-blue: #3196c2;
+  --arc-light: #b2e8ff;
+}
+
+.agenty-background[data-shade="cobalt-arc"] {
+  --arc-base: #001962;
+  --arc-depth: #0a2e74;
+  --arc-blue: #367ebf;
+  --arc-light: #85cfff;
+  --arc-period: 24s;
+}
+
+.agenty-background[data-shade="ice-arc"] {
+  --arc-base: #f1f8fe;
+  --arc-depth: #e0effd;
+  --arc-blue: #b2ddfb;
+  --arc-light: #7ec5ee;
+  --arc-period: 26s;
+}
+
+.agenty-background[data-shade="blue-hour-arc"] {
+  --arc-base: #020829;
+  --arc-depth: #001454;
+  --arc-blue: #104f8b;
+  --arc-light: #73c4ee;
+  --arc-x: -6%;
+  --arc-y: 112%;
+  --arc-period: 25s;
+}
+
+.agenty-background[data-shade="silver-arc"] {
+  --arc-base: #040629;
+  --arc-depth: #001756;
+  --arc-blue: #377eaa;
+  --arc-light: #c3e6fc;
+  --arc-x: 1%;
+  --arc-period: 27s;
+}
+
+@keyframes agenty-blue-arc-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, -3%) scale(1.045); }
+}
+
+/* Pastel Mesh. The five layers retain the film's opening positions and opacities. */
+.agenty-background[data-family="pastel-mesh"] {
+  --mesh-base: #f8f8fa;
+  background-color: var(--mesh-base);
+}
+
+.agenty-background[data-family="pastel-mesh"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mesh-overlay, linear-gradient(#ffffffbf, transparent 22%, transparent 70%, #ffffff8c));
+}
+
+.agenty-mesh-layer {
+  position: absolute;
+  top: var(--mesh-y);
+  left: var(--mesh-x);
+  width: var(--mesh-width);
+  height: var(--mesh-height);
+  opacity: var(--mesh-opacity);
+  transform: translate(-50%, -50%) translate(var(--mesh-rest-x), var(--mesh-rest-y)) scale(var(--mesh-scale));
+  background: radial-gradient(ellipse closest-side,
+    var(--mesh-ink),
+    color-mix(in srgb, var(--mesh-ink), transparent 25%) 38%,
+    color-mix(in srgb, var(--mesh-ink), transparent 74%) 73%,
+    transparent 100%);
+  animation: agenty-mesh-drift var(--mesh-period) ease-in-out infinite;
+}
+
+.agenty-mesh-layer:nth-of-type(1) {
+  --mesh-ink: var(--mesh-color-1); --mesh-x: 20%; --mesh-y: 46%;
+  --mesh-width: 85%; --mesh-height: 112%; --mesh-period: 24s;
+  --mesh-rest-x: 0.5876cqw; --mesh-rest-y: 3.4257cqw;
+  --mesh-drift-x: -0.1763cqw; --mesh-drift-y: -1.0277cqw;
+  --mesh-scale: 1.0042;
+  --mesh-opacity: 0.8998;
+}
+
+.agenty-mesh-layer:nth-of-type(2) {
+  --mesh-ink: var(--mesh-color-2); --mesh-x: 79%; --mesh-y: 30%;
+  --mesh-width: 76%; --mesh-height: 99%; --mesh-period: 28s;
+  --mesh-rest-x: 2.9612cqw; --mesh-rest-y: -1.9626cqw;
+  --mesh-drift-x: -0.8884cqw; --mesh-drift-y: 0.5888cqw;
+  --mesh-scale: 1.0590;
+  --mesh-opacity: 0.8099;
+}
+
+.agenty-mesh-layer:nth-of-type(3) {
+  --mesh-ink: var(--mesh-color-3); --mesh-x: 53%; --mesh-y: 51%;
+  --mesh-width: 62%; --mesh-height: 95%; --mesh-period: 26s;
+  --mesh-rest-x: -4.6028cqw; --mesh-rest-y: -2.8679cqw;
+  --mesh-drift-x: 1.3808cqw; --mesh-drift-y: 0.8604cqw;
+  --mesh-scale: 1.0161;
+  --mesh-opacity: 0.8213;
+}
+
+.agenty-mesh-layer:nth-of-type(4) {
+  --mesh-ink: var(--mesh-color-4); --mesh-x: 26%; --mesh-y: 85%;
+  --mesh-width: 74%; --mesh-height: 84%; --mesh-period: 32s;
+  --mesh-rest-x: -1.1579cqw; --mesh-rest-y: -2.6701cqw;
+  --mesh-drift-x: 0.3474cqw; --mesh-drift-y: 0.8010cqw;
+  --mesh-scale: 1.0414;
+  --mesh-opacity: 0.6517;
+}
+
+.agenty-mesh-layer:nth-of-type(5) {
+  --mesh-ink: var(--mesh-color-5); --mesh-x: 84%; --mesh-y: 81%;
+  --mesh-width: 64%; --mesh-height: 82%; --mesh-period: 25s;
+  --mesh-rest-x: 3.7379cqw; --mesh-rest-y: 1.4158cqw;
+  --mesh-drift-x: -1.1214cqw; --mesh-drift-y: -0.4247cqw;
+  --mesh-scale: 1.0447;
+  --mesh-opacity: 0.6181;
+}
+
+.agenty-background[data-shade="pastel-mesh"] {
+  --mesh-base: #F8F8FA;
+  --mesh-color-1: #BCD3FF;
+  --mesh-color-2: #FFD8BF;
+  --mesh-color-3: #F7C9E3;
+  --mesh-color-4: #DFE7FF;
+  --mesh-color-5: #FFE6D6;
+}
+
+.agenty-background[data-shade="pastel-mist"] {
+  --mesh-base: #FAFAFD;
+  --mesh-color-1: #CFDEFC;
+  --mesh-color-2: #F8E0D6;
+  --mesh-color-3: #F1DEED;
+  --mesh-color-4: #E7EEFF;
+  --mesh-color-5: #FFF0E5;
+}
+
+.agenty-background[data-shade="pastel-peach"] {
+  --mesh-base: #FBF5F3;
+  --mesh-color-1: #E2CEFA;
+  --mesh-color-2: #FFCBAE;
+  --mesh-color-3: #F7BBD7;
+  --mesh-color-4: #E9DFFF;
+  --mesh-color-5: #FFE3CB;
+}
+
+.agenty-background[data-shade="daylight-wash"] {
+  --mesh-base: #FCFCFD;
+  --mesh-color-1: #C1CBB3;
+  --mesh-color-2: #F0C6B4;
+  --mesh-color-3: #E4BDD2;
+  --mesh-color-4: #BABDDC;
+  --mesh-color-5: #C0CEDE;
+  --mesh-overlay: linear-gradient(180deg, transparent, #fcfcfd30 26%, #fcfcfdc2 65%, #fcfcfd 97%);
+}
+
+[data-shade="daylight-wash"] .agenty-mesh-layer {
+  --mesh-width: 107%;
+  --mesh-height: 124%;
+}
+
+[data-shade="daylight-wash"] .agenty-mesh-layer:nth-of-type(1) { --mesh-x: 2%; --mesh-y: 1%; }
+[data-shade="daylight-wash"] .agenty-mesh-layer:nth-of-type(2) { --mesh-x: 32%; --mesh-y: 0%; }
+[data-shade="daylight-wash"] .agenty-mesh-layer:nth-of-type(3) { --mesh-x: 59%; --mesh-y: 4%; }
+[data-shade="daylight-wash"] .agenty-mesh-layer:nth-of-type(4) { --mesh-x: 81%; --mesh-y: 0%; }
+[data-shade="daylight-wash"] .agenty-mesh-layer:nth-of-type(5) { --mesh-x: 108%; --mesh-y: 4%; }
+
+.agenty-background[data-shade="prism-mesh"] {
+  --mesh-base: #16142C;
+  --mesh-color-1: #CE655E;
+  --mesh-color-2: #8D72C4;
+  --mesh-color-3: #529ECF;
+  --mesh-color-4: #68A78F;
+  --mesh-color-5: #C29143;
+  --mesh-overlay: radial-gradient(ellipse at 48% 49%, #16142cd9, #16142c69 44%, transparent 76%);
+}
+
+[data-shade="prism-mesh"] .agenty-mesh-layer {
+  --mesh-height: 153%;
+  --mesh-opacity: .96;
+}
+
+[data-shade="prism-mesh"] .agenty-mesh-layer:nth-of-type(1) { --mesh-x: -4%; --mesh-y: 49%; }
+[data-shade="prism-mesh"] .agenty-mesh-layer:nth-of-type(2) { --mesh-x: 41%; --mesh-y: -5%; }
+[data-shade="prism-mesh"] .agenty-mesh-layer:nth-of-type(3) { --mesh-x: 14%; --mesh-y: 113%; }
+[data-shade="prism-mesh"] .agenty-mesh-layer:nth-of-type(4) { --mesh-x: 69%; --mesh-y: 101%; }
+[data-shade="prism-mesh"] .agenty-mesh-layer:nth-of-type(5) { --mesh-x: 98%; --mesh-y: 44%; }
+
+@keyframes agenty-mesh-drift {
+  0%, 100% { transform: translate(-50%, -50%) translate(var(--mesh-rest-x), var(--mesh-rest-y)) scale(var(--mesh-scale)); }
+  50% { transform: translate(-50%, -50%) translate(var(--mesh-drift-x), var(--mesh-drift-y)) scale(calc(var(--mesh-scale) + .025)); }
+}
+
+.agenty-background,
+[data-agenty-motion="playing"] .agenty-background {
+  --agenty-motion-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agenty-background { --agenty-motion-state: paused; }
+  [data-agenty-motion="playing"] .agenty-background,
+  .agenty-background[data-agenty-motion="playing"] { --agenty-motion-state: running; }
+}
+
+[data-agenty-motion="paused"] .agenty-background,
+.agenty-background[data-agenty-motion="paused"] { --agenty-motion-state: paused; }
+
+.agenty-background[data-family="blue-arc"]::before,
+.agenty-background .agenty-mesh-layer { animation-play-state: var(--agenty-motion-state); }

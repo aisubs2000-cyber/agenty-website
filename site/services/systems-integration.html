@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems Integration in Qatar | Agenty</title>
+<meta name="description" content="Agenty connects your sales, inventory and accounting tools so your team can update information in one place.">
+<link rel="icon" href="assets/logo/agenty-symbol-dark.svg">
+<link rel="stylesheet" href="brand-tokens.css">
+<link rel="stylesheet" href="aeo.css">
+<link rel="stylesheet" href="examples.css">
+<script defer src="examples.js"></script>
+</head>
+<body id="top" style="--wave:url(assets/signal-amber.jpg)">
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+</svg>
+<a class="announce" href="#examples">Explore connected systems</a>
+<header><div class="wrap bar">
+<a href="../index.html"><img width="130" src="assets/logo/agenty-brand-lockup-dark.svg" alt="Agenty"></a>
+<nav id="links"><a href="../index.html#workflow">Use cases</a><a href="#how">How it works</a><a href="#services">Services</a><a href="#examples">Examples</a><a href="#faq">FAQ</a></nav>
+<a class="pill book" href="mailto:hello@agenty.example?subject=Systems%20Integration%20demo"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#phone"/></svg>Book a demo</a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle menu"><svg class="lucide lucide-menu" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Systems Integration</div>
+<h1>Keep your business systems <span>in sync</span></h1>
+<p>Agenty connects your sales, inventory and accounting tools so your team can update information in one place.</p>
+<div id="examples">
+<div class="showcase" aria-live="polite" aria-atomic="true">
+<div class="sample sync"><div class="cap"><img alt="" src="assets/orbs/amber.png">Inventory sync<small>Example</small></div><div class="systems"><div><small>Lusail warehouse</small>12 available</div><span></span><div><small>Doha branch</small>4 requested</div></div><div class="citation"><svg aria-hidden="true"><use href="#check"/></svg>Transfer request prepared for approval</div></div>
+<div class="sample sync" hidden><div class="cap"><img alt="" src="assets/orbs/amber.png">Customer sync<small>Example</small></div><div class="systems"><div><small>Online store</small>Order 1048</div><span></span><div><small>CRM</small>Order 1048</div></div><div class="citation"><svg aria-hidden="true"><use href="#check"/></svg>Order linked to the existing customer</div></div>
+<div class="sample sync" hidden><div class="cap"><img alt="" src="assets/orbs/amber.png">Payment sync<small>Example</small></div><div class="systems"><div><small>Payment system</small>QAR 850</div><span></span><div><small>Accounting</small>QAR 850</div></div><div class="citation"><svg aria-hidden="true"><use href="#check"/></svg>Payment matched to invoice 204</div></div>
+</div><div class="switch" role="group" aria-label="Choose an example"><button aria-pressed="true">Stock</button><button aria-pressed="false">Sales</button><button aria-pressed="false">Billing</button></div></div>
+</section>
+<section class="split" id="how"><div><h2>How it works</h2><p>We identify which system owns each record, map the fields between tools and test how updates travel in both directions.</p><a class="pill listen" href="#services">Explore our services</a></div><div class="compare"><div class="row"><i>1</i>Review available APIs and access permissions.</div><div class="row"><i>2</i>Match records and resolve conflicting fields.</div><div class="row"><i>3</i>Test updates, failures and recovery.</div></div></section>
+<section id="services"><h2>What Agenty delivers</h2><div class="cards">
+<article><div class="art" aria-hidden="true"><div class="mini">Online order</div><div class="mini tag"><svg aria-hidden="true"><use href="#check"/></svg>CRM updated</div></div><h3>Customer records</h3><p>Link sales and support history to the right customer without creating duplicate profiles.</p></article>
+<article><div class="art" aria-hidden="true"><div class="mini">Branch stock</div><div class="mini tag"><svg aria-hidden="true"><use href="#check"/></svg>Quantity synced</div></div><h3>Inventory connections</h3><p>Share stock levels across branches and online stores, and flag shortages for review.</p></article>
+<article><div class="art" aria-hidden="true"><div class="mini">Payment received</div><div class="mini tag"><svg aria-hidden="true"><use href="#check"/></svg>Invoice matched</div></div><h3>Finance connections</h3><p>Match payments to invoices and send unmatched transactions to finance for reconciliation.</p></article>
+</div></section>
+<section class="split" id="faq"><h2>Common questions</h2><div>
+<details open><summary>Can you connect older software?</summary><p>We check for an API, a supported database connection or scheduled file exports. We’ll explain any limits before starting.</p></details>
+<details><summary>How quickly do updates appear?</summary><p>Some tools support immediate updates. Others require scheduled checks. We agree on a suitable interval for each connection.</p></details>
+<details><summary>What if two systems disagree?</summary><p>We define which system owns each field. Conflicting changes can go to a review queue instead of overwriting a record.</p></details>
+</div></section>
+<section class="cta" id="contact"><h2>Which tools need to work together?</h2><p>Tell us where your team enters the same information twice.</p><a class="pill" href="mailto:hello@agenty.example?subject=Systems%20Integration%20demo">Book a demo</a></section>
+</main>
+<footer><div class="wrap">
+<div class="foot"><a href="../index.html"><img width="130" src="assets/logo/agenty-brand-lockup-dark.svg" alt="Agenty"></a>
+<div><strong>Systems Integration</strong><a href="#how">How it works</a><a href="#services">Services</a></div>
+<div><strong>Learn</strong><a href="#examples">Examples</a><a href="#faq">FAQ</a></div>
+<div><strong>Contact</strong><a href="mailto:hello@agenty.example?subject=Systems%20Integration%20demo">hello@agenty.example</a></div></div>
+<div class="base"><span>© Agenty · Doha, Qatar</span><a href="#top">Back to top <svg class="lucide lucide-arrow-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div></div></footer>
+</body></html>

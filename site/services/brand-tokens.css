@@ -1,0 +1,99 @@
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-500.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-600.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-700.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Tajawal";src:url("assets/fonts/tajawal-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Tajawal";src:url("assets/fonts/tajawal-500.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Tajawal";src:url("assets/fonts/tajawal-700.ttf") format("truetype");font-weight:700;font-display:swap}
+:root {
+  --ag-background-signal-prism: url("assets/signal-prism.jpg");
+  --ag-color-signal-ice: #B2E8FF;
+  --ag-color-electric-cyan: #4CB8E5;
+  --ag-color-deep-blue: #001962;
+  --ag-color-midnight: #010432;
+  --ag-color-black: #000000;
+  --ag-color-white: #FFFFFF;
+  --ag-semantic-text: var(--ag-color-midnight);
+  --ag-semantic-surface: var(--ag-color-white);
+  --ag-semantic-primary: var(--ag-color-deep-blue);
+  --ag-semantic-on-primary: var(--ag-color-white);
+  --ag-semantic-accent: var(--ag-color-electric-cyan);
+  --ag-semantic-highlight: var(--ag-color-signal-ice);
+  --ag-semantic-on-accent: var(--ag-color-midnight);
+  --ag-gradient-afterlight: linear-gradient(110deg,#010432,#b2e8ff);
+  --ag-gradient-signal: linear-gradient(110deg,#010432,#4cb8e5);
+  --ag-gradient-emergence: linear-gradient(90deg,#000 5%,#010432 48%,#b2e8ff 100%);
+  --ag-background-midnight-arc: url("assets/backgrounds/agenty-midnight-arc.png");
+  --ag-background-ice-arc: url("assets/backgrounds/agenty-ice-arc.png");
+  --ag-background-cobalt-arc: url("assets/backgrounds/agenty-cobalt-arc.png");
+  --ag-background-blue-hour-arc: url("assets/backgrounds/agenty-blue-hour-arc.png");
+  --ag-background-silver-arc: url("assets/backgrounds/agenty-silver-arc.png");
+  --ag-background-daylight-paper: url("assets/backgrounds/agenty-daylight-paper.png");
+  --ag-background-midnight-horizon: url("assets/backgrounds/agenty-midnight-horizon.png");
+  --ag-space-4: 4px;
+  --ag-space-8: 8px;
+  --ag-space-12: 12px;
+  --ag-space-16: 16px;
+  --ag-space-24: 24px;
+  --ag-space-32: 32px;
+  --ag-space-48: 48px;
+  --ag-space-64: 64px;
+  --ag-space-96: 96px;
+  --ag-radius-card: 12px;
+  --ag-radius-pill: 999px;
+  --ag-layout-content: 1120px;
+  --ag-layout-gutter: clamp(20px,5vw,80px);
+  --ag-layout-gap: 16px;
+  --ag-font-en: "Saans", "IBM Plex Sans", sans-serif;
+  --ag-font-ar: "Tajawal", sans-serif;
+  --ag-type-en-display-size: 64px;
+  --ag-type-en-display-line: 1.08;
+  --ag-type-en-display-weight: 450;
+  --ag-type-en-display-mobile: 44px;
+  --ag-type-ar-display-size: 64px;
+  --ag-type-ar-display-line: 1.35;
+  --ag-type-ar-display-weight: 700;
+  --ag-type-ar-display-mobile: 44px;
+  --ag-type-en-heading-size: 40px;
+  --ag-type-en-heading-line: 1.20;
+  --ag-type-en-heading-weight: 600;
+  --ag-type-en-heading-mobile: 32px;
+  --ag-type-ar-heading-size: 40px;
+  --ag-type-ar-heading-line: 1.40;
+  --ag-type-ar-heading-weight: 700;
+  --ag-type-ar-heading-mobile: 32px;
+  --ag-type-en-title-size: 24px;
+  --ag-type-en-title-line: 1.35;
+  --ag-type-en-title-weight: 500;
+  --ag-type-en-title-mobile: 24px;
+  --ag-type-ar-title-size: 24px;
+  --ag-type-ar-title-line: 1.50;
+  --ag-type-ar-title-weight: 500;
+  --ag-type-ar-title-mobile: 24px;
+  --ag-type-en-body-size: 16px;
+  --ag-type-en-body-line: 1.60;
+  --ag-type-en-body-weight: 450;
+  --ag-type-en-body-mobile: 16px;
+  --ag-type-ar-body-size: 16px;
+  --ag-type-ar-body-line: 1.80;
+  --ag-type-ar-body-weight: 400;
+  --ag-type-ar-body-mobile: 16px;
+  --ag-type-en-label-size: 14px;
+  --ag-type-en-label-line: 1.45;
+  --ag-type-en-label-weight: 500;
+  --ag-type-en-label-mobile: 14px;
+  --ag-type-ar-label-size: 14px;
+  --ag-type-ar-label-line: 1.60;
+  --ag-type-ar-label-weight: 500;
+  --ag-type-ar-label-mobile: 14px;
+  --ag-type-en-caption-size: 12px;
+  --ag-type-en-caption-line: 1.50;
+  --ag-type-en-caption-weight: 400;
+  --ag-type-en-caption-mobile: 12px;
+  --ag-type-ar-caption-size: 12px;
+  --ag-type-ar-caption-line: 1.70;
+  --ag-type-ar-caption-weight: 400;
+  --ag-type-ar-caption-mobile: 12px;
+  --ag-motion-duration: 160ms;
+  --ag-motion-ease: cubic-bezier(.22,1,.36,1);
+}
