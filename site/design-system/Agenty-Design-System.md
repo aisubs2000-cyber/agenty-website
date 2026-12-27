@@ -774,8 +774,8 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
-| `font.en` | fontFamily | `"IBM Plex Sans", sans-serif` | — |
-| `font.ar` | fontFamily | `"Almarai", sans-serif` | — |
+| `font.en` | fontFamily | `"IBM Plex Sans", "Almarai", sans-serif` | `"IBM Plex Sans", {font.ar}, sans-serif` |
+| `font.ar` | fontFamily | `"Almarai"` | — |
 | `font.mono` | fontFamily | `ui-monospace, "SFMono-Regular", Consolas, monospace` | — |
 | `font.icon` | fontFamily | `Lucide` | — |
 

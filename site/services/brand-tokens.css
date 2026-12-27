@@ -40,8 +40,8 @@
   --ag-tracking-brand: -.035em;
   --ag-tracking-display: -.04em;
   --ag-tracking-counter: .05em;
-  --ag-font-en: "IBM Plex Sans", sans-serif;
-  --ag-font-ar: "Almarai", sans-serif;
+  --ag-font-en: "IBM Plex Sans", var(--ag-font-ar), sans-serif;
+  --ag-font-ar: "Almarai";
   --ag-type-en-display-size: var(--ag-font-size-64);
   --ag-type-en-display-line: 1.08;
   --ag-type-en-display-weight: var(--ag-weight-regular);
