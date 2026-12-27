@@ -99,67 +99,108 @@ tabs[0].click()
 const voiceAudio=$('#prompt'),mic=$('#mic'),statusLine=$('#mic-state')
 $('#call-avatar').media=voiceAudio
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
-let turn,recognizer,autoListen,day,slot,english,calendar,callVoice
+let turn,recognizer,day,slot,english,calendar,callVoice
 const wording=[
  ['زين، تفضّل الساعة عشر الصبح، أو الساعة ثنتين الظهر؟','يعطيك العافية، هذي تجربة بس، ما حجزنا موعد فعلي.'],
  ['هل يناسبك الموعد في العاشرة صباحاً أم الثانية ظهراً؟','شكراً لك. هذه تجربة فقط، ولم يتم حجز موعد فعلي.'],
  ['تمام، يناسبك الساعة عشر الصبح، ولا ثنتين الظهر؟','مشكور، هذي تجربة بس، ما حجزنا موعد فعلي.'],
  ['Would ten in the morning or two in the afternoon work better?','Thank you. This was a preview, so no appointment was booked.']
 ]
-function stopListening(){
+const avatar=$('#call-avatar'), replay=$('#replay'), language=$('#language')
+const tr=(en,ar)=>english?en:ar
+const label=(button,text)=>{
+ button.title=text
+ button.setAttribute('aria-label',text)
+}
+function status(state,message){
+ inquiry.dataset.state=state
+ statusLine.textContent=message
+ avatar.toggleAttribute('active',state==='speaking')
+ const playing=state==='speaking'
+ label(replay,playing?tr('Pause voice','إيقاف مؤقت'):tr('Play voice','تشغيل الصوت'))
+ replay.querySelector('svg').innerHTML=playing?'<path stroke-width="4" d="M8 5v14M16 5v14"/>':'<use href="#play"/>'
+}
+function endMic(){
  const old=recognizer
  recognizer=null
  if(old)old.abort()
-}
-function endMic(){
- autoListen=false
- stopListening()
- mic.textContent='Use microphone'
+ mic.setAttribute('aria-pressed','false')
+ $('#mic span').textContent=tr('Speak','تحدث')
 }
 function beginCall(){
  player.pause()
  callVoice=selected
- const [name,dialect,art]=voices[callVoice]
- english=callVoice===3
  calendar=[1,2].map(offset=>{
   const date=new Date(Date.now()+offset*86400000)
   const format=(locale,opts)=>new Intl.DateTimeFormat(locale,{...opts,timeZone:'Asia/Qatar'}).format(date)
-  return {date:format('en-GB',{weekday:'short',month:'short',day:'numeric'}),en:format('en',{weekday:'long'}),ar:format('ar-QA',{weekday:'long'})}
+  const short={weekday:'short',month:'short',day:'numeric'}
+  return {date:format('en-GB',short),shortDate:format('en-GB',{month:'short',day:'numeric'}),arabicDate:format('ar-QA',short),en:format('en',{weekday:'long'}),ar:format('ar-QA',{weekday:'long'})}
  })
- day=slot=null
- endMic()
- $('#title').textContent=name+' · '+dialect
- $('#call-avatar').setAttribute('tone',art)
  inquiry.showModal()
  renderTurn(0)
 }
+language.onclick=()=>{
+ callVoice=english?(selected===3?0:selected):3
+ renderTurn(turn)
+}
 function renderTurn(n){
- stopListening()
  turn=n
+ if(!turn)day=null
+ if(turn<2)slot=null
+ english=callVoice===3
+ endMic()
+ voiceAudio.pause()
+ const [name,dialect,art,greeting]=voices[callVoice]
+ inquiry.lang=english?'en':'ar'
+ inquiry.dir=english?'ltr':'rtl'
+ $('#call-label').textContent=tr('Booking preview','تجربة الحجز')
+ language.lang=english?'ar':'en'
+ language.textContent=tr('العربية','English')
+ label($('.call-top .close'),tr('Close preview','إغلاق التجربة'))
+ label($('#hang'),tr('End call','إنهاء المكالمة'))
+ $('#title').textContent=tr(name+' · '+dialect+' English',['سالم · قطري','أروى · فصحى','ماجد · إماراتي'][callVoice])
+ avatar.setAttribute('tone',art)
  const message=$('#talk')
- message.lang=english?'en':'ar'
- message.dir=english?'ltr':'rtl'
- message.textContent=n===0?voices[callVoice][3]:wording[callVoice][n-1]
+ message.textContent=n===0?greeting:wording[callVoice][n-1]
  const list=$('#answers')
  list.replaceChildren()
- const times=['10:00 AM','2:00 PM']
- const choices=n===0?calendar.map((d,i)=>[english?['Tomorrow','Day after tomorrow'][i]:['بكرة','بعد بكرة'][i],d.date]):n===1?times.map((time,i)=>[time,english?'Doha time':['صباحاً','ظهراً'][i]]):[]
- choices.forEach(([main,sub],i)=>{
-  const b=document.createElement('button')
-  b.innerHTML='<b>'+main+'</b><small>'+sub+'</small>'
-  b.onclick=()=>choose(i)
-  list.append(b)
- })
- mic.hidden=n===2||!Recognition
- if(n===2){
-  endMic()
-  list.innerHTML='<div class="summary">Preview only · '+calendar[day].date+' · '+times[slot]+' Doha</div>'
-  const reset=document.createElement('button')
-  reset.textContent='Try again'
-  reset.onclick=beginCall
-  list.append(reset)
+ const date=i=>english?calendar[i].date:calendar[i].arabicDate
+ const times=tr(['10:00 AM','2:00 PM'],['١٠:٠٠ صباحاً','٢:٠٠ ظهراً'])
+ const zone=tr('Doha time','بتوقيت الدوحة')
+ const add=(tag,parent,text,cls='')=>{
+  const el=document.createElement(tag)
+  el.className=cls
+  el.textContent=text
+  parent.append(el)
+  return el
  }
- voiceAudio.src='assets/voices/'+voices[callVoice][0].toLowerCase()+(n||'')+'.mp3'
+ if(n===1){
+  const meta=add('div',list,date(day),'call-meta')
+  add('button',meta,tr('Change day','تغيير اليوم'),'edit').onclick=()=>renderTurn(0)
+ }
+ if(n<2){
+  const days=tr(['Tomorrow',calendar[1].en],callVoice===1?['غداً','بعد غد']:['بكرة','بعد بكرة'])
+  for(const i of [0,1]){
+   const button=add('button',list,'')
+   add('b',button,n?times[i]:days[i])
+   add('small',button,n?zone:english?calendar[i].shortDate:date(i))
+   button.onclick=()=>choose(i)
+  }
+ }else{
+  const summary=add('div',list,date(day),'summary')
+  add('b',summary,times[slot]+' · '+zone)
+  add('button',list,tr('Change time','تغيير الوقت'),'retry').onclick=()=>renderTurn(1)
+  add('button',list,tr('Start over','من البداية'),'retry').onclick=()=>renderTurn(0)
+ }
+ $('#done').hidden=n!==2
+ $('#done').textContent=tr('Done','تم')
+ $('#hang').hidden=n===2
+ mic.hidden=n===2||!Recognition
+ $('#notice').textContent=n===2?'':tr('Preview only. No slot is reserved.','للتجربة فقط. لن يُحجز أي موعد.')+(mic.hidden?'':tr(' Your browser may send speech to its recognition service.',' قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام.'))
+ $('#notice').hidden=n===2
+ message.focus({preventScroll:true})
+ inquiry.scrollTop=0
+ voiceAudio.src='assets/voices/'+name.toLowerCase()+(n||'')+'.mp3'
  speak()
 }
 function choose(i){
@@ -169,23 +210,30 @@ function choose(i){
  renderTurn(turn+1)
 }
 function speak(){
- stopListening()
- voiceAudio.currentTime=0
- statusLine.textContent='Speaking…'
- $('#call-avatar').setAttribute('active','')
- voiceAudio.play().catch(e=>{if(e.name!=='AbortError'){statusLine.textContent='Tap the waveform to replay.';$('#call-avatar').removeAttribute('active')}})
+ endMic()
+ status('speaking',tr('Speaking…','يتحدث الآن…'))
+ voiceAudio.play().catch(e=>{
+  if(inquiry.open&&e.name!=='AbortError')status('idle',tr('Audio unavailable. Read the message below.','الصوت غير متاح. اقرأ الرسالة أدناه.'))
+ })
+}
+replay.onclick=()=>{
+ if(!voiceAudio.paused){
+  voiceAudio.pause()
+  status('paused',tr('Paused','متوقف مؤقتاً'))
+ }else{
+  if(voiceAudio.ended||inquiry.dataset.state!=='paused')voiceAudio.currentTime=0
+  speak()
+ }
 }
 voiceAudio.onended=()=>{
- $('#call-avatar').removeAttribute('active')
- if(turn===2){statusLine.textContent='Preview complete';return}
- if(autoListen)listen()
- else statusLine.textContent=Recognition?'Speak or tap a reply.':'Tap a reply.'
+ if(!inquiry.open||recognizer)return
+ status('idle',turn===2?tr('Preview complete','انتهت التجربة'):mic.hidden?tr('Choose a reply','اختر إجابة'):tr('Tap a reply or press Speak','اختر إجابة أو اضغط على «تحدث»'))
 }
 function interpret(raw){
  const text=raw.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[\u064B-\u065F]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
  const matches=turn===0?
- [/tomorrow|بكر|باجر|غد|first|الاول/,/day after|بعد|second|الثاني/]:
- [/\b(10|ten|morning|first)\b|عشر|عاشر|صباح|الصبح|الاول/,/\b(2|14|two|afternoon|second)\b|ثنتين|اثنين|الثانية|ثانيتين|ظهر/]
+ [/tomorrow|بكر|باجر|غد|first|الاول/,/day after|بعد (?:بكر|باجر|غد)|second|الثاني|تاني/]:
+ [/\b(10|ten|morning|first)\b|عشر|عاشر|صباح|الصبح|الاول/,/\b(2|14|two|afternoon|second)\b|ثنتين|اتنين|تنتين|اثنين|الثانية|ثانيتين|ظهر/]
  if(turn===0){
   const index=calendar.findIndex(d=>text.includes(d.en.toLowerCase())||text.includes(d.ar.replace(/[أإآ]/g,'ا')))
   if(index>=0)return index
@@ -193,31 +241,35 @@ function interpret(raw){
  if(matches[1].test(text))return 1
  return matches[0].test(text)?0:-1
 }
-function listen(){
- if(!Recognition||!inquiry.open||turn===2)return
- stopListening()
- const rec=recognizer=new Recognition()
+mic.onclick=()=>{
+ if(recognizer){
+  endMic()
+  status('idle',tr('Microphone off','الميكروفون مغلق'))
+  return
+ }
+ if(!Recognition||turn===2)return
+ voiceAudio.pause()
+ const unavailable=tr('Microphone unavailable. Tap a reply.','الميكروفون غير متاح. اختر إجابة.')
+ const retry=tr('No speech detected. Try again or tap a reply.','لم نسمعك. حاول مرة أخرى أو اختر إجابة.')
+ let rec
+ try{rec=recognizer=new Recognition()}catch{status('error',unavailable);return}
  rec.lang=['ar-QA','ar-SA','ar-AE','en-US'][callVoice]
- rec.maxAlternatives=1
- const fail=message=>{if(rec===recognizer){endMic();statusLine.textContent=message}}
+ const fail=message=>{if(rec===recognizer){endMic();status('error',message)}}
  rec.onresult=e=>{
   if(rec!==recognizer)return
   const i=interpret(e.results[0][0].transcript)
-  if(i<0)fail('Please repeat one of the choices or tap it.')
+  if(i<0)fail(tr('Please say one of the two options.','اذكر أحد الخيارين.'))
   else choose(i)
  }
- rec.onerror=()=>fail('Microphone unavailable. Tap an answer to continue.')
- rec.onend=()=>fail('No answer heard. Try again or tap a choice.')
- try{rec.start();statusLine.textContent='Listening…'}catch{fail('Tap a choice to continue.')}
+ rec.onerror=e=>fail(e.error==='no-speech'?retry:unavailable)
+ rec.onend=()=>fail(retry)
+ rec.onstart=()=>{
+  if(rec===recognizer)status('listening',tr('Listening…','أستمع إليك…'))
+ }
+ status('starting',tr('Starting microphone…','جارٍ تشغيل الميكروفون…'))
+ mic.setAttribute('aria-pressed','true')
+ $('#mic span').textContent=tr('Stop listening','إيقاف الاستماع')
+ try{rec.start()}catch{fail(unavailable)}
 }
-mic.onclick=()=>{
- if(autoListen){endMic();statusLine.textContent='Microphone off. Tap an answer.';return}
- autoListen=true
- mic.textContent='Mute microphone'
- voiceAudio.pause()
- $('#call-avatar').removeAttribute('active')
- listen()
-}
-$('#replay').onclick=speak
-$('#hang').onclick=()=>inquiry.close()
-inquiry.onclose=()=>{voiceAudio.pause();endMic();$('#call-avatar').removeAttribute('active')}
+$('#done').onclick=$('#hang').onclick=()=>inquiry.close()
+inquiry.onclose=()=>{voiceAudio.pause();endMic();avatar.removeAttribute('active')}
