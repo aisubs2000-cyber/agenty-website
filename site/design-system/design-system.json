@@ -1,0 +1,5061 @@
+{
+  "name": "Agenty Design System",
+  "version": "1.3.0",
+  "format": "agenty-css-v1",
+  "usage": [
+    "Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.",
+    "Use a component token for a local change, a semantic role for a shared intent and a primitive for a scale.",
+    "Read tokens[path].resolved for inspection. Use var(tokens[path].css) in styles. Braces in value reference other paths.",
+    "Load brand-tokens.css, system.css, interactions.css, glass.js, interactions.js and components.js in order. Mount into an empty element named root.",
+    "States are interactive showcase presets. Open preview and select the named state in the toolbar.",
+    "Use IBM Plex Sans exclusively for English and Almarai exclusively for Arabic brand typography. Use language and direction metadata, shared typography tokens and computed DOM styles for Three.js text. Preserve oversized immersive sizing. Keep the Agenty ribbon on the left.",
+    "Use the inverse button on dark artwork. Keep its hover, focus and pressed states consistent with primary actions.",
+    "Use native details and summary. Animate measured height and opacity only when motion is enabled. Reuse the opening and closing durations for native contact dialogs.",
+    "Keep voice headings one color, the button stationary and the waveform synchronized to the recording. Preserve playback speed between samples.",
+    "Pair cyan and ice with Midnight text. Reserve warm backgrounds for decoration. Use Lucide for interface icons.",
+    "Preserve visible focus, keyboard access, reduced motion and transcripts. Replace illustrative content before launch."
+  ],
+  "sources": {
+    "tokens": "tokens.json",
+    "styles": "system.css",
+    "interactionStyles": "interactions.css",
+    "interactions": "interactions.js",
+    "components": "components.js",
+    "states": "states.js",
+    "guide": "AI-GUIDE.md",
+    "icons": "lucide-catalog.js"
+  },
+  "brand": {
+    "palette": [
+      "color.midnight",
+      "color.deep-blue",
+      "color.electric-cyan",
+      "color.signal-ice",
+      "color.white",
+      "color.black"
+    ],
+    "locales": {
+      "en": {
+        "font": "font.en",
+        "direction": "ltr"
+      },
+      "ar": {
+        "font": "font.ar",
+        "direction": "rtl"
+      }
+    },
+    "roles": [
+      "display",
+      "heading",
+      "title",
+      "body",
+      "label",
+      "caption"
+    ],
+    "logo": {
+      "default": "logo.brand-lockup-dark",
+      "inverse": "logo.brand-lockup-light",
+      "compact": "logo.symbol-dark",
+      "clearSpaceRatio": "logo.clear-space"
+    },
+    "icons": {
+      "family": "Lucide",
+      "inline": "icon.inline",
+      "control": "icon.control",
+      "feature": "icon.feature",
+      "stroke": "icon.stroke"
+    }
+  },
+  "page": {
+    "width": "layout.page-width",
+    "maxWidth": "layout.content",
+    "stackAt": "layout.page-stack",
+    "sectionSpacing": [
+      "layout.page-section-min",
+      "layout.page-section-max"
+    ],
+    "backgrounds": {
+      "voice": "semantic.voice-background",
+      "call": "semantic.call-background",
+      "services": "semantic.services-background",
+      "channels": "semantic.channels-background"
+    }
+  },
+  "coreSpacing": [
+    "space.4",
+    "space.8",
+    "space.12",
+    "space.16",
+    "space.24",
+    "space.32",
+    "space.48",
+    "space.64",
+    "space.96"
+  ],
+  "stateRoles": {
+    "focus": [
+      "border.focus",
+      "semantic.focus-offset"
+    ],
+    "hover": [
+      "semantic.action-hover",
+      "semantic.action-secondary-hover",
+      "motion.hover"
+    ],
+    "pressed": [
+      "semantic.action-pressed",
+      "semantic.action-secondary-pressed",
+      "semantic.press-scale"
+    ],
+    "disabled": [
+      "semantic.disabled-opacity",
+      "semantic.disabled-grayscale",
+      "semantic.unavailable-opacity"
+    ],
+    "loading": [
+      "semantic.busy-opacity",
+      "motion.spinner"
+    ],
+    "error": [
+      "semantic.error",
+      "semantic.error-border"
+    ],
+    "valid": [
+      "semantic.success"
+    ]
+  },
+  "components": {
+    "voice-player": {
+      "name": "Voice player",
+      "usage": "Use a real waveform and a fixed play button. Drag to preview, release to seek, or use the arrow keys. Offer three playback speeds.",
+      "spec": "48px play control · 48px seek area · 0.25 s keyboard steps",
+      "index": 0,
+      "preview": "#component-0",
+      "selector": "[data-component=\"voice-player\"]",
+      "stateSelector": "#component-0 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'voice-player')",
+      "states": [
+        "Ready",
+        "Playing",
+        "Paused",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.voice-player.avatar",
+        "component.voice-player.avatar-mobile",
+        "component.voice-player.play-size",
+        "component.voice-player.play-icon",
+        "component.voice-player.wave-height",
+        "component.voice-player.wave-gap",
+        "component.voice-player.wave-fill",
+        "component.voice-player.progress",
+        "component.voice-player.wave-min",
+        "component.voice-player.wave-range",
+        "component.voice-player.thumb",
+        "component.voice-player.stroke",
+        "component.voice-player.rate-width",
+        "component.voice-player.rate-height"
+      ],
+      "sharedGroups": [
+        "surface",
+        "component.buttons",
+        "component.glass-orb",
+        "component.dialog"
+      ]
+    },
+    "buttons": {
+      "name": "Buttons",
+      "usage": "Use a filled pill for the main action, an outline for a second choice and a white pill on dark artwork. Keep CTA labels free of arrows and chevrons.",
+      "spec": "44px height · 20px horizontal padding · 160ms transition",
+      "index": 1,
+      "preview": "#component-1",
+      "selector": "[data-component=\"buttons\"]",
+      "stateSelector": "#component-1 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'buttons')",
+      "states": [
+        "Default",
+        "Hover",
+        "Focus",
+        "Pressed",
+        "Loading",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.buttons.height",
+        "component.buttons.inset",
+        "component.buttons.fill",
+        "component.buttons.text",
+        "component.buttons.radius",
+        "component.buttons.secondary-fill",
+        "component.buttons.secondary-border",
+        "component.buttons.secondary-text",
+        "component.buttons.hover",
+        "component.buttons.pressed",
+        "component.buttons.weight",
+        "component.buttons.label",
+        "component.buttons.gap",
+        "component.buttons.duration",
+        "component.buttons.disabled-opacity",
+        "component.buttons.focus",
+        "component.buttons.loading-opacity",
+        "component.buttons.loading-size",
+        "component.buttons.secondary-hover",
+        "component.buttons.secondary-pressed",
+        "component.buttons.secondary-pressed-border",
+        "component.buttons.inverse-fill",
+        "component.buttons.inverse-text",
+        "component.buttons.inverse-ring"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "segmented-control": {
+      "name": "Segmented control",
+      "usage": "Switch related views in place. Keep the labels short and show a single active choice.",
+      "spec": "36px options · 4px inset · raised selection",
+      "index": 2,
+      "preview": "#component-2",
+      "selector": "[data-component=\"segmented-control\"]",
+      "stateSelector": "#component-2 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'segmented-control')",
+      "states": [
+        "English",
+        "Arabic",
+        "Focus",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.segmented-control.height",
+        "component.segmented-control.inset",
+        "component.segmented-control.padding",
+        "component.segmented-control.fill",
+        "component.segmented-control.selected",
+        "component.segmented-control.shadow",
+        "component.segmented-control.text",
+        "component.segmented-control.selected-text"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "service-card": {
+      "name": "Service card",
+      "usage": "Introduce one service with a brief outcome and a single action that reveals more detail.",
+      "spec": "24px title · 16px body · 24px radius",
+      "index": 3,
+      "preview": "#component-3",
+      "selector": "[data-component=\"service-card\"]",
+      "stateSelector": "#component-3 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'service-card')",
+      "states": [
+        "Default",
+        "Hover",
+        "Focus",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.service-card.title",
+        "component.service-card.body",
+        "component.service-card.radius"
+      ],
+      "sharedGroups": [
+        "surface",
+        "component.buttons",
+        "component.dialog"
+      ]
+    },
+    "accordion": {
+      "name": "Accordion",
+      "usage": "Let people scan questions, then open an answer with a click, Enter or Space. Reverse smoothly if they change their mind.",
+      "spec": "380ms open · 300ms close · instant with reduced motion",
+      "index": 4,
+      "preview": "#component-4",
+      "selector": "[data-component=\"accordion\"]",
+      "stateSelector": "#component-4 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'accordion')",
+      "states": [
+        "Collapsed",
+        "Expanded",
+        "Focus",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.accordion.question",
+        "component.accordion.answer",
+        "component.accordion.icon",
+        "component.accordion.open",
+        "component.accordion.close",
+        "component.accordion.easing"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "chat-composer": {
+      "name": "Chat composer",
+      "usage": "Let visitors try a question before starting a conversation. This local demo accepts text without sending it.",
+      "spec": "Single-line input · Enter to preview",
+      "index": 5,
+      "preview": "#component-5",
+      "selector": "[data-component=\"chat-composer\"]",
+      "stateSelector": "#component-5 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'chat-composer')",
+      "states": [
+        "Empty",
+        "Focus",
+        "Filled",
+        "Sent",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.chat-composer.send-size",
+        "component.chat-composer.send-icon",
+        "component.chat-composer.field-height",
+        "component.chat-composer.gap"
+      ],
+      "sharedGroups": [
+        "surface",
+        "component.buttons",
+        "field"
+      ]
+    },
+    "language-picker": {
+      "name": "Language picker",
+      "usage": "Offer a native selector when the available languages need more space than tabs.",
+      "spec": "44px field · mirrored Arabic sample",
+      "index": 6,
+      "preview": "#component-6",
+      "selector": "[data-component=\"language-picker\"]",
+      "stateSelector": "#component-6 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'language-picker')",
+      "states": [
+        "English",
+        "Arabic",
+        "Focus",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.language-picker.height",
+        "component.language-picker.icon-size",
+        "component.language-picker.icon-inset",
+        "component.language-picker.icon-color",
+        "component.language-picker.end-padding",
+        "component.language-picker.focus"
+      ],
+      "sharedGroups": [
+        "surface",
+        "field"
+      ]
+    },
+    "switch": {
+      "name": "Switch",
+      "usage": "Use a switch for a setting that takes effect immediately.",
+      "spec": "44px × 26px track · on and off states",
+      "index": 7,
+      "preview": "#component-7",
+      "selector": "[data-component=\"switch\"]",
+      "stateSelector": "#component-7 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'switch')",
+      "states": [
+        "Off",
+        "On",
+        "Focus",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.switch.width",
+        "component.switch.height",
+        "component.switch.thumb",
+        "component.switch.inset",
+        "component.switch.thumb-fill",
+        "component.switch.on",
+        "component.switch.off"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "filter-chips": {
+      "name": "Filter chips",
+      "usage": "Narrow a list to a single channel. Keep an option to restore the full list.",
+      "spec": "32px chips · selected fill",
+      "index": 8,
+      "preview": "#component-8",
+      "selector": "[data-component=\"filter-chips\"]",
+      "stateSelector": "#component-8 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'filter-chips')",
+      "states": [
+        "All",
+        "Voice",
+        "SMS",
+        "Web",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.filter-chips.gap",
+        "component.filter-chips.fill",
+        "component.filter-chips.text",
+        "component.filter-chips.active",
+        "component.filter-chips.active-text",
+        "component.filter-chips.inset-x",
+        "component.filter-chips.inset-y",
+        "component.filter-chips.height"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "speech-speed": {
+      "name": "Speech speed",
+      "usage": "Let listeners fine-tune the sample. Show the new value while they drag.",
+      "spec": "0.5× to 2× · 0.1× increments",
+      "index": 9,
+      "preview": "#component-9",
+      "selector": "[data-component=\"speech-speed\"]",
+      "stateSelector": "#component-9 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'speech-speed')",
+      "states": [
+        "Normal",
+        "Slow",
+        "Fast",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.speech-speed.accent",
+        "component.speech-speed.play-size",
+        "component.speech-speed.value"
+      ],
+      "sharedGroups": [
+        "surface",
+        "component.buttons",
+        "component.voice-player"
+      ]
+    },
+    "email-field": {
+      "name": "Email field",
+      "usage": "Check the address format before moving to the next step. This example stores nothing.",
+      "spec": "Email input · inline feedback",
+      "index": 10,
+      "preview": "#component-10",
+      "selector": "[data-component=\"email-field\"]",
+      "stateSelector": "#component-10 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'email-field')",
+      "states": [
+        "Empty",
+        "Focus",
+        "Filled",
+        "Error",
+        "Valid",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.email-field.border",
+        "component.email-field.invalid",
+        "component.email-field.error",
+        "component.email-field.valid"
+      ],
+      "sharedGroups": [
+        "surface",
+        "field",
+        "component.buttons"
+      ]
+    },
+    "checklist": {
+      "name": "Checklist",
+      "usage": "Show how many steps remain in a short setup process.",
+      "spec": "Native checkboxes · live progress",
+      "index": 11,
+      "preview": "#component-11",
+      "selector": "[data-component=\"checklist\"]",
+      "stateSelector": "#component-11 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'checklist')",
+      "states": [
+        "Empty",
+        "Partial",
+        "Complete",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.checklist.gap",
+        "component.checklist.check",
+        "component.checklist.progress"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "pagination": {
+      "name": "Pagination",
+      "usage": "Move between related examples without changing the surrounding layout.",
+      "spec": "40px arrows · bounded navigation",
+      "index": 12,
+      "preview": "#component-12",
+      "selector": "[data-component=\"pagination\"]",
+      "stateSelector": "#component-12 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'pagination')",
+      "states": [
+        "First",
+        "Middle",
+        "Last",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.pagination.arrow-size",
+        "component.pagination.arrow-icon",
+        "component.pagination.gap",
+        "component.pagination.muted"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "dialog": {
+      "name": "Dialog",
+      "usage": "Keep longer supporting information available without leaving the current view.",
+      "spec": "380ms open · 300ms close · Escape to dismiss",
+      "index": 13,
+      "preview": "#component-13",
+      "selector": "[data-component=\"dialog\"]",
+      "stateSelector": "#component-13 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'dialog')",
+      "states": [
+        "Closed",
+        "Open",
+        "Focus",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.dialog.padding",
+        "component.dialog.radius",
+        "component.dialog.scrim",
+        "component.dialog.close-size",
+        "component.dialog.width"
+      ],
+      "sharedGroups": [
+        "surface",
+        "component.buttons"
+      ]
+    },
+    "notification": {
+      "name": "Notification",
+      "usage": "Confirm a reversible action and offer a way to undo it.",
+      "spec": "Inline status · undo action",
+      "index": 14,
+      "preview": "#component-14",
+      "selector": "[data-component=\"notification\"]",
+      "stateSelector": "#component-14 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'notification')",
+      "states": [
+        "Default",
+        "Saved",
+        "Error"
+      ],
+      "tokens": [
+        "component.notification.error",
+        "component.notification.status",
+        "component.notification.gap"
+      ],
+      "sharedGroups": [
+        "surface",
+        "component.buttons"
+      ]
+    },
+    "comparison-table": {
+      "name": "Comparison table",
+      "usage": "Switch categories to compare sample agent configurations.",
+      "spec": "Category tabs · dotted rows · labeled checkmarks",
+      "index": 15,
+      "preview": "#component-15",
+      "selector": "[data-component=\"comparison-table\"]",
+      "stateSelector": "#component-15 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'comparison-table')",
+      "states": [
+        "Channels",
+        "Workflows",
+        "Support",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.comparison-table.marker",
+        "component.comparison-table.fill",
+        "component.comparison-table.icon",
+        "component.comparison-table.stroke",
+        "component.comparison-table.check",
+        "component.comparison-table.unavailable",
+        "component.comparison-table.tab-gap",
+        "component.comparison-table.divider"
+      ],
+      "sharedGroups": [
+        "surface",
+        "table",
+        "component.segmented-control"
+      ]
+    },
+    "data-table": {
+      "name": "Data table",
+      "usage": "Select a column heading to sort the sample agent directory. Select it again to reverse the order.",
+      "spec": "Sortable headings · text status labels",
+      "index": 16,
+      "preview": "#component-16",
+      "selector": "[data-component=\"data-table\"]",
+      "stateSelector": "#component-16 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'data-table')",
+      "states": [
+        "Ascending",
+        "Descending",
+        "Loading",
+        "Empty"
+      ],
+      "tokens": [
+        "component.data-table.sort-size",
+        "component.data-table.status-size",
+        "component.data-table.live",
+        "component.data-table.testing",
+        "component.data-table.draft",
+        "component.data-table.placeholder",
+        "component.data-table.divider"
+      ],
+      "sharedGroups": [
+        "surface",
+        "table"
+      ]
+    },
+    "plan-cards": {
+      "name": "Plan cards",
+      "usage": "Compare three rollout stages. Highlight one stage with the Signal background.",
+      "spec": "Full-width actions · feature lists · illustrative stages",
+      "index": 17,
+      "preview": "#component-17",
+      "selector": "[data-component=\"plan-cards\"]",
+      "stateSelector": "#component-17 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'plan-cards')",
+      "states": [
+        "Default",
+        "Pilot",
+        "Rollout",
+        "Expansion"
+      ],
+      "tokens": [
+        "component.plan-cards.header-height",
+        "component.plan-cards.header-padding",
+        "component.plan-cards.header-radius",
+        "component.plan-cards.header-fill",
+        "component.plan-cards.artwork",
+        "component.plan-cards.overlay",
+        "component.plan-cards.selected",
+        "component.plan-cards.icon",
+        "component.plan-cards.row-padding",
+        "component.plan-cards.check-stroke"
+      ],
+      "sharedGroups": [
+        "deck",
+        "component.buttons",
+        "component.dialog"
+      ]
+    },
+    "feature-cards": {
+      "name": "Feature cards",
+      "usage": "Use a Lucide icon and one example to explain each capability.",
+      "spec": "26px Lucide icons · equal-height columns · detail dialogs",
+      "index": 18,
+      "preview": "#component-18",
+      "selector": "[data-component=\"feature-cards\"]",
+      "stateSelector": "#component-18 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'feature-cards')",
+      "states": [
+        "Default",
+        "Hover",
+        "Focus",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.feature-cards.icon-size",
+        "component.feature-cards.tile-size",
+        "component.feature-cards.tile-radius",
+        "component.feature-cards.tile-fill",
+        "component.feature-cards.tile-shadow",
+        "component.feature-cards.foreground",
+        "component.feature-cards.panel",
+        "component.feature-cards.panel-height",
+        "component.feature-cards.stroke",
+        "component.feature-cards.hover-shadow"
+      ],
+      "sharedGroups": [
+        "deck",
+        "component.dialog"
+      ]
+    },
+    "footer": {
+      "name": "Footer",
+      "usage": "Group navigation and downloads by purpose. Keep the logo and primary action together.",
+      "spec": "Three link groups · responsive columns",
+      "index": 19,
+      "preview": "#component-19",
+      "selector": "[data-component=\"footer\"]",
+      "stateSelector": "#component-19 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'footer')",
+      "states": [
+        "Default",
+        "Dark",
+        "Compact"
+      ],
+      "tokens": [
+        "component.footer.fill",
+        "component.footer.text",
+        "component.footer.dark-fill",
+        "component.footer.dark-text",
+        "component.footer.dark-label",
+        "component.footer.link",
+        "component.footer.icon",
+        "component.footer.gap",
+        "component.footer.padding",
+        "component.footer.compact-padding"
+      ],
+      "sharedGroups": [
+        "component.buttons",
+        "logo"
+      ]
+    },
+    "glass-orb": {
+      "name": "Glass orb",
+      "usage": "Each orb shares its palette and wave direction with an Agenty background. Play a sample to see the glow respond to speech.",
+      "spec": "Voice-reactive WebGL · 768px transparent PNG",
+      "index": 20,
+      "preview": "#component-20",
+      "selector": "[data-component=\"glass-orb\"]",
+      "stateSelector": "#component-20 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'glass-orb')",
+      "states": [
+        "Signal",
+        "Prism",
+        "Amber",
+        "Coral",
+        "Rose",
+        "Sand"
+      ],
+      "tokens": [
+        "component.glass-orb.halo",
+        "component.glass-orb.swatch",
+        "component.glass-orb.swatch-mobile",
+        "component.glass-orb.size-mobile",
+        "component.glass-orb.overlay",
+        "component.glass-orb.playback",
+        "component.glass-orb.panel",
+        "component.glass-orb.size",
+        "component.glass-orb.default-size",
+        "component.glass-orb.default-halo",
+        "component.glass-orb.swatch-active"
+      ],
+      "sharedGroups": [
+        "component.buttons",
+        "orb",
+        "background"
+      ]
+    }
+  },
+  "tokens": {
+    "color.signal-ice": {
+      "type": "color",
+      "value": "#B2E8FF",
+      "layer": "foundation",
+      "css": "--ag-color-signal-ice",
+      "resolved": "#B2E8FF"
+    },
+    "color.electric-cyan": {
+      "type": "color",
+      "value": "#4CB8E5",
+      "layer": "foundation",
+      "css": "--ag-color-electric-cyan",
+      "resolved": "#4CB8E5"
+    },
+    "color.deep-blue": {
+      "type": "color",
+      "value": "#001962",
+      "layer": "foundation",
+      "css": "--ag-color-deep-blue",
+      "resolved": "#001962"
+    },
+    "color.midnight": {
+      "type": "color",
+      "value": "#010432",
+      "layer": "foundation",
+      "css": "--ag-color-midnight",
+      "resolved": "#010432"
+    },
+    "color.black": {
+      "type": "color",
+      "value": "#000000",
+      "layer": "foundation",
+      "css": "--ag-color-black",
+      "resolved": "#000000"
+    },
+    "color.white": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "layer": "foundation",
+      "css": "--ag-color-white",
+      "resolved": "#FFFFFF"
+    },
+    "color.slate-600": {
+      "type": "color",
+      "value": "#5d6273",
+      "layer": "foundation",
+      "css": "--ag-color-slate-600",
+      "resolved": "#5d6273"
+    },
+    "color.slate-100": {
+      "type": "color",
+      "value": "#e5e6ea",
+      "layer": "foundation",
+      "css": "--ag-color-slate-100",
+      "resolved": "#e5e6ea"
+    },
+    "color.mist": {
+      "type": "color",
+      "value": "#f5f6f8",
+      "layer": "foundation",
+      "css": "--ag-color-mist",
+      "resolved": "#f5f6f8"
+    },
+    "color.frost": {
+      "type": "color",
+      "value": "#fafbfc",
+      "layer": "foundation",
+      "css": "--ag-color-frost",
+      "resolved": "#fafbfc"
+    },
+    "color.midnight-4": {
+      "type": "color",
+      "value": "#01043209",
+      "layer": "foundation",
+      "css": "--ag-color-midnight-4",
+      "resolved": "#01043209"
+    },
+    "color.sky-50": {
+      "type": "color",
+      "value": "#f5faff",
+      "layer": "foundation",
+      "css": "--ag-color-sky-50",
+      "resolved": "#f5faff"
+    },
+    "color.sky-100": {
+      "type": "color",
+      "value": "#e7f5ff",
+      "layer": "foundation",
+      "css": "--ag-color-sky-100",
+      "resolved": "#e7f5ff"
+    },
+    "color.sky-200": {
+      "type": "color",
+      "value": "#dff3ff",
+      "layer": "foundation",
+      "css": "--ag-color-sky-200",
+      "resolved": "#dff3ff"
+    },
+    "color.slate-200": {
+      "type": "color",
+      "value": "#dedfe6",
+      "layer": "foundation",
+      "css": "--ag-color-slate-200",
+      "resolved": "#dedfe6"
+    },
+    "color.slate-300": {
+      "type": "color",
+      "value": "#cdd1dc",
+      "layer": "foundation",
+      "css": "--ag-color-slate-300",
+      "resolved": "#cdd1dc"
+    },
+    "color.slate-400": {
+      "type": "color",
+      "value": "#b4b9c6",
+      "layer": "foundation",
+      "css": "--ag-color-slate-400",
+      "resolved": "#b4b9c6"
+    },
+    "color.slate-500": {
+      "type": "color",
+      "value": "#808899",
+      "layer": "foundation",
+      "css": "--ag-color-slate-500",
+      "resolved": "#808899"
+    },
+    "color.slate-700": {
+      "type": "color",
+      "value": "#45495e",
+      "layer": "foundation",
+      "css": "--ag-color-slate-700",
+      "resolved": "#45495e"
+    },
+    "color.blue-50": {
+      "type": "color",
+      "value": "#e8edf6",
+      "layer": "foundation",
+      "css": "--ag-color-blue-50",
+      "resolved": "#e8edf6"
+    },
+    "color.blue-100": {
+      "type": "color",
+      "value": "#e7eefb",
+      "layer": "foundation",
+      "css": "--ag-color-blue-100",
+      "resolved": "#e7eefb"
+    },
+    "color.blue-200": {
+      "type": "color",
+      "value": "#e5efff",
+      "layer": "foundation",
+      "css": "--ag-color-blue-200",
+      "resolved": "#e5efff"
+    },
+    "color.blue-300": {
+      "type": "color",
+      "value": "#cbdaf2",
+      "layer": "foundation",
+      "css": "--ag-color-blue-300",
+      "resolved": "#cbdaf2"
+    },
+    "color.blue-500": {
+      "type": "color",
+      "value": "#3778cf",
+      "layer": "foundation",
+      "css": "--ag-color-blue-500",
+      "resolved": "#3778cf"
+    },
+    "color.blue-600": {
+      "type": "color",
+      "value": "#1258a7",
+      "layer": "foundation",
+      "css": "--ag-color-blue-600",
+      "resolved": "#1258a7"
+    },
+    "color.blue-700": {
+      "type": "color",
+      "value": "#1850a3",
+      "layer": "foundation",
+      "css": "--ag-color-blue-700",
+      "resolved": "#1850a3"
+    },
+    "color.blue-800": {
+      "type": "color",
+      "value": "#182f78",
+      "layer": "foundation",
+      "css": "--ag-color-blue-800",
+      "resolved": "#182f78"
+    },
+    "color.green-700": {
+      "type": "color",
+      "value": "#166446",
+      "layer": "foundation",
+      "css": "--ag-color-green-700",
+      "resolved": "#166446"
+    },
+    "color.red-600": {
+      "type": "color",
+      "value": "#bc283a",
+      "layer": "foundation",
+      "css": "--ag-color-red-600",
+      "resolved": "#bc283a"
+    },
+    "color.red-700": {
+      "type": "color",
+      "value": "#a72035",
+      "layer": "foundation",
+      "css": "--ag-color-red-700",
+      "resolved": "#a72035"
+    },
+    "color.amber-100": {
+      "type": "color",
+      "value": "#fff0d5",
+      "layer": "foundation",
+      "css": "--ag-color-amber-100",
+      "resolved": "#fff0d5"
+    },
+    "color.silver-100": {
+      "type": "color",
+      "value": "#f7f8fa",
+      "layer": "foundation",
+      "css": "--ag-color-silver-100",
+      "resolved": "#f7f8fa"
+    },
+    "color.silver-200": {
+      "type": "color",
+      "value": "#dce0e8",
+      "layer": "foundation",
+      "css": "--ag-color-silver-200",
+      "resolved": "#dce0e8"
+    },
+    "color.silver-300": {
+      "type": "color",
+      "value": "#dadce3",
+      "layer": "foundation",
+      "css": "--ag-color-silver-300",
+      "resolved": "#dadce3"
+    },
+    "color.silver-400": {
+      "type": "color",
+      "value": "#aebbd0",
+      "layer": "foundation",
+      "css": "--ag-color-silver-400",
+      "resolved": "#aebbd0"
+    },
+    "color.silver-500": {
+      "type": "color",
+      "value": "#9dafc8",
+      "layer": "foundation",
+      "css": "--ag-color-silver-500",
+      "resolved": "#9dafc8"
+    },
+    "color.cloud-100": {
+      "type": "color",
+      "value": "#f0f2f6",
+      "layer": "foundation",
+      "css": "--ag-color-cloud-100",
+      "resolved": "#f0f2f6"
+    },
+    "color.cloud-200": {
+      "type": "color",
+      "value": "#e3f2ff",
+      "layer": "foundation",
+      "css": "--ag-color-cloud-200",
+      "resolved": "#e3f2ff"
+    },
+    "color.cloud-300": {
+      "type": "color",
+      "value": "#01043212",
+      "layer": "foundation",
+      "css": "--ag-color-cloud-300",
+      "resolved": "#01043212"
+    },
+    "color.cloud-400": {
+      "type": "color",
+      "value": "#01043255",
+      "layer": "foundation",
+      "css": "--ag-color-cloud-400",
+      "resolved": "#01043255"
+    },
+    "color.white-96": {
+      "type": "color",
+      "value": "#fffffff5",
+      "layer": "foundation",
+      "css": "--ag-color-white-96",
+      "resolved": "#fffffff5"
+    },
+    "color.white-44": {
+      "type": "color",
+      "value": "#ffffff70",
+      "layer": "foundation",
+      "css": "--ag-color-white-44",
+      "resolved": "#ffffff70"
+    },
+    "color.white-9": {
+      "type": "color",
+      "value": "#ffffff16",
+      "layer": "foundation",
+      "css": "--ag-color-white-9",
+      "resolved": "#ffffff16"
+    },
+    "color.white-50": {
+      "type": "color",
+      "value": "#ffffff80",
+      "layer": "foundation",
+      "css": "--ag-color-white-50",
+      "resolved": "#ffffff80"
+    },
+    "color.white-22": {
+      "type": "color",
+      "value": "#ffffff38",
+      "layer": "foundation",
+      "css": "--ag-color-white-22",
+      "resolved": "#ffffff38"
+    },
+    "size.1": {
+      "type": "dimension",
+      "value": "1px",
+      "layer": "foundation",
+      "css": "--ag-size-1",
+      "resolved": "1px"
+    },
+    "size.2": {
+      "type": "dimension",
+      "value": "2px",
+      "layer": "foundation",
+      "css": "--ag-size-2",
+      "resolved": "2px"
+    },
+    "size.3": {
+      "type": "dimension",
+      "value": "3px",
+      "layer": "foundation",
+      "css": "--ag-size-3",
+      "resolved": "3px"
+    },
+    "size.4": {
+      "type": "dimension",
+      "value": "4px",
+      "layer": "foundation",
+      "css": "--ag-size-4",
+      "resolved": "4px"
+    },
+    "size.6": {
+      "type": "dimension",
+      "value": "6px",
+      "layer": "foundation",
+      "css": "--ag-size-6",
+      "resolved": "6px"
+    },
+    "size.8": {
+      "type": "dimension",
+      "value": "8px",
+      "layer": "foundation",
+      "css": "--ag-size-8",
+      "resolved": "8px"
+    },
+    "size.9": {
+      "type": "dimension",
+      "value": "9px",
+      "layer": "foundation",
+      "css": "--ag-size-9",
+      "resolved": "9px"
+    },
+    "size.10": {
+      "type": "dimension",
+      "value": "10px",
+      "layer": "foundation",
+      "css": "--ag-size-10",
+      "resolved": "10px"
+    },
+    "size.12": {
+      "type": "dimension",
+      "value": "12px",
+      "layer": "foundation",
+      "css": "--ag-size-12",
+      "resolved": "12px"
+    },
+    "size.13": {
+      "type": "dimension",
+      "value": "13px",
+      "layer": "foundation",
+      "css": "--ag-size-13",
+      "resolved": "13px"
+    },
+    "size.14": {
+      "type": "dimension",
+      "value": "14px",
+      "layer": "foundation",
+      "css": "--ag-size-14",
+      "resolved": "14px"
+    },
+    "size.16": {
+      "type": "dimension",
+      "value": "16px",
+      "layer": "foundation",
+      "css": "--ag-size-16",
+      "resolved": "16px"
+    },
+    "size.18": {
+      "type": "dimension",
+      "value": "18px",
+      "layer": "foundation",
+      "css": "--ag-size-18",
+      "resolved": "18px"
+    },
+    "size.19": {
+      "type": "dimension",
+      "value": "19px",
+      "layer": "foundation",
+      "css": "--ag-size-19",
+      "resolved": "19px"
+    },
+    "size.20": {
+      "type": "dimension",
+      "value": "20px",
+      "layer": "foundation",
+      "css": "--ag-size-20",
+      "resolved": "20px"
+    },
+    "size.22": {
+      "type": "dimension",
+      "value": "22px",
+      "layer": "foundation",
+      "css": "--ag-size-22",
+      "resolved": "22px"
+    },
+    "size.24": {
+      "type": "dimension",
+      "value": "24px",
+      "layer": "foundation",
+      "css": "--ag-size-24",
+      "resolved": "24px"
+    },
+    "size.26": {
+      "type": "dimension",
+      "value": "26px",
+      "layer": "foundation",
+      "css": "--ag-size-26",
+      "resolved": "26px"
+    },
+    "size.28": {
+      "type": "dimension",
+      "value": "28px",
+      "layer": "foundation",
+      "css": "--ag-size-28",
+      "resolved": "28px"
+    },
+    "size.30": {
+      "type": "dimension",
+      "value": "30px",
+      "layer": "foundation",
+      "css": "--ag-size-30",
+      "resolved": "30px"
+    },
+    "size.32": {
+      "type": "dimension",
+      "value": "32px",
+      "layer": "foundation",
+      "css": "--ag-size-32",
+      "resolved": "32px"
+    },
+    "size.34": {
+      "type": "dimension",
+      "value": "34px",
+      "layer": "foundation",
+      "css": "--ag-size-34",
+      "resolved": "34px"
+    },
+    "size.36": {
+      "type": "dimension",
+      "value": "36px",
+      "layer": "foundation",
+      "css": "--ag-size-36",
+      "resolved": "36px"
+    },
+    "size.38": {
+      "type": "dimension",
+      "value": "38px",
+      "layer": "foundation",
+      "css": "--ag-size-38",
+      "resolved": "38px"
+    },
+    "size.40": {
+      "type": "dimension",
+      "value": "40px",
+      "layer": "foundation",
+      "css": "--ag-size-40",
+      "resolved": "40px"
+    },
+    "size.42": {
+      "type": "dimension",
+      "value": "42px",
+      "layer": "foundation",
+      "css": "--ag-size-42",
+      "resolved": "42px"
+    },
+    "size.44": {
+      "type": "dimension",
+      "value": "44px",
+      "layer": "foundation",
+      "css": "--ag-size-44",
+      "resolved": "44px"
+    },
+    "size.48": {
+      "type": "dimension",
+      "value": "48px",
+      "layer": "foundation",
+      "css": "--ag-size-48",
+      "resolved": "48px"
+    },
+    "size.54": {
+      "type": "dimension",
+      "value": "54px",
+      "layer": "foundation",
+      "css": "--ag-size-54",
+      "resolved": "54px"
+    },
+    "size.56": {
+      "type": "dimension",
+      "value": "56px",
+      "layer": "foundation",
+      "css": "--ag-size-56",
+      "resolved": "56px"
+    },
+    "size.62": {
+      "type": "dimension",
+      "value": "62px",
+      "layer": "foundation",
+      "css": "--ag-size-62",
+      "resolved": "62px"
+    },
+    "size.80": {
+      "type": "dimension",
+      "value": "80px",
+      "layer": "foundation",
+      "css": "--ag-size-80",
+      "resolved": "80px"
+    },
+    "size.82": {
+      "type": "dimension",
+      "value": "82px",
+      "layer": "foundation",
+      "css": "--ag-size-82",
+      "resolved": "82px"
+    },
+    "size.90": {
+      "type": "dimension",
+      "value": "90px",
+      "layer": "foundation",
+      "css": "--ag-size-90",
+      "resolved": "90px"
+    },
+    "size.100": {
+      "type": "dimension",
+      "value": "100px",
+      "layer": "foundation",
+      "css": "--ag-size-100",
+      "resolved": "100px"
+    },
+    "size.112": {
+      "type": "dimension",
+      "value": "112px",
+      "layer": "foundation",
+      "css": "--ag-size-112",
+      "resolved": "112px"
+    },
+    "size.124": {
+      "type": "dimension",
+      "value": "124px",
+      "layer": "foundation",
+      "css": "--ag-size-124",
+      "resolved": "124px"
+    },
+    "size.126": {
+      "type": "dimension",
+      "value": "126px",
+      "layer": "foundation",
+      "css": "--ag-size-126",
+      "resolved": "126px"
+    },
+    "size.130": {
+      "type": "dimension",
+      "value": "130px",
+      "layer": "foundation",
+      "css": "--ag-size-130",
+      "resolved": "130px"
+    },
+    "size.140": {
+      "type": "dimension",
+      "value": "140px",
+      "layer": "foundation",
+      "css": "--ag-size-140",
+      "resolved": "140px"
+    },
+    "size.144": {
+      "type": "dimension",
+      "value": "144px",
+      "layer": "foundation",
+      "css": "--ag-size-144",
+      "resolved": "144px"
+    },
+    "size.150": {
+      "type": "dimension",
+      "value": "150px",
+      "layer": "foundation",
+      "css": "--ag-size-150",
+      "resolved": "150px"
+    },
+    "size.156": {
+      "type": "dimension",
+      "value": "156px",
+      "layer": "foundation",
+      "css": "--ag-size-156",
+      "resolved": "156px"
+    },
+    "size.170": {
+      "type": "dimension",
+      "value": "170px",
+      "layer": "foundation",
+      "css": "--ag-size-170",
+      "resolved": "170px"
+    },
+    "size.220": {
+      "type": "dimension",
+      "value": "220px",
+      "layer": "foundation",
+      "css": "--ag-size-220",
+      "resolved": "220px"
+    },
+    "size.225": {
+      "type": "dimension",
+      "value": "225px",
+      "layer": "foundation",
+      "css": "--ag-size-225",
+      "resolved": "225px"
+    },
+    "size.270": {
+      "type": "dimension",
+      "value": "270px",
+      "layer": "foundation",
+      "css": "--ag-size-270",
+      "resolved": "270px"
+    },
+    "size.310": {
+      "type": "dimension",
+      "value": "310px",
+      "layer": "foundation",
+      "css": "--ag-size-310",
+      "resolved": "310px"
+    },
+    "size.400": {
+      "type": "dimension",
+      "value": "400px",
+      "layer": "foundation",
+      "css": "--ag-size-400",
+      "resolved": "400px"
+    },
+    "size.420": {
+      "type": "dimension",
+      "value": "420px",
+      "layer": "foundation",
+      "css": "--ag-size-420",
+      "resolved": "420px"
+    },
+    "size.440": {
+      "type": "dimension",
+      "value": "440px",
+      "layer": "foundation",
+      "css": "--ag-size-440",
+      "resolved": "440px"
+    },
+    "size.460": {
+      "type": "dimension",
+      "value": "460px",
+      "layer": "foundation",
+      "css": "--ag-size-460",
+      "resolved": "460px"
+    },
+    "size.560": {
+      "type": "dimension",
+      "value": "560px",
+      "layer": "foundation",
+      "css": "--ag-size-560",
+      "resolved": "560px"
+    },
+    "size.570": {
+      "type": "dimension",
+      "value": "570px",
+      "layer": "foundation",
+      "css": "--ag-size-570",
+      "resolved": "570px"
+    },
+    "size.600": {
+      "type": "dimension",
+      "value": "600px",
+      "layer": "foundation",
+      "css": "--ag-size-600",
+      "resolved": "600px"
+    },
+    "size.660": {
+      "type": "dimension",
+      "value": "660px",
+      "layer": "foundation",
+      "css": "--ag-size-660",
+      "resolved": "660px"
+    },
+    "size.740": {
+      "type": "dimension",
+      "value": "740px",
+      "layer": "foundation",
+      "css": "--ag-size-740",
+      "resolved": "740px"
+    },
+    "size.760": {
+      "type": "dimension",
+      "value": "760px",
+      "layer": "foundation",
+      "css": "--ag-size-760",
+      "resolved": "760px"
+    },
+    "space.1": {
+      "type": "dimension",
+      "value": "1px",
+      "layer": "foundation",
+      "css": "--ag-space-1",
+      "resolved": "1px"
+    },
+    "space.2": {
+      "type": "dimension",
+      "value": "2px",
+      "layer": "foundation",
+      "css": "--ag-space-2",
+      "resolved": "2px"
+    },
+    "space.3": {
+      "type": "dimension",
+      "value": "3px",
+      "layer": "foundation",
+      "css": "--ag-space-3",
+      "resolved": "3px"
+    },
+    "space.4": {
+      "type": "dimension",
+      "value": "4px",
+      "layer": "foundation",
+      "css": "--ag-space-4",
+      "resolved": "4px"
+    },
+    "space.5": {
+      "type": "dimension",
+      "value": "5px",
+      "layer": "foundation",
+      "css": "--ag-space-5",
+      "resolved": "5px"
+    },
+    "space.6": {
+      "type": "dimension",
+      "value": "6px",
+      "layer": "foundation",
+      "css": "--ag-space-6",
+      "resolved": "6px"
+    },
+    "space.7": {
+      "type": "dimension",
+      "value": "7px",
+      "layer": "foundation",
+      "css": "--ag-space-7",
+      "resolved": "7px"
+    },
+    "space.8": {
+      "type": "dimension",
+      "value": "8px",
+      "layer": "foundation",
+      "css": "--ag-space-8",
+      "resolved": "8px"
+    },
+    "space.9": {
+      "type": "dimension",
+      "value": "9px",
+      "layer": "foundation",
+      "css": "--ag-space-9",
+      "resolved": "9px"
+    },
+    "space.10": {
+      "type": "dimension",
+      "value": "10px",
+      "layer": "foundation",
+      "css": "--ag-space-10",
+      "resolved": "10px"
+    },
+    "space.11": {
+      "type": "dimension",
+      "value": "11px",
+      "layer": "foundation",
+      "css": "--ag-space-11",
+      "resolved": "11px"
+    },
+    "space.12": {
+      "type": "dimension",
+      "value": "12px",
+      "layer": "foundation",
+      "css": "--ag-space-12",
+      "resolved": "12px"
+    },
+    "space.13": {
+      "type": "dimension",
+      "value": "13px",
+      "layer": "foundation",
+      "css": "--ag-space-13",
+      "resolved": "13px"
+    },
+    "space.14": {
+      "type": "dimension",
+      "value": "14px",
+      "layer": "foundation",
+      "css": "--ag-space-14",
+      "resolved": "14px"
+    },
+    "space.15": {
+      "type": "dimension",
+      "value": "15px",
+      "layer": "foundation",
+      "css": "--ag-space-15",
+      "resolved": "15px"
+    },
+    "space.16": {
+      "type": "dimension",
+      "value": "16px",
+      "layer": "foundation",
+      "css": "--ag-space-16",
+      "resolved": "16px"
+    },
+    "space.17": {
+      "type": "dimension",
+      "value": "17px",
+      "layer": "foundation",
+      "css": "--ag-space-17",
+      "resolved": "17px"
+    },
+    "space.18": {
+      "type": "dimension",
+      "value": "18px",
+      "layer": "foundation",
+      "css": "--ag-space-18",
+      "resolved": "18px"
+    },
+    "space.20": {
+      "type": "dimension",
+      "value": "20px",
+      "layer": "foundation",
+      "css": "--ag-space-20",
+      "resolved": "20px"
+    },
+    "space.21": {
+      "type": "dimension",
+      "value": "21px",
+      "layer": "foundation",
+      "css": "--ag-space-21",
+      "resolved": "21px"
+    },
+    "space.22": {
+      "type": "dimension",
+      "value": "22px",
+      "layer": "foundation",
+      "css": "--ag-space-22",
+      "resolved": "22px"
+    },
+    "space.23": {
+      "type": "dimension",
+      "value": "23px",
+      "layer": "foundation",
+      "css": "--ag-space-23",
+      "resolved": "23px"
+    },
+    "space.24": {
+      "type": "dimension",
+      "value": "24px",
+      "layer": "foundation",
+      "css": "--ag-space-24",
+      "resolved": "24px"
+    },
+    "space.26": {
+      "type": "dimension",
+      "value": "26px",
+      "layer": "foundation",
+      "css": "--ag-space-26",
+      "resolved": "26px"
+    },
+    "space.28": {
+      "type": "dimension",
+      "value": "28px",
+      "layer": "foundation",
+      "css": "--ag-space-28",
+      "resolved": "28px"
+    },
+    "space.30": {
+      "type": "dimension",
+      "value": "30px",
+      "layer": "foundation",
+      "css": "--ag-space-30",
+      "resolved": "30px"
+    },
+    "space.32": {
+      "type": "dimension",
+      "value": "32px",
+      "layer": "foundation",
+      "css": "--ag-space-32",
+      "resolved": "32px"
+    },
+    "space.34": {
+      "type": "dimension",
+      "value": "34px",
+      "layer": "foundation",
+      "css": "--ag-space-34",
+      "resolved": "34px"
+    },
+    "space.36": {
+      "type": "dimension",
+      "value": "36px",
+      "layer": "foundation",
+      "css": "--ag-space-36",
+      "resolved": "36px"
+    },
+    "space.38": {
+      "type": "dimension",
+      "value": "38px",
+      "layer": "foundation",
+      "css": "--ag-space-38",
+      "resolved": "38px"
+    },
+    "space.40": {
+      "type": "dimension",
+      "value": "40px",
+      "layer": "foundation",
+      "css": "--ag-space-40",
+      "resolved": "40px"
+    },
+    "space.42": {
+      "type": "dimension",
+      "value": "42px",
+      "layer": "foundation",
+      "css": "--ag-space-42",
+      "resolved": "42px"
+    },
+    "space.44": {
+      "type": "dimension",
+      "value": "44px",
+      "layer": "foundation",
+      "css": "--ag-space-44",
+      "resolved": "44px"
+    },
+    "space.48": {
+      "type": "dimension",
+      "value": "48px",
+      "layer": "foundation",
+      "css": "--ag-space-48",
+      "resolved": "48px"
+    },
+    "space.54": {
+      "type": "dimension",
+      "value": "54px",
+      "layer": "foundation",
+      "css": "--ag-space-54",
+      "resolved": "54px"
+    },
+    "space.56": {
+      "type": "dimension",
+      "value": "56px",
+      "layer": "foundation",
+      "css": "--ag-space-56",
+      "resolved": "56px"
+    },
+    "space.64": {
+      "type": "dimension",
+      "value": "64px",
+      "layer": "foundation",
+      "css": "--ag-space-64",
+      "resolved": "64px"
+    },
+    "space.72": {
+      "type": "dimension",
+      "value": "72px",
+      "layer": "foundation",
+      "css": "--ag-space-72",
+      "resolved": "72px"
+    },
+    "space.76": {
+      "type": "dimension",
+      "value": "76px",
+      "layer": "foundation",
+      "css": "--ag-space-76",
+      "resolved": "76px"
+    },
+    "space.84": {
+      "type": "dimension",
+      "value": "84px",
+      "layer": "foundation",
+      "css": "--ag-space-84",
+      "resolved": "84px"
+    },
+    "space.88": {
+      "type": "dimension",
+      "value": "88px",
+      "layer": "foundation",
+      "css": "--ag-space-88",
+      "resolved": "88px"
+    },
+    "space.90": {
+      "type": "dimension",
+      "value": "90px",
+      "layer": "foundation",
+      "css": "--ag-space-90",
+      "resolved": "90px"
+    },
+    "space.96": {
+      "type": "dimension",
+      "value": "96px",
+      "layer": "foundation",
+      "css": "--ag-space-96",
+      "resolved": "96px"
+    },
+    "space.98": {
+      "type": "dimension",
+      "value": "98px",
+      "layer": "foundation",
+      "css": "--ag-space-98",
+      "resolved": "98px"
+    },
+    "space.110": {
+      "type": "dimension",
+      "value": "110px",
+      "layer": "foundation",
+      "css": "--ag-space-110",
+      "resolved": "110px"
+    },
+    "radius.card": {
+      "type": "dimension",
+      "value": "12px",
+      "layer": "foundation",
+      "css": "--ag-radius-card",
+      "resolved": "12px"
+    },
+    "radius.pill": {
+      "type": "dimension",
+      "value": "999px",
+      "layer": "foundation",
+      "css": "--ag-radius-pill",
+      "resolved": "999px"
+    },
+    "radius.circle": {
+      "type": "dimension",
+      "value": "50%",
+      "layer": "foundation",
+      "css": "--ag-radius-circle",
+      "resolved": "50%"
+    },
+    "radius.4": {
+      "type": "dimension",
+      "value": "4px",
+      "layer": "foundation",
+      "css": "--ag-radius-4",
+      "resolved": "4px"
+    },
+    "radius.9": {
+      "type": "dimension",
+      "value": "9px",
+      "layer": "foundation",
+      "css": "--ag-radius-9",
+      "resolved": "9px"
+    },
+    "radius.13": {
+      "type": "dimension",
+      "value": "13px",
+      "layer": "foundation",
+      "css": "--ag-radius-13",
+      "resolved": "13px"
+    },
+    "radius.15": {
+      "type": "dimension",
+      "value": "15px",
+      "layer": "foundation",
+      "css": "--ag-radius-15",
+      "resolved": "15px"
+    },
+    "radius.16": {
+      "type": "dimension",
+      "value": "16px",
+      "layer": "foundation",
+      "css": "--ag-radius-16",
+      "resolved": "16px"
+    },
+    "radius.17": {
+      "type": "dimension",
+      "value": "17px",
+      "layer": "foundation",
+      "css": "--ag-radius-17",
+      "resolved": "17px"
+    },
+    "radius.18": {
+      "type": "dimension",
+      "value": "18px",
+      "layer": "foundation",
+      "css": "--ag-radius-18",
+      "resolved": "18px"
+    },
+    "radius.20": {
+      "type": "dimension",
+      "value": "20px",
+      "layer": "foundation",
+      "css": "--ag-radius-20",
+      "resolved": "20px"
+    },
+    "radius.24": {
+      "type": "dimension",
+      "value": "24px",
+      "layer": "foundation",
+      "css": "--ag-radius-24",
+      "resolved": "24px"
+    },
+    "radius.32": {
+      "type": "dimension",
+      "value": "32px",
+      "layer": "foundation",
+      "css": "--ag-radius-32",
+      "resolved": "32px"
+    },
+    "font-size.12": {
+      "type": "dimension",
+      "value": "12px",
+      "layer": "foundation",
+      "css": "--ag-font-size-12",
+      "resolved": "12px"
+    },
+    "font-size.13": {
+      "type": "dimension",
+      "value": "13px",
+      "layer": "foundation",
+      "css": "--ag-font-size-13",
+      "resolved": "13px"
+    },
+    "font-size.14": {
+      "type": "dimension",
+      "value": "14px",
+      "layer": "foundation",
+      "css": "--ag-font-size-14",
+      "resolved": "14px"
+    },
+    "font-size.15": {
+      "type": "dimension",
+      "value": "15px",
+      "layer": "foundation",
+      "css": "--ag-font-size-15",
+      "resolved": "15px"
+    },
+    "font-size.16": {
+      "type": "dimension",
+      "value": "16px",
+      "layer": "foundation",
+      "css": "--ag-font-size-16",
+      "resolved": "16px"
+    },
+    "font-size.17": {
+      "type": "dimension",
+      "value": "17px",
+      "layer": "foundation",
+      "css": "--ag-font-size-17",
+      "resolved": "17px"
+    },
+    "font-size.18": {
+      "type": "dimension",
+      "value": "18px",
+      "layer": "foundation",
+      "css": "--ag-font-size-18",
+      "resolved": "18px"
+    },
+    "font-size.19": {
+      "type": "dimension",
+      "value": "19px",
+      "layer": "foundation",
+      "css": "--ag-font-size-19",
+      "resolved": "19px"
+    },
+    "font-size.20": {
+      "type": "dimension",
+      "value": "20px",
+      "layer": "foundation",
+      "css": "--ag-font-size-20",
+      "resolved": "20px"
+    },
+    "font-size.22": {
+      "type": "dimension",
+      "value": "22px",
+      "layer": "foundation",
+      "css": "--ag-font-size-22",
+      "resolved": "22px"
+    },
+    "font-size.24": {
+      "type": "dimension",
+      "value": "24px",
+      "layer": "foundation",
+      "css": "--ag-font-size-24",
+      "resolved": "24px"
+    },
+    "font-size.26": {
+      "type": "dimension",
+      "value": "26px",
+      "layer": "foundation",
+      "css": "--ag-font-size-26",
+      "resolved": "26px"
+    },
+    "font-size.27": {
+      "type": "dimension",
+      "value": "27px",
+      "layer": "foundation",
+      "css": "--ag-font-size-27",
+      "resolved": "27px"
+    },
+    "font-size.30": {
+      "type": "dimension",
+      "value": "30px",
+      "layer": "foundation",
+      "css": "--ag-font-size-30",
+      "resolved": "30px"
+    },
+    "font-size.32": {
+      "type": "dimension",
+      "value": "32px",
+      "layer": "foundation",
+      "css": "--ag-font-size-32",
+      "resolved": "32px"
+    },
+    "font-size.36": {
+      "type": "dimension",
+      "value": "36px",
+      "layer": "foundation",
+      "css": "--ag-font-size-36",
+      "resolved": "36px"
+    },
+    "font-size.40": {
+      "type": "dimension",
+      "value": "40px",
+      "layer": "foundation",
+      "css": "--ag-font-size-40",
+      "resolved": "40px"
+    },
+    "font-size.42": {
+      "type": "dimension",
+      "value": "42px",
+      "layer": "foundation",
+      "css": "--ag-font-size-42",
+      "resolved": "42px"
+    },
+    "font-size.44": {
+      "type": "dimension",
+      "value": "44px",
+      "layer": "foundation",
+      "css": "--ag-font-size-44",
+      "resolved": "44px"
+    },
+    "font-size.56": {
+      "type": "dimension",
+      "value": "56px",
+      "layer": "foundation",
+      "css": "--ag-font-size-56",
+      "resolved": "56px"
+    },
+    "font-size.64": {
+      "type": "dimension",
+      "value": "64px",
+      "layer": "foundation",
+      "css": "--ag-font-size-64",
+      "resolved": "64px"
+    },
+    "weight.regular": {
+      "type": "number",
+      "value": "400",
+      "layer": "foundation",
+      "css": "--ag-weight-regular",
+      "resolved": "400"
+    },
+    "weight.medium": {
+      "type": "number",
+      "value": "500",
+      "layer": "foundation",
+      "css": "--ag-weight-medium",
+      "resolved": "500"
+    },
+    "weight.bold": {
+      "type": "number",
+      "value": "700",
+      "layer": "foundation",
+      "css": "--ag-weight-bold",
+      "resolved": "700"
+    },
+    "weight.book": {
+      "type": "number",
+      "value": "400",
+      "layer": "foundation",
+      "css": "--ag-weight-book",
+      "resolved": "400"
+    },
+    "leading.tight": {
+      "type": "number",
+      "value": "1.1",
+      "layer": "foundation",
+      "css": "--ag-leading-tight",
+      "resolved": "1.1"
+    },
+    "leading.text": {
+      "type": "number",
+      "value": "1.5",
+      "layer": "foundation",
+      "css": "--ag-leading-text",
+      "resolved": "1.5"
+    },
+    "leading.table": {
+      "type": "number",
+      "value": "1.3",
+      "layer": "foundation",
+      "css": "--ag-leading-table",
+      "resolved": "1.3"
+    },
+    "tracking.title": {
+      "type": "dimension",
+      "value": "-.03em",
+      "layer": "foundation",
+      "css": "--ag-tracking-title",
+      "resolved": "-.03em"
+    },
+    "tracking.label": {
+      "type": "dimension",
+      "value": "-.02em",
+      "layer": "foundation",
+      "css": "--ag-tracking-label",
+      "resolved": "-.02em"
+    },
+    "tracking.brand": {
+      "type": "dimension",
+      "value": "-.035em",
+      "layer": "foundation",
+      "css": "--ag-tracking-brand",
+      "resolved": "-.035em"
+    },
+    "tracking.display": {
+      "type": "dimension",
+      "value": "-.04em",
+      "layer": "foundation",
+      "css": "--ag-tracking-display",
+      "resolved": "-.04em"
+    },
+    "tracking.counter": {
+      "type": "dimension",
+      "value": ".05em",
+      "layer": "foundation",
+      "css": "--ag-tracking-counter",
+      "resolved": ".05em"
+    },
+    "font.en": {
+      "type": "fontFamily",
+      "value": "\"IBM Plex Sans\", {font.ar}, sans-serif",
+      "description": "IBM Plex Sans for English. Inline Arabic characters in mixed text and form inputs use the Arabic font token.",
+      "layer": "foundation",
+      "css": "--ag-font-en",
+      "resolved": "\"IBM Plex Sans\", \"Almarai\", sans-serif"
+    },
+    "font.ar": {
+      "type": "fontFamily",
+      "value": "\"Almarai\"",
+      "description": "Almarai is the exclusive Arabic brand typeface. Use lang=\"ar\" and dir=\"rtl\".",
+      "layer": "foundation",
+      "css": "--ag-font-ar",
+      "resolved": "\"Almarai\""
+    },
+    "font.mono": {
+      "type": "fontFamily",
+      "value": "ui-monospace, \"SFMono-Regular\", Consolas, monospace",
+      "layer": "foundation",
+      "css": "--ag-font-mono",
+      "resolved": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
+    },
+    "font.icon": {
+      "type": "fontFamily",
+      "value": "Lucide",
+      "layer": "foundation",
+      "css": "--ag-font-icon",
+      "resolved": "Lucide"
+    },
+    "type.en-display-size": {
+      "type": "dimension",
+      "value": "{font-size.64}",
+      "layer": "semantic",
+      "css": "--ag-type-en-display-size",
+      "resolved": "64px"
+    },
+    "type.en-display-line": {
+      "type": "number",
+      "value": "1.08",
+      "layer": "semantic",
+      "css": "--ag-type-en-display-line",
+      "resolved": "1.08"
+    },
+    "type.en-display-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-en-display-weight",
+      "resolved": "400"
+    },
+    "type.en-display-mobile": {
+      "type": "dimension",
+      "value": "{font-size.44}",
+      "layer": "semantic",
+      "css": "--ag-type-en-display-mobile",
+      "resolved": "44px"
+    },
+    "type.ar-display-size": {
+      "type": "dimension",
+      "value": "{font-size.64}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-display-size",
+      "resolved": "64px"
+    },
+    "type.ar-display-line": {
+      "type": "number",
+      "value": "1.35",
+      "layer": "semantic",
+      "css": "--ag-type-ar-display-line",
+      "resolved": "1.35"
+    },
+    "type.ar-display-weight": {
+      "type": "number",
+      "value": "{weight.bold}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-display-weight",
+      "resolved": "700"
+    },
+    "type.ar-display-mobile": {
+      "type": "dimension",
+      "value": "{font-size.44}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-display-mobile",
+      "resolved": "44px"
+    },
+    "type.en-heading-size": {
+      "type": "dimension",
+      "value": "{font-size.40}",
+      "layer": "semantic",
+      "css": "--ag-type-en-heading-size",
+      "resolved": "40px"
+    },
+    "type.en-heading-line": {
+      "type": "number",
+      "value": "1.20",
+      "layer": "semantic",
+      "css": "--ag-type-en-heading-line",
+      "resolved": "1.20"
+    },
+    "type.en-heading-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-en-heading-weight",
+      "resolved": "400"
+    },
+    "type.en-heading-mobile": {
+      "type": "dimension",
+      "value": "{font-size.32}",
+      "layer": "semantic",
+      "css": "--ag-type-en-heading-mobile",
+      "resolved": "32px"
+    },
+    "type.ar-heading-size": {
+      "type": "dimension",
+      "value": "{font-size.40}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-heading-size",
+      "resolved": "40px"
+    },
+    "type.ar-heading-line": {
+      "type": "number",
+      "value": "1.40",
+      "layer": "semantic",
+      "css": "--ag-type-ar-heading-line",
+      "resolved": "1.40"
+    },
+    "type.ar-heading-weight": {
+      "type": "number",
+      "value": "{weight.bold}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-heading-weight",
+      "resolved": "700"
+    },
+    "type.ar-heading-mobile": {
+      "type": "dimension",
+      "value": "{font-size.32}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-heading-mobile",
+      "resolved": "32px"
+    },
+    "type.en-title-size": {
+      "type": "dimension",
+      "value": "{font-size.24}",
+      "layer": "semantic",
+      "css": "--ag-type-en-title-size",
+      "resolved": "24px"
+    },
+    "type.en-title-line": {
+      "type": "number",
+      "value": "1.35",
+      "layer": "semantic",
+      "css": "--ag-type-en-title-line",
+      "resolved": "1.35"
+    },
+    "type.en-title-weight": {
+      "type": "number",
+      "value": "{weight.medium}",
+      "layer": "semantic",
+      "css": "--ag-type-en-title-weight",
+      "resolved": "500"
+    },
+    "type.en-title-mobile": {
+      "type": "dimension",
+      "value": "{font-size.24}",
+      "layer": "semantic",
+      "css": "--ag-type-en-title-mobile",
+      "resolved": "24px"
+    },
+    "type.ar-title-size": {
+      "type": "dimension",
+      "value": "{font-size.24}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-title-size",
+      "resolved": "24px"
+    },
+    "type.ar-title-line": {
+      "type": "number",
+      "value": "1.50",
+      "layer": "semantic",
+      "css": "--ag-type-ar-title-line",
+      "resolved": "1.50"
+    },
+    "type.ar-title-weight": {
+      "type": "number",
+      "value": "{weight.bold}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-title-weight",
+      "resolved": "700"
+    },
+    "type.ar-title-mobile": {
+      "type": "dimension",
+      "value": "{font-size.24}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-title-mobile",
+      "resolved": "24px"
+    },
+    "type.en-body-size": {
+      "type": "dimension",
+      "value": "{font-size.16}",
+      "layer": "semantic",
+      "css": "--ag-type-en-body-size",
+      "resolved": "16px"
+    },
+    "type.en-body-line": {
+      "type": "number",
+      "value": "1.60",
+      "layer": "semantic",
+      "css": "--ag-type-en-body-line",
+      "resolved": "1.60"
+    },
+    "type.en-body-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-en-body-weight",
+      "resolved": "400"
+    },
+    "type.en-body-mobile": {
+      "type": "dimension",
+      "value": "{font-size.16}",
+      "layer": "semantic",
+      "css": "--ag-type-en-body-mobile",
+      "resolved": "16px"
+    },
+    "type.ar-body-size": {
+      "type": "dimension",
+      "value": "{font-size.16}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-body-size",
+      "resolved": "16px"
+    },
+    "type.ar-body-line": {
+      "type": "number",
+      "value": "1.80",
+      "layer": "semantic",
+      "css": "--ag-type-ar-body-line",
+      "resolved": "1.80"
+    },
+    "type.ar-body-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-body-weight",
+      "resolved": "400"
+    },
+    "type.ar-body-mobile": {
+      "type": "dimension",
+      "value": "{font-size.16}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-body-mobile",
+      "resolved": "16px"
+    },
+    "type.en-label-size": {
+      "type": "dimension",
+      "value": "{font-size.14}",
+      "layer": "semantic",
+      "css": "--ag-type-en-label-size",
+      "resolved": "14px"
+    },
+    "type.en-label-line": {
+      "type": "number",
+      "value": "1.45",
+      "layer": "semantic",
+      "css": "--ag-type-en-label-line",
+      "resolved": "1.45"
+    },
+    "type.en-label-weight": {
+      "type": "number",
+      "value": "{weight.medium}",
+      "layer": "semantic",
+      "css": "--ag-type-en-label-weight",
+      "resolved": "500"
+    },
+    "type.en-label-mobile": {
+      "type": "dimension",
+      "value": "{font-size.14}",
+      "layer": "semantic",
+      "css": "--ag-type-en-label-mobile",
+      "resolved": "14px"
+    },
+    "type.ar-label-size": {
+      "type": "dimension",
+      "value": "{font-size.14}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-label-size",
+      "resolved": "14px"
+    },
+    "type.ar-label-line": {
+      "type": "number",
+      "value": "1.60",
+      "layer": "semantic",
+      "css": "--ag-type-ar-label-line",
+      "resolved": "1.60"
+    },
+    "type.ar-label-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-label-weight",
+      "resolved": "400"
+    },
+    "type.ar-label-mobile": {
+      "type": "dimension",
+      "value": "{font-size.14}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-label-mobile",
+      "resolved": "14px"
+    },
+    "type.en-caption-size": {
+      "type": "dimension",
+      "value": "{font-size.12}",
+      "layer": "semantic",
+      "css": "--ag-type-en-caption-size",
+      "resolved": "12px"
+    },
+    "type.en-caption-line": {
+      "type": "number",
+      "value": "1.50",
+      "layer": "semantic",
+      "css": "--ag-type-en-caption-line",
+      "resolved": "1.50"
+    },
+    "type.en-caption-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-en-caption-weight",
+      "resolved": "400"
+    },
+    "type.en-caption-mobile": {
+      "type": "dimension",
+      "value": "{font-size.12}",
+      "layer": "semantic",
+      "css": "--ag-type-en-caption-mobile",
+      "resolved": "12px"
+    },
+    "type.ar-caption-size": {
+      "type": "dimension",
+      "value": "{font-size.12}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-caption-size",
+      "resolved": "12px"
+    },
+    "type.ar-caption-line": {
+      "type": "number",
+      "value": "1.70",
+      "layer": "semantic",
+      "css": "--ag-type-ar-caption-line",
+      "resolved": "1.70"
+    },
+    "type.ar-caption-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-caption-weight",
+      "resolved": "400"
+    },
+    "type.ar-caption-mobile": {
+      "type": "dimension",
+      "value": "{font-size.12}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-caption-mobile",
+      "resolved": "12px"
+    },
+    "logo.lockup-min": {
+      "type": "dimension",
+      "value": "130px",
+      "layer": "foundation",
+      "css": "--ag-logo-lockup-min",
+      "resolved": "130px"
+    },
+    "logo.wordmark-min": {
+      "type": "dimension",
+      "value": "96px",
+      "layer": "foundation",
+      "css": "--ag-logo-wordmark-min",
+      "resolved": "96px"
+    },
+    "logo.symbol-min": {
+      "type": "dimension",
+      "value": "16px",
+      "layer": "foundation",
+      "css": "--ag-logo-symbol-min",
+      "resolved": "16px"
+    },
+    "logo.navigation": {
+      "type": "dimension",
+      "value": "{size.22}",
+      "layer": "foundation",
+      "css": "--ag-logo-navigation",
+      "resolved": "22px"
+    },
+    "logo.clear-space": {
+      "type": "number",
+      "value": "0.25",
+      "layer": "foundation",
+      "css": "--ag-logo-clear-space",
+      "resolved": "0.25"
+    },
+    "logo.brand-lockup-light": {
+      "type": "asset",
+      "value": "url(\"assets/logo/agenty-brand-lockup-light.svg\")",
+      "layer": "foundation",
+      "css": "--ag-logo-brand-lockup-light",
+      "resolved": "url(\"assets/logo/agenty-brand-lockup-light.svg\")"
+    },
+    "logo.brand-lockup-dark": {
+      "type": "asset",
+      "value": "url(\"assets/logo/agenty-brand-lockup-dark.svg\")",
+      "layer": "foundation",
+      "css": "--ag-logo-brand-lockup-dark",
+      "resolved": "url(\"assets/logo/agenty-brand-lockup-dark.svg\")"
+    },
+    "logo.wordmark-light": {
+      "type": "asset",
+      "value": "url(\"assets/logo/agenty-wordmark-light.svg\")",
+      "layer": "foundation",
+      "css": "--ag-logo-wordmark-light",
+      "resolved": "url(\"assets/logo/agenty-wordmark-light.svg\")"
+    },
+    "logo.wordmark-dark": {
+      "type": "asset",
+      "value": "url(\"assets/logo/agenty-wordmark-dark.svg\")",
+      "layer": "foundation",
+      "css": "--ag-logo-wordmark-dark",
+      "resolved": "url(\"assets/logo/agenty-wordmark-dark.svg\")"
+    },
+    "logo.symbol-light": {
+      "type": "asset",
+      "value": "url(\"assets/logo/agenty-symbol-light.svg\")",
+      "layer": "foundation",
+      "css": "--ag-logo-symbol-light",
+      "resolved": "url(\"assets/logo/agenty-symbol-light.svg\")"
+    },
+    "logo.symbol-dark": {
+      "type": "asset",
+      "value": "url(\"assets/logo/agenty-symbol-dark.svg\")",
+      "layer": "foundation",
+      "css": "--ag-logo-symbol-dark",
+      "resolved": "url(\"assets/logo/agenty-symbol-dark.svg\")"
+    },
+    "icon.stroke": {
+      "type": "number",
+      "value": "1.8",
+      "layer": "foundation",
+      "css": "--ag-icon-stroke",
+      "resolved": "1.8"
+    },
+    "icon.strong-stroke": {
+      "type": "number",
+      "value": "2.2",
+      "layer": "foundation",
+      "css": "--ag-icon-strong-stroke",
+      "resolved": "2.2"
+    },
+    "icon.heavy-stroke": {
+      "type": "number",
+      "value": "2.6",
+      "layer": "foundation",
+      "css": "--ag-icon-heavy-stroke",
+      "resolved": "2.6"
+    },
+    "icon.medium-stroke": {
+      "type": "number",
+      "value": "2",
+      "layer": "foundation",
+      "css": "--ag-icon-medium-stroke",
+      "resolved": "2"
+    },
+    "icon.feature-stroke": {
+      "type": "number",
+      "value": "1.7",
+      "layer": "foundation",
+      "css": "--ag-icon-feature-stroke",
+      "resolved": "1.7"
+    },
+    "icon.small": {
+      "type": "dimension",
+      "value": "{size.14}",
+      "layer": "foundation",
+      "css": "--ag-icon-small",
+      "resolved": "14px"
+    },
+    "icon.inline": {
+      "type": "dimension",
+      "value": "{size.16}",
+      "layer": "foundation",
+      "css": "--ag-icon-inline",
+      "resolved": "16px"
+    },
+    "icon.default": {
+      "type": "dimension",
+      "value": "{size.18}",
+      "layer": "foundation",
+      "css": "--ag-icon-default",
+      "resolved": "18px"
+    },
+    "icon.control": {
+      "type": "dimension",
+      "value": "{size.20}",
+      "layer": "foundation",
+      "css": "--ag-icon-control",
+      "resolved": "20px"
+    },
+    "icon.feature": {
+      "type": "dimension",
+      "value": "{size.26}",
+      "layer": "foundation",
+      "css": "--ag-icon-feature",
+      "resolved": "26px"
+    },
+    "motion.duration": {
+      "type": "duration",
+      "value": "160ms",
+      "description": "Control transition time. Respect reduced motion.",
+      "layer": "foundation",
+      "css": "--ag-motion-duration",
+      "resolved": "160ms"
+    },
+    "motion.ease": {
+      "type": "css",
+      "value": "cubic-bezier(.22,1,.36,1)",
+      "layer": "foundation",
+      "css": "--ag-motion-ease",
+      "resolved": "cubic-bezier(.22,1,.36,1)"
+    },
+    "motion.appear": {
+      "type": "duration",
+      "value": "300ms",
+      "layer": "foundation",
+      "css": "--ag-motion-appear",
+      "resolved": "300ms"
+    },
+    "motion.spinner": {
+      "type": "duration",
+      "value": "850ms",
+      "layer": "foundation",
+      "css": "--ag-motion-spinner",
+      "resolved": "850ms"
+    },
+    "motion.lift": {
+      "type": "dimension",
+      "value": "-3px",
+      "layer": "foundation",
+      "css": "--ag-motion-lift",
+      "resolved": "-3px"
+    },
+    "motion.hover": {
+      "type": "dimension",
+      "value": "-1px",
+      "layer": "foundation",
+      "css": "--ag-motion-hover",
+      "resolved": "-1px"
+    },
+    "motion.offset": {
+      "type": "dimension",
+      "value": "5px",
+      "layer": "foundation",
+      "css": "--ag-motion-offset",
+      "resolved": "5px"
+    },
+    "motion.enter-ease": {
+      "type": "css",
+      "value": "ease",
+      "layer": "foundation",
+      "css": "--ag-motion-enter-ease",
+      "resolved": "ease"
+    },
+    "motion.spin-ease": {
+      "type": "css",
+      "value": "linear",
+      "layer": "foundation",
+      "css": "--ag-motion-spin-ease",
+      "resolved": "linear"
+    },
+    "shadow.button": {
+      "type": "shadow",
+      "value": "0 2px 3px {color.midnight-4}",
+      "layer": "foundation",
+      "css": "--ag-shadow-button",
+      "resolved": "0 2px 3px #01043209"
+    },
+    "shadow.raised": {
+      "type": "shadow",
+      "value": "0 14px 38px #00196221,0 2px 5px #0019620a",
+      "layer": "foundation",
+      "css": "--ag-shadow-raised",
+      "resolved": "0 14px 38px #00196221,0 2px 5px #0019620a"
+    },
+    "shadow.selection": {
+      "type": "shadow",
+      "value": "0 1px 4px #01043220",
+      "layer": "foundation",
+      "css": "--ag-shadow-selection",
+      "resolved": "0 1px 4px #01043220"
+    },
+    "shadow.panel": {
+      "type": "shadow",
+      "value": "0 3px 12px {color.midnight-4}",
+      "layer": "foundation",
+      "css": "--ag-shadow-panel",
+      "resolved": "0 3px 12px #01043209"
+    },
+    "shadow.rail": {
+      "type": "shadow",
+      "value": "0 15px 25px {color.cloud-300}",
+      "layer": "foundation",
+      "css": "--ag-shadow-rail",
+      "resolved": "0 15px 25px #01043212"
+    },
+    "shadow.icon": {
+      "type": "shadow",
+      "value": "0 3px 9px #0019620b,0 1px 2px #00196210",
+      "layer": "foundation",
+      "css": "--ag-shadow-icon",
+      "resolved": "0 3px 9px #0019620b,0 1px 2px #00196210"
+    },
+    "shadow.lift": {
+      "type": "shadow",
+      "value": "0 8px 24px #0019621c",
+      "layer": "foundation",
+      "css": "--ag-shadow-lift",
+      "resolved": "0 8px 24px #0019621c"
+    },
+    "gradient.afterlight": {
+      "type": "gradient",
+      "value": "linear-gradient(110deg,{color.midnight},{color.signal-ice})",
+      "layer": "foundation",
+      "css": "--ag-gradient-afterlight",
+      "resolved": "linear-gradient(110deg,#010432,#B2E8FF)"
+    },
+    "gradient.signal": {
+      "type": "gradient",
+      "value": "linear-gradient(110deg,{color.midnight},{color.electric-cyan})",
+      "layer": "foundation",
+      "css": "--ag-gradient-signal",
+      "resolved": "linear-gradient(110deg,#010432,#4CB8E5)"
+    },
+    "gradient.emergence": {
+      "type": "gradient",
+      "value": "linear-gradient(90deg,{color.black} 5%,{color.midnight} 48%,{color.signal-ice} 100%)",
+      "layer": "foundation",
+      "css": "--ag-gradient-emergence",
+      "resolved": "linear-gradient(90deg,#000000 5%,#010432 48%,#B2E8FF 100%)"
+    },
+    "gradient.feature": {
+      "type": "gradient",
+      "value": "linear-gradient(140deg,{color.frost},{color.sky-100})",
+      "layer": "foundation",
+      "css": "--ag-gradient-feature",
+      "resolved": "linear-gradient(140deg,#fafbfc,#e7f5ff)"
+    },
+    "gradient.plan": {
+      "type": "gradient",
+      "value": "linear-gradient(#ffffffde,transparent 55%,#010432db)",
+      "layer": "foundation",
+      "css": "--ag-gradient-plan",
+      "resolved": "linear-gradient(#ffffffde,transparent 55%,#010432db)"
+    },
+    "gradient.glass": {
+      "type": "gradient",
+      "value": "linear-gradient(180deg,#0104321c,#01043238 65%,#01043285)",
+      "layer": "foundation",
+      "css": "--ag-gradient-glass",
+      "resolved": "linear-gradient(180deg,#0104321c,#01043238 65%,#01043285)"
+    },
+    "gradient.brand": {
+      "type": "gradient",
+      "value": "linear-gradient(95deg,#010432fa,#001962ee 38%,#00196240)",
+      "layer": "foundation",
+      "css": "--ag-gradient-brand",
+      "resolved": "linear-gradient(95deg,#010432fa,#001962ee 38%,#00196240)"
+    },
+    "gradient.brand-mobile": {
+      "type": "gradient",
+      "value": "linear-gradient(#010432f2,#001962b8)",
+      "layer": "foundation",
+      "css": "--ag-gradient-brand-mobile",
+      "resolved": "linear-gradient(#010432f2,#001962b8)"
+    },
+    "gradient.stage": {
+      "type": "gradient",
+      "value": "linear-gradient(transparent 65%,rgba(0,0,12,.62) 87%,rgba(0,0,12,.72) 100%)",
+      "layer": "foundation",
+      "css": "--ag-gradient-stage",
+      "resolved": "linear-gradient(transparent 65%,rgba(0,0,12,.62) 87%,rgba(0,0,12,.72) 100%)"
+    },
+    "gradient.art-light": {
+      "type": "gradient",
+      "value": "radial-gradient(ellipse 95% 90% at 15% 10%,#ffffffeb 0%,#ffffffc7 44%,transparent 86%)",
+      "layer": "foundation",
+      "css": "--ag-gradient-art-light",
+      "resolved": "radial-gradient(ellipse 95% 90% at 15% 10%,#ffffffeb 0%,#ffffffc7 44%,transparent 86%)"
+    },
+    "gradient.art-dark": {
+      "type": "gradient",
+      "value": "radial-gradient(ellipse 90% 80% at 12% 8%,#0104329e,transparent 80%)",
+      "layer": "foundation",
+      "css": "--ag-gradient-art-dark",
+      "resolved": "radial-gradient(ellipse 90% 80% at 12% 8%,#0104329e,transparent 80%)"
+    },
+    "background.midnight-arc": {
+      "type": "asset",
+      "value": "url(\"assets/backgrounds/agenty-midnight-arc.png\")",
+      "layer": "foundation",
+      "css": "--ag-background-midnight-arc",
+      "resolved": "url(\"assets/backgrounds/agenty-midnight-arc.png\")"
+    },
+    "background.ice-arc": {
+      "type": "asset",
+      "value": "url(\"assets/backgrounds/agenty-ice-arc.png\")",
+      "layer": "foundation",
+      "css": "--ag-background-ice-arc",
+      "resolved": "url(\"assets/backgrounds/agenty-ice-arc.png\")"
+    },
+    "background.cobalt-arc": {
+      "type": "asset",
+      "value": "url(\"assets/backgrounds/agenty-cobalt-arc.png\")",
+      "layer": "foundation",
+      "css": "--ag-background-cobalt-arc",
+      "resolved": "url(\"assets/backgrounds/agenty-cobalt-arc.png\")"
+    },
+    "background.blue-hour-arc": {
+      "type": "asset",
+      "value": "url(\"assets/backgrounds/agenty-blue-hour-arc.png\")",
+      "layer": "foundation",
+      "css": "--ag-background-blue-hour-arc",
+      "resolved": "url(\"assets/backgrounds/agenty-blue-hour-arc.png\")"
+    },
+    "background.silver-arc": {
+      "type": "asset",
+      "value": "url(\"assets/backgrounds/agenty-silver-arc.png\")",
+      "layer": "foundation",
+      "css": "--ag-background-silver-arc",
+      "resolved": "url(\"assets/backgrounds/agenty-silver-arc.png\")"
+    },
+    "background.daylight-paper": {
+      "type": "asset",
+      "value": "url(\"assets/backgrounds/agenty-daylight-paper.png\")",
+      "layer": "foundation",
+      "css": "--ag-background-daylight-paper",
+      "resolved": "url(\"assets/backgrounds/agenty-daylight-paper.png\")"
+    },
+    "background.midnight-horizon": {
+      "type": "asset",
+      "value": "url(\"assets/backgrounds/agenty-midnight-horizon.png\")",
+      "layer": "foundation",
+      "css": "--ag-background-midnight-horizon",
+      "resolved": "url(\"assets/backgrounds/agenty-midnight-horizon.png\")"
+    },
+    "background.signal-prism": {
+      "type": "asset",
+      "value": "url(\"assets/signal-prism.jpg\")",
+      "layer": "foundation",
+      "css": "--ag-background-signal-prism",
+      "resolved": "url(\"assets/signal-prism.jpg\")"
+    },
+    "background.signal": {
+      "type": "asset",
+      "value": "url(\"assets/signal.jpg\")",
+      "layer": "foundation",
+      "css": "--ag-background-signal",
+      "resolved": "url(\"assets/signal.jpg\")"
+    },
+    "background.signal-amber": {
+      "type": "asset",
+      "value": "url(\"assets/signal-amber.jpg\")",
+      "layer": "foundation",
+      "css": "--ag-background-signal-amber",
+      "resolved": "url(\"assets/signal-amber.jpg\")"
+    },
+    "background.signal-coral": {
+      "type": "asset",
+      "value": "url(\"assets/signal-coral.jpg\")",
+      "layer": "foundation",
+      "css": "--ag-background-signal-coral",
+      "resolved": "url(\"assets/signal-coral.jpg\")"
+    },
+    "background.signal-rose": {
+      "type": "asset",
+      "value": "url(\"assets/signal-rose.jpg\")",
+      "layer": "foundation",
+      "css": "--ag-background-signal-rose",
+      "resolved": "url(\"assets/signal-rose.jpg\")"
+    },
+    "background.signal-sand": {
+      "type": "asset",
+      "value": "url(\"assets/signal-sand.jpg\")",
+      "layer": "foundation",
+      "css": "--ag-background-signal-sand",
+      "resolved": "url(\"assets/signal-sand.jpg\")"
+    },
+    "orb.signal.shadow": {
+      "type": "color",
+      "value": "{color.deep-blue}",
+      "layer": "foundation",
+      "css": "--ag-orb-signal-shadow",
+      "resolved": "#001962"
+    },
+    "orb.signal.body": {
+      "type": "color",
+      "value": "#0875dc",
+      "layer": "foundation",
+      "css": "--ag-orb-signal-body",
+      "resolved": "#0875dc"
+    },
+    "orb.signal.light": {
+      "type": "color",
+      "value": "#a8edff",
+      "layer": "foundation",
+      "css": "--ag-orb-signal-light",
+      "resolved": "#a8edff"
+    },
+    "orb.signal.reflection": {
+      "type": "color",
+      "value": "#299de5",
+      "layer": "foundation",
+      "css": "--ag-orb-signal-reflection",
+      "resolved": "#299de5"
+    },
+    "orb.signal.angle": {
+      "type": "number",
+      "value": ".25",
+      "layer": "foundation",
+      "css": "--ag-orb-signal-angle",
+      "resolved": ".25"
+    },
+    "orb.prism.shadow": {
+      "type": "color",
+      "value": "#030941",
+      "layer": "foundation",
+      "css": "--ag-orb-prism-shadow",
+      "resolved": "#030941"
+    },
+    "orb.prism.body": {
+      "type": "color",
+      "value": "#1645ff",
+      "layer": "foundation",
+      "css": "--ag-orb-prism-body",
+      "resolved": "#1645ff"
+    },
+    "orb.prism.light": {
+      "type": "color",
+      "value": "#ffbd68",
+      "layer": "foundation",
+      "css": "--ag-orb-prism-light",
+      "resolved": "#ffbd68"
+    },
+    "orb.prism.reflection": {
+      "type": "color",
+      "value": "#5bbaff",
+      "layer": "foundation",
+      "css": "--ag-orb-prism-reflection",
+      "resolved": "#5bbaff"
+    },
+    "orb.prism.angle": {
+      "type": "number",
+      "value": ".08",
+      "layer": "foundation",
+      "css": "--ag-orb-prism-angle",
+      "resolved": ".08"
+    },
+    "orb.amber.shadow": {
+      "type": "color",
+      "value": "#271333",
+      "layer": "foundation",
+      "css": "--ag-orb-amber-shadow",
+      "resolved": "#271333"
+    },
+    "orb.amber.body": {
+      "type": "color",
+      "value": "#f78b06",
+      "layer": "foundation",
+      "css": "--ag-orb-amber-body",
+      "resolved": "#f78b06"
+    },
+    "orb.amber.light": {
+      "type": "color",
+      "value": "#fff0a5",
+      "layer": "foundation",
+      "css": "--ag-orb-amber-light",
+      "resolved": "#fff0a5"
+    },
+    "orb.amber.reflection": {
+      "type": "color",
+      "value": "#c27628",
+      "layer": "foundation",
+      "css": "--ag-orb-amber-reflection",
+      "resolved": "#c27628"
+    },
+    "orb.amber.angle": {
+      "type": "number",
+      "value": "-.94",
+      "layer": "foundation",
+      "css": "--ag-orb-amber-angle",
+      "resolved": "-.94"
+    },
+    "orb.coral.shadow": {
+      "type": "color",
+      "value": "#391134",
+      "layer": "foundation",
+      "css": "--ag-orb-coral-shadow",
+      "resolved": "#391134"
+    },
+    "orb.coral.body": {
+      "type": "color",
+      "value": "#fa4629",
+      "layer": "foundation",
+      "css": "--ag-orb-coral-body",
+      "resolved": "#fa4629"
+    },
+    "orb.coral.light": {
+      "type": "color",
+      "value": "#ffbca1",
+      "layer": "foundation",
+      "css": "--ag-orb-coral-light",
+      "resolved": "#ffbca1"
+    },
+    "orb.coral.reflection": {
+      "type": "color",
+      "value": "#f55b54",
+      "layer": "foundation",
+      "css": "--ag-orb-coral-reflection",
+      "resolved": "#f55b54"
+    },
+    "orb.coral.angle": {
+      "type": "number",
+      "value": ".60",
+      "layer": "foundation",
+      "css": "--ag-orb-coral-angle",
+      "resolved": ".60"
+    },
+    "orb.rose.shadow": {
+      "type": "color",
+      "value": "#390d45",
+      "layer": "foundation",
+      "css": "--ag-orb-rose-shadow",
+      "resolved": "#390d45"
+    },
+    "orb.rose.body": {
+      "type": "color",
+      "value": "#ed3172",
+      "layer": "foundation",
+      "css": "--ag-orb-rose-body",
+      "resolved": "#ed3172"
+    },
+    "orb.rose.light": {
+      "type": "color",
+      "value": "#ffd0cf",
+      "layer": "foundation",
+      "css": "--ag-orb-rose-light",
+      "resolved": "#ffd0cf"
+    },
+    "orb.rose.reflection": {
+      "type": "color",
+      "value": "#c44987",
+      "layer": "foundation",
+      "css": "--ag-orb-rose-reflection",
+      "resolved": "#c44987"
+    },
+    "orb.rose.angle": {
+      "type": "number",
+      "value": "-.36",
+      "layer": "foundation",
+      "css": "--ag-orb-rose-angle",
+      "resolved": "-.36"
+    },
+    "orb.sand.shadow": {
+      "type": "color",
+      "value": "#291c32",
+      "layer": "foundation",
+      "css": "--ag-orb-sand-shadow",
+      "resolved": "#291c32"
+    },
+    "orb.sand.body": {
+      "type": "color",
+      "value": "#bb865d",
+      "layer": "foundation",
+      "css": "--ag-orb-sand-body",
+      "resolved": "#bb865d"
+    },
+    "orb.sand.light": {
+      "type": "color",
+      "value": "#ffebc8",
+      "layer": "foundation",
+      "css": "--ag-orb-sand-light",
+      "resolved": "#ffebc8"
+    },
+    "orb.sand.reflection": {
+      "type": "color",
+      "value": "#af927d",
+      "layer": "foundation",
+      "css": "--ag-orb-sand-reflection",
+      "resolved": "#af927d"
+    },
+    "orb.sand.angle": {
+      "type": "number",
+      "value": "-.09",
+      "layer": "foundation",
+      "css": "--ag-orb-sand-angle",
+      "resolved": "-.09"
+    },
+    "layout.content": {
+      "type": "dimension",
+      "value": "1120px",
+      "description": "Content width for product pages.",
+      "layer": "semantic",
+      "css": "--ag-layout-content",
+      "resolved": "1120px"
+    },
+    "layout.gutter": {
+      "type": "dimension",
+      "value": "clamp(20px,5vw,80px)",
+      "layer": "semantic",
+      "css": "--ag-layout-gutter",
+      "resolved": "clamp(20px,5vw,80px)"
+    },
+    "layout.gap": {
+      "type": "dimension",
+      "value": "{space.16}",
+      "layer": "semantic",
+      "css": "--ag-layout-gap",
+      "resolved": "16px"
+    },
+    "layout.rail": {
+      "type": "dimension",
+      "value": "234px",
+      "layer": "semantic",
+      "css": "--ag-layout-rail",
+      "resolved": "234px"
+    },
+    "layout.showcase": {
+      "type": "dimension",
+      "value": "1176px",
+      "description": "Maximum width of the documentation workspace.",
+      "layer": "semantic",
+      "css": "--ag-layout-showcase",
+      "resolved": "1176px"
+    },
+    "layout.stage-height": {
+      "type": "dimension",
+      "value": "clamp(400px,32vw,500px)",
+      "layer": "semantic",
+      "css": "--ag-layout-stage-height",
+      "resolved": "clamp(400px,32vw,500px)"
+    },
+    "layout.stage-mobile": {
+      "type": "dimension",
+      "value": "380px",
+      "layer": "semantic",
+      "css": "--ag-layout-stage-mobile",
+      "resolved": "380px"
+    },
+    "layout.section": {
+      "type": "dimension",
+      "value": "60px",
+      "layer": "semantic",
+      "css": "--ag-layout-section",
+      "resolved": "60px"
+    },
+    "layout.section-mobile": {
+      "type": "dimension",
+      "value": "{space.42}",
+      "layer": "semantic",
+      "css": "--ag-layout-section-mobile",
+      "resolved": "42px"
+    },
+    "layout.prose": {
+      "type": "dimension",
+      "value": "720px",
+      "layer": "semantic",
+      "css": "--ag-layout-prose",
+      "resolved": "720px"
+    },
+    "layout.entry": {
+      "type": "dimension",
+      "value": "360px",
+      "layer": "semantic",
+      "css": "--ag-layout-entry",
+      "resolved": "360px"
+    },
+    "layout.page-section-min": {
+      "type": "dimension",
+      "value": "{space.76}",
+      "layer": "semantic",
+      "css": "--ag-layout-page-section-min",
+      "resolved": "76px"
+    },
+    "layout.page-section-max": {
+      "type": "dimension",
+      "value": "122px",
+      "layer": "semantic",
+      "css": "--ag-layout-page-section-max",
+      "resolved": "122px"
+    },
+    "layout.page-width": {
+      "type": "dimension",
+      "value": "90%",
+      "layer": "semantic",
+      "css": "--ag-layout-page-width",
+      "resolved": "90%"
+    },
+    "layout.page-stack": {
+      "type": "dimension",
+      "value": "840px",
+      "layer": "semantic",
+      "css": "--ag-layout-page-stack",
+      "resolved": "840px"
+    },
+    "layout.page-prose": {
+      "type": "dimension",
+      "value": "75ch",
+      "layer": "semantic",
+      "css": "--ag-layout-page-prose",
+      "resolved": "75ch"
+    },
+    "breakpoint.narrow": {
+      "type": "dimension",
+      "value": "360px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-narrow",
+      "resolved": "360px"
+    },
+    "breakpoint.orb-stack": {
+      "type": "dimension",
+      "value": "440px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-orb-stack",
+      "resolved": "440px"
+    },
+    "breakpoint.state-grid": {
+      "type": "dimension",
+      "value": "480px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-state-grid",
+      "resolved": "480px"
+    },
+    "breakpoint.dialog": {
+      "type": "dimension",
+      "value": "520px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-dialog",
+      "resolved": "520px"
+    },
+    "breakpoint.gallery": {
+      "type": "dimension",
+      "value": "600px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-gallery",
+      "resolved": "600px"
+    },
+    "breakpoint.states": {
+      "type": "dimension",
+      "value": "620px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-states",
+      "resolved": "620px"
+    },
+    "breakpoint.table": {
+      "type": "dimension",
+      "value": "660px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-table",
+      "resolved": "660px"
+    },
+    "breakpoint.orb": {
+      "type": "dimension",
+      "value": "680px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-orb",
+      "resolved": "680px"
+    },
+    "breakpoint.small": {
+      "type": "dimension",
+      "value": "700px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-small",
+      "resolved": "700px"
+    },
+    "breakpoint.mobile": {
+      "type": "dimension",
+      "value": "760px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-mobile",
+      "resolved": "760px"
+    },
+    "breakpoint.tones": {
+      "type": "dimension",
+      "value": "800px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-tones",
+      "resolved": "800px"
+    },
+    "breakpoint.sidebar": {
+      "type": "dimension",
+      "value": "850px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-sidebar",
+      "resolved": "850px"
+    },
+    "breakpoint.tablet": {
+      "type": "dimension",
+      "value": "960px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-tablet",
+      "resolved": "960px"
+    },
+    "breakpoint.palette": {
+      "type": "dimension",
+      "value": "1050px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-palette",
+      "resolved": "1050px"
+    },
+    "breakpoint.columns": {
+      "type": "dimension",
+      "value": "1120px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-columns",
+      "resolved": "1120px"
+    },
+    "breakpoint.desktop": {
+      "type": "dimension",
+      "value": "761px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-desktop",
+      "resolved": "761px"
+    },
+    "breakpoint.guidelines": {
+      "type": "dimension",
+      "value": "740px",
+      "layer": "foundation",
+      "css": "--ag-breakpoint-guidelines",
+      "resolved": "740px"
+    },
+    "container.footer-stack": {
+      "type": "dimension",
+      "value": "320px",
+      "layer": "foundation",
+      "css": "--ag-container-footer-stack",
+      "resolved": "320px"
+    },
+    "container.deck-stack": {
+      "type": "dimension",
+      "value": "640px",
+      "layer": "foundation",
+      "css": "--ag-container-deck-stack",
+      "resolved": "640px"
+    },
+    "container.footer-wrap": {
+      "type": "dimension",
+      "value": "670px",
+      "layer": "foundation",
+      "css": "--ag-container-footer-wrap",
+      "resolved": "670px"
+    },
+    "semantic.text": {
+      "type": "color",
+      "value": "{color.midnight}",
+      "description": "Default text on light surfaces.",
+      "layer": "semantic",
+      "css": "--ag-semantic-text",
+      "resolved": "#010432"
+    },
+    "semantic.surface": {
+      "type": "color",
+      "value": "{color.white}",
+      "layer": "semantic",
+      "css": "--ag-semantic-surface",
+      "resolved": "#FFFFFF"
+    },
+    "semantic.primary": {
+      "type": "color",
+      "value": "{color.deep-blue}",
+      "layer": "semantic",
+      "css": "--ag-semantic-primary",
+      "resolved": "#001962"
+    },
+    "semantic.on-primary": {
+      "type": "color",
+      "value": "{color.white}",
+      "layer": "semantic",
+      "css": "--ag-semantic-on-primary",
+      "resolved": "#FFFFFF"
+    },
+    "semantic.accent": {
+      "type": "color",
+      "value": "{color.electric-cyan}",
+      "description": "Decorative accent. Pair with semantic.on-accent for text.",
+      "layer": "semantic",
+      "css": "--ag-semantic-accent",
+      "resolved": "#4CB8E5"
+    },
+    "semantic.highlight": {
+      "type": "color",
+      "value": "{color.signal-ice}",
+      "description": "Light accent surface. Pair with semantic.on-accent.",
+      "layer": "semantic",
+      "css": "--ag-semantic-highlight",
+      "resolved": "#B2E8FF"
+    },
+    "semantic.on-accent": {
+      "type": "color",
+      "value": "{color.midnight}",
+      "layer": "semantic",
+      "css": "--ag-semantic-on-accent",
+      "resolved": "#010432"
+    },
+    "semantic.text-muted": {
+      "type": "color",
+      "value": "{color.slate-600}",
+      "layer": "semantic",
+      "css": "--ag-semantic-text-muted",
+      "resolved": "#5d6273"
+    },
+    "semantic.text-nav": {
+      "type": "color",
+      "value": "{color.slate-700}",
+      "layer": "semantic",
+      "css": "--ag-semantic-text-nav",
+      "resolved": "#45495e"
+    },
+    "semantic.surface-muted": {
+      "type": "color",
+      "value": "{color.mist}",
+      "layer": "semantic",
+      "css": "--ag-semantic-surface-muted",
+      "resolved": "#f5f6f8"
+    },
+    "semantic.surface-rail": {
+      "type": "color",
+      "value": "{color.frost}",
+      "layer": "semantic",
+      "css": "--ag-semantic-surface-rail",
+      "resolved": "#fafbfc"
+    },
+    "semantic.border": {
+      "type": "color",
+      "value": "{color.slate-100}",
+      "layer": "semantic",
+      "css": "--ag-semantic-border",
+      "resolved": "#e5e6ea"
+    },
+    "semantic.border-field": {
+      "type": "color",
+      "value": "{color.slate-300}",
+      "layer": "semantic",
+      "css": "--ag-semantic-border-field",
+      "resolved": "#cdd1dc"
+    },
+    "semantic.action": {
+      "type": "color",
+      "value": "{color.midnight}",
+      "description": "Filled call to action. Pair with component.buttons.text.",
+      "layer": "semantic",
+      "css": "--ag-semantic-action",
+      "resolved": "#010432"
+    },
+    "semantic.action-hover": {
+      "type": "color",
+      "value": "{color.deep-blue}",
+      "layer": "semantic",
+      "css": "--ag-semantic-action-hover",
+      "resolved": "#001962"
+    },
+    "semantic.action-pressed": {
+      "type": "color",
+      "value": "{color.blue-800}",
+      "layer": "semantic",
+      "css": "--ag-semantic-action-pressed",
+      "resolved": "#182f78"
+    },
+    "semantic.action-secondary-hover": {
+      "type": "color",
+      "value": "{color.blue-50}",
+      "layer": "semantic",
+      "css": "--ag-semantic-action-secondary-hover",
+      "resolved": "#e8edf6"
+    },
+    "semantic.action-secondary-pressed": {
+      "type": "color",
+      "value": "{color.blue-300}",
+      "layer": "semantic",
+      "css": "--ag-semantic-action-secondary-pressed",
+      "resolved": "#cbdaf2"
+    },
+    "semantic.focus": {
+      "type": "color",
+      "value": "{color.blue-500}",
+      "description": "Keyboard focus outline.",
+      "layer": "semantic",
+      "css": "--ag-semantic-focus",
+      "resolved": "#3778cf"
+    },
+    "semantic.link": {
+      "type": "color",
+      "value": "{color.blue-600}",
+      "layer": "semantic",
+      "css": "--ag-semantic-link",
+      "resolved": "#1258a7"
+    },
+    "semantic.selection": {
+      "type": "color",
+      "value": "{color.blue-100}",
+      "layer": "semantic",
+      "css": "--ag-semantic-selection",
+      "resolved": "#e7eefb"
+    },
+    "semantic.error": {
+      "type": "color",
+      "value": "{color.red-700}",
+      "layer": "semantic",
+      "css": "--ag-semantic-error",
+      "resolved": "#a72035"
+    },
+    "semantic.error-border": {
+      "type": "color",
+      "value": "{color.red-600}",
+      "layer": "semantic",
+      "css": "--ag-semantic-error-border",
+      "resolved": "#bc283a"
+    },
+    "semantic.success": {
+      "type": "color",
+      "value": "{color.green-700}",
+      "layer": "semantic",
+      "css": "--ag-semantic-success",
+      "resolved": "#166446"
+    },
+    "semantic.pending": {
+      "type": "color",
+      "value": "{color.amber-100}",
+      "layer": "semantic",
+      "css": "--ag-semantic-pending",
+      "resolved": "#fff0d5"
+    },
+    "semantic.backdrop": {
+      "type": "color",
+      "value": "{color.cloud-400}",
+      "layer": "semantic",
+      "css": "--ag-semantic-backdrop",
+      "resolved": "#01043255"
+    },
+    "semantic.surface-hover": {
+      "type": "color",
+      "value": "{color.sky-50}",
+      "layer": "semantic",
+      "css": "--ag-semantic-surface-hover",
+      "resolved": "#f5faff"
+    },
+    "semantic.surface-selected": {
+      "type": "color",
+      "value": "{color.sky-200}",
+      "layer": "semantic",
+      "css": "--ag-semantic-surface-selected",
+      "resolved": "#dff3ff"
+    },
+    "semantic.focus-width": {
+      "type": "dimension",
+      "value": "{size.3}",
+      "layer": "semantic",
+      "css": "--ag-semantic-focus-width",
+      "resolved": "3px"
+    },
+    "semantic.focus-offset": {
+      "type": "dimension",
+      "value": "{size.3}",
+      "layer": "semantic",
+      "css": "--ag-semantic-focus-offset",
+      "resolved": "3px"
+    },
+    "semantic.disabled-opacity": {
+      "type": "number",
+      "value": ".55",
+      "layer": "semantic",
+      "css": "--ag-semantic-disabled-opacity",
+      "resolved": ".55"
+    },
+    "semantic.unavailable-opacity": {
+      "type": "number",
+      "value": ".35",
+      "layer": "semantic",
+      "css": "--ag-semantic-unavailable-opacity",
+      "resolved": ".35"
+    },
+    "semantic.disabled-grayscale": {
+      "type": "number",
+      "value": ".65",
+      "layer": "semantic",
+      "css": "--ag-semantic-disabled-grayscale",
+      "resolved": ".65"
+    },
+    "semantic.busy-opacity": {
+      "type": "number",
+      "value": ".82",
+      "layer": "semantic",
+      "css": "--ag-semantic-busy-opacity",
+      "resolved": ".82"
+    },
+    "semantic.press-scale": {
+      "type": "number",
+      "value": ".97",
+      "layer": "semantic",
+      "css": "--ag-semantic-press-scale",
+      "resolved": ".97"
+    },
+    "semantic.overlay": {
+      "type": "color",
+      "value": "#010432ba",
+      "layer": "semantic",
+      "css": "--ag-semantic-overlay",
+      "resolved": "#010432ba"
+    },
+    "semantic.rose-opacity": {
+      "type": "number",
+      "value": ".3",
+      "description": "Show the Rose texture softly behind a voice player.",
+      "layer": "semantic",
+      "css": "--ag-semantic-rose-opacity",
+      "resolved": ".3"
+    },
+    "semantic.sand-opacity": {
+      "type": "number",
+      "value": ".25",
+      "description": "Use a subdued Sand background for capability panels.",
+      "layer": "semantic",
+      "css": "--ag-semantic-sand-opacity",
+      "resolved": ".25"
+    },
+    "semantic.on-dark": {
+      "type": "color",
+      "value": "{color.white}",
+      "layer": "semantic",
+      "css": "--ag-semantic-on-dark",
+      "resolved": "#FFFFFF"
+    },
+    "semantic.voice-background": {
+      "type": "asset",
+      "value": "{background.signal-rose}",
+      "layer": "semantic",
+      "css": "--ag-semantic-voice-background",
+      "resolved": "url(\"assets/signal-rose.jpg\")"
+    },
+    "semantic.call-background": {
+      "type": "asset",
+      "value": "{background.signal}",
+      "layer": "semantic",
+      "css": "--ag-semantic-call-background",
+      "resolved": "url(\"assets/signal.jpg\")"
+    },
+    "semantic.services-background": {
+      "type": "asset",
+      "value": "{background.signal-sand}",
+      "layer": "semantic",
+      "css": "--ag-semantic-services-background",
+      "resolved": "url(\"assets/signal-sand.jpg\")"
+    },
+    "semantic.channels-background": {
+      "type": "asset",
+      "value": "{background.signal-prism}",
+      "layer": "semantic",
+      "css": "--ag-semantic-channels-background",
+      "resolved": "url(\"assets/signal-prism.jpg\")"
+    },
+    "semantic.wave-accent": {
+      "type": "color",
+      "value": "{color.electric-cyan}",
+      "layer": "semantic",
+      "css": "--ag-semantic-wave-accent",
+      "resolved": "#4CB8E5"
+    },
+    "border.default": {
+      "type": "border",
+      "value": "{size.1} solid {semantic.border}",
+      "layer": "semantic",
+      "css": "--ag-border-default",
+      "resolved": "1px solid #e5e6ea"
+    },
+    "border.focus": {
+      "type": "border",
+      "value": "{semantic.focus-width} solid {semantic.focus}",
+      "layer": "semantic",
+      "css": "--ag-border-focus",
+      "resolved": "3px solid #3778cf"
+    },
+    "surface.fill": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "semantic",
+      "css": "--ag-surface-fill",
+      "resolved": "#FFFFFF"
+    },
+    "surface.radius": {
+      "type": "dimension",
+      "value": "{radius.24}",
+      "layer": "semantic",
+      "css": "--ag-surface-radius",
+      "resolved": "24px"
+    },
+    "surface.padding": {
+      "type": "dimension",
+      "value": "{size.26}",
+      "layer": "semantic",
+      "css": "--ag-surface-padding",
+      "resolved": "26px"
+    },
+    "surface.mobile-padding": {
+      "type": "dimension",
+      "value": "{space.18}",
+      "layer": "semantic",
+      "css": "--ag-surface-mobile-padding",
+      "resolved": "18px"
+    },
+    "surface.mobile-radius": {
+      "type": "dimension",
+      "value": "{radius.18}",
+      "layer": "semantic",
+      "css": "--ag-surface-mobile-radius",
+      "resolved": "18px"
+    },
+    "surface.shadow": {
+      "type": "shadow",
+      "value": "{shadow.raised}",
+      "layer": "semantic",
+      "css": "--ag-surface-shadow",
+      "resolved": "0 14px 38px #00196221,0 2px 5px #0019620a"
+    },
+    "surface.sample-shadow": {
+      "type": "shadow",
+      "value": "{shadow.panel}",
+      "layer": "semantic",
+      "css": "--ag-surface-sample-shadow",
+      "resolved": "0 3px 12px #01043209"
+    },
+    "surface.width": {
+      "type": "dimension",
+      "value": "464px",
+      "layer": "semantic",
+      "css": "--ag-surface-width",
+      "resolved": "464px"
+    },
+    "field.height": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "semantic",
+      "css": "--ag-field-height",
+      "resolved": "44px"
+    },
+    "field.inset": {
+      "type": "dimension",
+      "value": "{space.13}",
+      "layer": "semantic",
+      "css": "--ag-field-inset",
+      "resolved": "13px"
+    },
+    "field.radius": {
+      "type": "dimension",
+      "value": "{radius.card}",
+      "layer": "semantic",
+      "css": "--ag-field-radius",
+      "resolved": "12px"
+    },
+    "field.border": {
+      "type": "color",
+      "value": "{semantic.border-field}",
+      "layer": "semantic",
+      "css": "--ag-field-border",
+      "resolved": "#cdd1dc"
+    },
+    "field.fill": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "semantic",
+      "css": "--ag-field-fill",
+      "resolved": "#FFFFFF"
+    },
+    "table.header": {
+      "type": "color",
+      "value": "{color.silver-100}",
+      "layer": "semantic",
+      "css": "--ag-table-header",
+      "resolved": "#f7f8fa"
+    },
+    "table.line": {
+      "type": "color",
+      "value": "{color.silver-300}",
+      "layer": "semantic",
+      "css": "--ag-table-line",
+      "resolved": "#dadce3"
+    },
+    "table.row-hover": {
+      "type": "color",
+      "value": "{semantic.surface-hover}",
+      "layer": "semantic",
+      "css": "--ag-table-row-hover",
+      "resolved": "#f5faff"
+    },
+    "table.cell-x": {
+      "type": "dimension",
+      "value": "{space.10}",
+      "layer": "semantic",
+      "css": "--ag-table-cell-x",
+      "resolved": "10px"
+    },
+    "table.cell-y": {
+      "type": "dimension",
+      "value": "{space.15}",
+      "layer": "semantic",
+      "css": "--ag-table-cell-y",
+      "resolved": "15px"
+    },
+    "table.font-size": {
+      "type": "dimension",
+      "value": "{font-size.15}",
+      "layer": "semantic",
+      "css": "--ag-table-font-size",
+      "resolved": "15px"
+    },
+    "table.line-height": {
+      "type": "number",
+      "value": "{leading.table}",
+      "layer": "semantic",
+      "css": "--ag-table-line-height",
+      "resolved": "1.3"
+    },
+    "deck.gap": {
+      "type": "dimension",
+      "value": "{space.16}",
+      "layer": "semantic",
+      "css": "--ag-deck-gap",
+      "resolved": "16px"
+    },
+    "deck.padding": {
+      "type": "dimension",
+      "value": "{space.14}",
+      "layer": "semantic",
+      "css": "--ag-deck-padding",
+      "resolved": "14px"
+    },
+    "deck.radius": {
+      "type": "dimension",
+      "value": "{radius.16}",
+      "layer": "semantic",
+      "css": "--ag-deck-radius",
+      "resolved": "16px"
+    },
+    "deck.fill": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "semantic",
+      "css": "--ag-deck-fill",
+      "resolved": "#FFFFFF"
+    },
+    "deck.title": {
+      "type": "dimension",
+      "value": "{font-size.22}",
+      "layer": "semantic",
+      "css": "--ag-deck-title",
+      "resolved": "22px"
+    },
+    "component.accordion.question": {
+      "type": "dimension",
+      "value": "{font-size.17}",
+      "layer": "component",
+      "css": "--ag-component-accordion-question",
+      "resolved": "17px"
+    },
+    "component.accordion.answer": {
+      "type": "dimension",
+      "value": "{font-size.15}",
+      "layer": "component",
+      "css": "--ag-component-accordion-answer",
+      "resolved": "15px"
+    },
+    "component.accordion.icon": {
+      "type": "dimension",
+      "value": "{icon.control}",
+      "layer": "component",
+      "css": "--ag-component-accordion-icon",
+      "resolved": "20px"
+    },
+    "component.buttons.height": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "component",
+      "css": "--ag-component-buttons-height",
+      "resolved": "44px"
+    },
+    "component.buttons.inset": {
+      "type": "dimension",
+      "value": "{space.20}",
+      "layer": "component",
+      "css": "--ag-component-buttons-inset",
+      "resolved": "20px"
+    },
+    "component.buttons.fill": {
+      "type": "color",
+      "value": "{semantic.action}",
+      "layer": "component",
+      "css": "--ag-component-buttons-fill",
+      "resolved": "#010432"
+    },
+    "component.buttons.text": {
+      "type": "color",
+      "value": "{semantic.on-primary}",
+      "layer": "component",
+      "css": "--ag-component-buttons-text",
+      "resolved": "#FFFFFF"
+    },
+    "component.buttons.radius": {
+      "type": "dimension",
+      "value": "{radius.pill}",
+      "layer": "component",
+      "css": "--ag-component-buttons-radius",
+      "resolved": "999px"
+    },
+    "component.buttons.secondary-fill": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "component",
+      "css": "--ag-component-buttons-secondary-fill",
+      "resolved": "#FFFFFF"
+    },
+    "component.buttons.secondary-border": {
+      "type": "color",
+      "value": "{semantic.border}",
+      "layer": "component",
+      "css": "--ag-component-buttons-secondary-border",
+      "resolved": "#e5e6ea"
+    },
+    "component.buttons.secondary-text": {
+      "type": "color",
+      "value": "{semantic.text}",
+      "layer": "component",
+      "css": "--ag-component-buttons-secondary-text",
+      "resolved": "#010432"
+    },
+    "component.buttons.hover": {
+      "type": "color",
+      "value": "{semantic.action-hover}",
+      "layer": "component",
+      "css": "--ag-component-buttons-hover",
+      "resolved": "#001962"
+    },
+    "component.buttons.pressed": {
+      "type": "color",
+      "value": "{semantic.action-pressed}",
+      "layer": "component",
+      "css": "--ag-component-buttons-pressed",
+      "resolved": "#182f78"
+    },
+    "component.buttons.weight": {
+      "type": "number",
+      "value": "{weight.medium}",
+      "layer": "component",
+      "css": "--ag-component-buttons-weight",
+      "resolved": "500"
+    },
+    "component.buttons.label": {
+      "type": "dimension",
+      "value": "{font-size.15}",
+      "layer": "component",
+      "css": "--ag-component-buttons-label",
+      "resolved": "15px"
+    },
+    "component.buttons.gap": {
+      "type": "dimension",
+      "value": "{space.9}",
+      "layer": "component",
+      "css": "--ag-component-buttons-gap",
+      "resolved": "9px"
+    },
+    "component.buttons.duration": {
+      "type": "duration",
+      "value": "{motion.duration}",
+      "layer": "component",
+      "css": "--ag-component-buttons-duration",
+      "resolved": "160ms"
+    },
+    "component.buttons.disabled-opacity": {
+      "type": "number",
+      "value": "{semantic.disabled-opacity}",
+      "layer": "component",
+      "css": "--ag-component-buttons-disabled-opacity",
+      "resolved": ".55"
+    },
+    "component.buttons.focus": {
+      "type": "border",
+      "value": "{border.focus}",
+      "layer": "component",
+      "css": "--ag-component-buttons-focus",
+      "resolved": "3px solid #3778cf"
+    },
+    "component.buttons.loading-opacity": {
+      "type": "number",
+      "value": "{semantic.busy-opacity}",
+      "layer": "component",
+      "css": "--ag-component-buttons-loading-opacity",
+      "resolved": ".82"
+    },
+    "component.buttons.loading-size": {
+      "type": "dimension",
+      "value": "{icon.inline}",
+      "layer": "component",
+      "css": "--ag-component-buttons-loading-size",
+      "resolved": "16px"
+    },
+    "component.buttons.secondary-hover": {
+      "type": "color",
+      "value": "{semantic.action-secondary-hover}",
+      "layer": "component",
+      "css": "--ag-component-buttons-secondary-hover",
+      "resolved": "#e8edf6"
+    },
+    "component.buttons.secondary-pressed": {
+      "type": "color",
+      "value": "{semantic.action-secondary-pressed}",
+      "layer": "component",
+      "css": "--ag-component-buttons-secondary-pressed",
+      "resolved": "#cbdaf2"
+    },
+    "component.buttons.secondary-pressed-border": {
+      "type": "color",
+      "value": "{color.silver-500}",
+      "layer": "component",
+      "css": "--ag-component-buttons-secondary-pressed-border",
+      "resolved": "#9dafc8"
+    },
+    "component.chat-composer.send-size": {
+      "type": "dimension",
+      "value": "{size.48}",
+      "layer": "component",
+      "css": "--ag-component-chat-composer-send-size",
+      "resolved": "48px"
+    },
+    "component.chat-composer.send-icon": {
+      "type": "dimension",
+      "value": "{size.22}",
+      "layer": "component",
+      "css": "--ag-component-chat-composer-send-icon",
+      "resolved": "22px"
+    },
+    "component.chat-composer.field-height": {
+      "type": "dimension",
+      "value": "{field.height}",
+      "layer": "component",
+      "css": "--ag-component-chat-composer-field-height",
+      "resolved": "44px"
+    },
+    "component.chat-composer.gap": {
+      "type": "dimension",
+      "value": "{space.14}",
+      "layer": "component",
+      "css": "--ag-component-chat-composer-gap",
+      "resolved": "14px"
+    },
+    "component.checklist.gap": {
+      "type": "dimension",
+      "value": "{space.10}",
+      "layer": "component",
+      "css": "--ag-component-checklist-gap",
+      "resolved": "10px"
+    },
+    "component.checklist.check": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "component",
+      "css": "--ag-component-checklist-check",
+      "resolved": "#001962"
+    },
+    "component.checklist.progress": {
+      "type": "dimension",
+      "value": "{font-size.20}",
+      "layer": "component",
+      "css": "--ag-component-checklist-progress",
+      "resolved": "20px"
+    },
+    "component.comparison-table.marker": {
+      "type": "dimension",
+      "value": "{size.24}",
+      "layer": "component",
+      "css": "--ag-component-comparison-table-marker",
+      "resolved": "24px"
+    },
+    "component.comparison-table.fill": {
+      "type": "color",
+      "value": "{semantic.surface-selected}",
+      "layer": "component",
+      "css": "--ag-component-comparison-table-fill",
+      "resolved": "#dff3ff"
+    },
+    "component.comparison-table.icon": {
+      "type": "dimension",
+      "value": "{icon.inline}",
+      "layer": "component",
+      "css": "--ag-component-comparison-table-icon",
+      "resolved": "16px"
+    },
+    "component.comparison-table.stroke": {
+      "type": "number",
+      "value": "{icon.heavy-stroke}",
+      "layer": "component",
+      "css": "--ag-component-comparison-table-stroke",
+      "resolved": "2.6"
+    },
+    "component.comparison-table.check": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "component",
+      "css": "--ag-component-comparison-table-check",
+      "resolved": "#001962"
+    },
+    "component.comparison-table.unavailable": {
+      "type": "color",
+      "value": "{color.slate-500}",
+      "layer": "component",
+      "css": "--ag-component-comparison-table-unavailable",
+      "resolved": "#808899"
+    },
+    "component.comparison-table.tab-gap": {
+      "type": "dimension",
+      "value": "{space.18}",
+      "layer": "component",
+      "css": "--ag-component-comparison-table-tab-gap",
+      "resolved": "18px"
+    },
+    "component.comparison-table.divider": {
+      "type": "border",
+      "value": "{size.1} dashed {table.line}",
+      "layer": "component",
+      "css": "--ag-component-comparison-table-divider",
+      "resolved": "1px dashed #dadce3"
+    },
+    "component.data-table.sort-size": {
+      "type": "dimension",
+      "value": "{icon.small}",
+      "layer": "component",
+      "css": "--ag-component-data-table-sort-size",
+      "resolved": "14px"
+    },
+    "component.data-table.status-size": {
+      "type": "dimension",
+      "value": "{font-size.13}",
+      "layer": "component",
+      "css": "--ag-component-data-table-status-size",
+      "resolved": "13px"
+    },
+    "component.data-table.live": {
+      "type": "color",
+      "value": "{semantic.highlight}",
+      "layer": "component",
+      "css": "--ag-component-data-table-live",
+      "resolved": "#B2E8FF"
+    },
+    "component.data-table.testing": {
+      "type": "color",
+      "value": "{semantic.pending}",
+      "layer": "component",
+      "css": "--ag-component-data-table-testing",
+      "resolved": "#fff0d5"
+    },
+    "component.data-table.draft": {
+      "type": "color",
+      "value": "{semantic.surface-muted}",
+      "layer": "component",
+      "css": "--ag-component-data-table-draft",
+      "resolved": "#f5f6f8"
+    },
+    "component.data-table.placeholder": {
+      "type": "dimension",
+      "value": "{size.150}",
+      "layer": "component",
+      "css": "--ag-component-data-table-placeholder",
+      "resolved": "150px"
+    },
+    "component.data-table.divider": {
+      "type": "border",
+      "value": "{size.1} dashed {table.line}",
+      "layer": "component",
+      "css": "--ag-component-data-table-divider",
+      "resolved": "1px dashed #dadce3"
+    },
+    "component.dialog.padding": {
+      "type": "dimension",
+      "value": "{space.32}",
+      "layer": "component",
+      "css": "--ag-component-dialog-padding",
+      "resolved": "32px"
+    },
+    "component.dialog.radius": {
+      "type": "dimension",
+      "value": "{surface.radius}",
+      "layer": "component",
+      "css": "--ag-component-dialog-radius",
+      "resolved": "24px"
+    },
+    "component.dialog.scrim": {
+      "type": "color",
+      "value": "{semantic.backdrop}",
+      "layer": "component",
+      "css": "--ag-component-dialog-scrim",
+      "resolved": "#01043255"
+    },
+    "component.dialog.close-size": {
+      "type": "dimension",
+      "value": "{size.40}",
+      "layer": "component",
+      "css": "--ag-component-dialog-close-size",
+      "resolved": "40px"
+    },
+    "component.dialog.width": {
+      "type": "dimension",
+      "value": "540px",
+      "layer": "component",
+      "css": "--ag-component-dialog-width",
+      "resolved": "540px"
+    },
+    "component.email-field.border": {
+      "type": "color",
+      "value": "{field.border}",
+      "layer": "component",
+      "css": "--ag-component-email-field-border",
+      "resolved": "#cdd1dc"
+    },
+    "component.email-field.invalid": {
+      "type": "color",
+      "value": "{semantic.error-border}",
+      "layer": "component",
+      "css": "--ag-component-email-field-invalid",
+      "resolved": "#bc283a"
+    },
+    "component.email-field.error": {
+      "type": "color",
+      "value": "{semantic.error}",
+      "layer": "component",
+      "css": "--ag-component-email-field-error",
+      "resolved": "#a72035"
+    },
+    "component.email-field.valid": {
+      "type": "color",
+      "value": "{semantic.success}",
+      "layer": "component",
+      "css": "--ag-component-email-field-valid",
+      "resolved": "#166446"
+    },
+    "component.feature-cards.icon-size": {
+      "type": "dimension",
+      "value": "{icon.feature}",
+      "description": "Lucide glyph centered inside the feature tile.",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-icon-size",
+      "resolved": "26px"
+    },
+    "component.feature-cards.tile-size": {
+      "type": "dimension",
+      "value": "{size.56}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-tile-size",
+      "resolved": "56px"
+    },
+    "component.feature-cards.tile-radius": {
+      "type": "dimension",
+      "value": "{radius.16}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-tile-radius",
+      "resolved": "16px"
+    },
+    "component.feature-cards.tile-fill": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-tile-fill",
+      "resolved": "#FFFFFF"
+    },
+    "component.feature-cards.tile-shadow": {
+      "type": "shadow",
+      "value": "{shadow.icon}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-tile-shadow",
+      "resolved": "0 3px 9px #0019620b,0 1px 2px #00196210"
+    },
+    "component.feature-cards.foreground": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-foreground",
+      "resolved": "#001962"
+    },
+    "component.feature-cards.panel": {
+      "type": "gradient",
+      "value": "{gradient.feature}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-panel",
+      "resolved": "linear-gradient(140deg,#fafbfc,#e7f5ff)"
+    },
+    "component.feature-cards.panel-height": {
+      "type": "dimension",
+      "value": "{size.112}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-panel-height",
+      "resolved": "112px"
+    },
+    "component.feature-cards.stroke": {
+      "type": "number",
+      "value": "{icon.feature-stroke}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-stroke",
+      "resolved": "1.7"
+    },
+    "component.feature-cards.hover-shadow": {
+      "type": "shadow",
+      "value": "{shadow.lift}",
+      "layer": "component",
+      "css": "--ag-component-feature-cards-hover-shadow",
+      "resolved": "0 8px 24px #0019621c"
+    },
+    "component.filter-chips.gap": {
+      "type": "dimension",
+      "value": "{space.6}",
+      "layer": "component",
+      "css": "--ag-component-filter-chips-gap",
+      "resolved": "6px"
+    },
+    "component.filter-chips.fill": {
+      "type": "color",
+      "value": "{semantic.surface-muted}",
+      "layer": "component",
+      "css": "--ag-component-filter-chips-fill",
+      "resolved": "#f5f6f8"
+    },
+    "component.filter-chips.text": {
+      "type": "dimension",
+      "value": "{type.en-label-size}",
+      "layer": "component",
+      "css": "--ag-component-filter-chips-text",
+      "resolved": "14px"
+    },
+    "component.filter-chips.active": {
+      "type": "color",
+      "value": "{semantic.action}",
+      "layer": "component",
+      "css": "--ag-component-filter-chips-active",
+      "resolved": "#010432"
+    },
+    "component.filter-chips.active-text": {
+      "type": "color",
+      "value": "{semantic.on-primary}",
+      "layer": "component",
+      "css": "--ag-component-filter-chips-active-text",
+      "resolved": "#FFFFFF"
+    },
+    "component.filter-chips.inset-x": {
+      "type": "dimension",
+      "value": "{space.12}",
+      "layer": "component",
+      "css": "--ag-component-filter-chips-inset-x",
+      "resolved": "12px"
+    },
+    "component.filter-chips.inset-y": {
+      "type": "dimension",
+      "value": "{space.5}",
+      "layer": "component",
+      "css": "--ag-component-filter-chips-inset-y",
+      "resolved": "5px"
+    },
+    "component.filter-chips.height": {
+      "type": "dimension",
+      "value": "{size.32}",
+      "layer": "component",
+      "css": "--ag-component-filter-chips-height",
+      "resolved": "32px"
+    },
+    "component.footer.fill": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "component",
+      "css": "--ag-component-footer-fill",
+      "resolved": "#FFFFFF"
+    },
+    "component.footer.text": {
+      "type": "color",
+      "value": "{semantic.text}",
+      "layer": "component",
+      "css": "--ag-component-footer-text",
+      "resolved": "#010432"
+    },
+    "component.footer.dark-fill": {
+      "type": "color",
+      "value": "{semantic.text}",
+      "layer": "component",
+      "css": "--ag-component-footer-dark-fill",
+      "resolved": "#010432"
+    },
+    "component.footer.dark-text": {
+      "type": "color",
+      "value": "{semantic.on-primary}",
+      "layer": "component",
+      "css": "--ag-component-footer-dark-text",
+      "resolved": "#FFFFFF"
+    },
+    "component.footer.dark-label": {
+      "type": "color",
+      "value": "{semantic.highlight}",
+      "layer": "component",
+      "css": "--ag-component-footer-dark-label",
+      "resolved": "#B2E8FF"
+    },
+    "component.footer.link": {
+      "type": "color",
+      "value": "{semantic.link}",
+      "layer": "component",
+      "css": "--ag-component-footer-link",
+      "resolved": "#1258a7"
+    },
+    "component.footer.icon": {
+      "type": "dimension",
+      "value": "{icon.small}",
+      "layer": "component",
+      "css": "--ag-component-footer-icon",
+      "resolved": "14px"
+    },
+    "component.footer.gap": {
+      "type": "dimension",
+      "value": "{space.24}",
+      "layer": "component",
+      "css": "--ag-component-footer-gap",
+      "resolved": "24px"
+    },
+    "component.footer.padding": {
+      "type": "dimension",
+      "value": "{space.48}",
+      "layer": "component",
+      "css": "--ag-component-footer-padding",
+      "resolved": "48px"
+    },
+    "component.footer.compact-padding": {
+      "type": "dimension",
+      "value": "{space.18}",
+      "layer": "component",
+      "css": "--ag-component-footer-compact-padding",
+      "resolved": "18px"
+    },
+    "component.glass-orb.halo": {
+      "type": "dimension",
+      "value": "{size.16}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-halo",
+      "resolved": "16px"
+    },
+    "component.glass-orb.swatch": {
+      "type": "dimension",
+      "value": "{size.34}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-swatch",
+      "resolved": "34px"
+    },
+    "component.glass-orb.swatch-mobile": {
+      "type": "dimension",
+      "value": "{size.28}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-swatch-mobile",
+      "resolved": "28px"
+    },
+    "component.glass-orb.size-mobile": {
+      "type": "dimension",
+      "value": "{size.150}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-size-mobile",
+      "resolved": "150px"
+    },
+    "component.glass-orb.overlay": {
+      "type": "gradient",
+      "value": "{gradient.glass}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-overlay",
+      "resolved": "linear-gradient(180deg,#0104321c,#01043238 65%,#01043285)"
+    },
+    "component.glass-orb.playback": {
+      "type": "color",
+      "value": "{semantic.overlay}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-playback",
+      "resolved": "#010432ba"
+    },
+    "component.glass-orb.panel": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-panel",
+      "resolved": "#FFFFFF"
+    },
+    "component.glass-orb.size": {
+      "type": "dimension",
+      "value": "clamp(160px,17vw,218px)",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-size",
+      "resolved": "clamp(160px,17vw,218px)"
+    },
+    "component.glass-orb.default-size": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-default-size",
+      "resolved": "44px"
+    },
+    "component.glass-orb.default-halo": {
+      "type": "dimension",
+      "value": "{size.3}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-default-halo",
+      "resolved": "3px"
+    },
+    "component.glass-orb.swatch-active": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "component",
+      "css": "--ag-component-glass-orb-swatch-active",
+      "resolved": "#001962"
+    },
+    "component.language-picker.height": {
+      "type": "dimension",
+      "value": "{field.height}",
+      "layer": "component",
+      "css": "--ag-component-language-picker-height",
+      "resolved": "44px"
+    },
+    "component.language-picker.icon-size": {
+      "type": "dimension",
+      "value": "{icon.default}",
+      "description": "Lucide chevron-down centered at the inline end of the native select.",
+      "layer": "component",
+      "css": "--ag-component-language-picker-icon-size",
+      "resolved": "18px"
+    },
+    "component.language-picker.icon-inset": {
+      "type": "dimension",
+      "value": "{space.14}",
+      "layer": "component",
+      "css": "--ag-component-language-picker-icon-inset",
+      "resolved": "14px"
+    },
+    "component.language-picker.icon-color": {
+      "type": "color",
+      "value": "{semantic.text}",
+      "layer": "component",
+      "css": "--ag-component-language-picker-icon-color",
+      "resolved": "#010432"
+    },
+    "component.language-picker.end-padding": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "component",
+      "css": "--ag-component-language-picker-end-padding",
+      "resolved": "44px"
+    },
+    "component.language-picker.focus": {
+      "type": "border",
+      "value": "{border.focus}",
+      "layer": "component",
+      "css": "--ag-component-language-picker-focus",
+      "resolved": "3px solid #3778cf"
+    },
+    "component.notification.error": {
+      "type": "color",
+      "value": "{semantic.error}",
+      "layer": "component",
+      "css": "--ag-component-notification-error",
+      "resolved": "#a72035"
+    },
+    "component.notification.status": {
+      "type": "color",
+      "value": "{semantic.text}",
+      "layer": "component",
+      "css": "--ag-component-notification-status",
+      "resolved": "#010432"
+    },
+    "component.notification.gap": {
+      "type": "dimension",
+      "value": "{space.14}",
+      "layer": "component",
+      "css": "--ag-component-notification-gap",
+      "resolved": "14px"
+    },
+    "component.pagination.arrow-size": {
+      "type": "dimension",
+      "value": "{size.40}",
+      "layer": "component",
+      "css": "--ag-component-pagination-arrow-size",
+      "resolved": "40px"
+    },
+    "component.pagination.arrow-icon": {
+      "type": "dimension",
+      "value": "{icon.default}",
+      "layer": "component",
+      "css": "--ag-component-pagination-arrow-icon",
+      "resolved": "18px"
+    },
+    "component.pagination.gap": {
+      "type": "dimension",
+      "value": "{space.14}",
+      "layer": "component",
+      "css": "--ag-component-pagination-gap",
+      "resolved": "14px"
+    },
+    "component.pagination.muted": {
+      "type": "number",
+      "value": "{semantic.unavailable-opacity}",
+      "layer": "component",
+      "css": "--ag-component-pagination-muted",
+      "resolved": ".35"
+    },
+    "component.plan-cards.header-height": {
+      "type": "dimension",
+      "value": "{size.144}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-header-height",
+      "resolved": "144px"
+    },
+    "component.plan-cards.header-padding": {
+      "type": "dimension",
+      "value": "{space.18}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-header-padding",
+      "resolved": "18px"
+    },
+    "component.plan-cards.header-radius": {
+      "type": "dimension",
+      "value": "{radius.card}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-header-radius",
+      "resolved": "12px"
+    },
+    "component.plan-cards.header-fill": {
+      "type": "color",
+      "value": "{semantic.surface-muted}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-header-fill",
+      "resolved": "#f5f6f8"
+    },
+    "component.plan-cards.artwork": {
+      "type": "asset",
+      "value": "{background.signal}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-artwork",
+      "resolved": "url(\"assets/signal.jpg\")"
+    },
+    "component.plan-cards.overlay": {
+      "type": "gradient",
+      "value": "{gradient.plan}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-overlay",
+      "resolved": "linear-gradient(#ffffffde,transparent 55%,#010432db)"
+    },
+    "component.plan-cards.selected": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-selected",
+      "resolved": "#001962"
+    },
+    "component.plan-cards.icon": {
+      "type": "dimension",
+      "value": "{icon.inline}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-icon",
+      "resolved": "16px"
+    },
+    "component.plan-cards.row-padding": {
+      "type": "dimension",
+      "value": "{space.7}",
+      "description": "Vertical rhythm between checkmarks. Leave plan lists free of dividers.",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-row-padding",
+      "resolved": "7px"
+    },
+    "component.plan-cards.check-stroke": {
+      "type": "number",
+      "value": "{icon.strong-stroke}",
+      "layer": "component",
+      "css": "--ag-component-plan-cards-check-stroke",
+      "resolved": "2.2"
+    },
+    "component.segmented-control.height": {
+      "type": "dimension",
+      "value": "{size.36}",
+      "layer": "component",
+      "css": "--ag-component-segmented-control-height",
+      "resolved": "36px"
+    },
+    "component.segmented-control.inset": {
+      "type": "dimension",
+      "value": "{space.4}",
+      "layer": "component",
+      "css": "--ag-component-segmented-control-inset",
+      "resolved": "4px"
+    },
+    "component.segmented-control.padding": {
+      "type": "dimension",
+      "value": "{space.20}",
+      "layer": "component",
+      "css": "--ag-component-segmented-control-padding",
+      "resolved": "20px"
+    },
+    "component.segmented-control.fill": {
+      "type": "color",
+      "value": "{semantic.surface-muted}",
+      "layer": "component",
+      "css": "--ag-component-segmented-control-fill",
+      "resolved": "#f5f6f8"
+    },
+    "component.segmented-control.selected": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "component",
+      "css": "--ag-component-segmented-control-selected",
+      "resolved": "#FFFFFF"
+    },
+    "component.segmented-control.shadow": {
+      "type": "shadow",
+      "value": "{shadow.selection}",
+      "layer": "component",
+      "css": "--ag-component-segmented-control-shadow",
+      "resolved": "0 1px 4px #01043220"
+    },
+    "component.segmented-control.text": {
+      "type": "color",
+      "value": "{semantic.text-muted}",
+      "layer": "component",
+      "css": "--ag-component-segmented-control-text",
+      "resolved": "#5d6273"
+    },
+    "component.segmented-control.selected-text": {
+      "type": "color",
+      "value": "{semantic.text}",
+      "layer": "component",
+      "css": "--ag-component-segmented-control-selected-text",
+      "resolved": "#010432"
+    },
+    "component.service-card.title": {
+      "type": "dimension",
+      "value": "{type.en-title-size}",
+      "layer": "component",
+      "css": "--ag-component-service-card-title",
+      "resolved": "24px"
+    },
+    "component.service-card.body": {
+      "type": "dimension",
+      "value": "{type.en-body-size}",
+      "layer": "component",
+      "css": "--ag-component-service-card-body",
+      "resolved": "16px"
+    },
+    "component.service-card.radius": {
+      "type": "dimension",
+      "value": "{surface.radius}",
+      "layer": "component",
+      "css": "--ag-component-service-card-radius",
+      "resolved": "24px"
+    },
+    "component.speech-speed.accent": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "component",
+      "css": "--ag-component-speech-speed-accent",
+      "resolved": "#001962"
+    },
+    "component.speech-speed.play-size": {
+      "type": "dimension",
+      "value": "{component.voice-player.play-size}",
+      "layer": "component",
+      "css": "--ag-component-speech-speed-play-size",
+      "resolved": "48px"
+    },
+    "component.speech-speed.value": {
+      "type": "dimension",
+      "value": "{font-size.20}",
+      "layer": "component",
+      "css": "--ag-component-speech-speed-value",
+      "resolved": "20px"
+    },
+    "component.switch.width": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "component",
+      "css": "--ag-component-switch-width",
+      "resolved": "44px"
+    },
+    "component.switch.height": {
+      "type": "dimension",
+      "value": "{size.26}",
+      "layer": "component",
+      "css": "--ag-component-switch-height",
+      "resolved": "26px"
+    },
+    "component.switch.thumb": {
+      "type": "dimension",
+      "value": "{size.20}",
+      "layer": "component",
+      "css": "--ag-component-switch-thumb",
+      "resolved": "20px"
+    },
+    "component.switch.inset": {
+      "type": "dimension",
+      "value": "{space.3}",
+      "layer": "component",
+      "css": "--ag-component-switch-inset",
+      "resolved": "3px"
+    },
+    "component.switch.thumb-fill": {
+      "type": "color",
+      "value": "{semantic.surface}",
+      "layer": "component",
+      "css": "--ag-component-switch-thumb-fill",
+      "resolved": "#FFFFFF"
+    },
+    "component.switch.on": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "component",
+      "css": "--ag-component-switch-on",
+      "resolved": "#001962"
+    },
+    "component.switch.off": {
+      "type": "color",
+      "value": "{color.slate-400}",
+      "layer": "component",
+      "css": "--ag-component-switch-off",
+      "resolved": "#b4b9c6"
+    },
+    "component.voice-player.avatar": {
+      "type": "dimension",
+      "value": "{size.62}",
+      "description": "Diameter of the voice mark on wide screens.",
+      "layer": "component",
+      "css": "--ag-component-voice-player-avatar",
+      "resolved": "62px"
+    },
+    "component.voice-player.avatar-mobile": {
+      "type": "dimension",
+      "value": "{size.42}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-avatar-mobile",
+      "resolved": "42px"
+    },
+    "component.voice-player.play-size": {
+      "type": "dimension",
+      "value": "{size.48}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-play-size",
+      "resolved": "48px"
+    },
+    "component.voice-player.play-icon": {
+      "type": "dimension",
+      "value": "{size.22}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-play-icon",
+      "resolved": "22px"
+    },
+    "component.voice-player.wave-height": {
+      "type": "dimension",
+      "value": "{size.48}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-wave-height",
+      "resolved": "48px"
+    },
+    "component.voice-player.wave-gap": {
+      "type": "dimension",
+      "value": "2.6px",
+      "layer": "component",
+      "css": "--ag-component-voice-player-wave-gap",
+      "resolved": "2.6px"
+    },
+    "component.voice-player.wave-fill": {
+      "type": "color",
+      "value": "{color.silver-400}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-wave-fill",
+      "resolved": "#aebbd0"
+    },
+    "component.voice-player.progress": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-progress",
+      "resolved": "#001962"
+    },
+    "component.voice-player.wave-min": {
+      "type": "dimension",
+      "value": "{size.4}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-wave-min",
+      "resolved": "4px"
+    },
+    "component.voice-player.wave-range": {
+      "type": "dimension",
+      "value": "{size.34}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-wave-range",
+      "resolved": "34px"
+    },
+    "tracking.body": {
+      "type": "dimension",
+      "value": "0em",
+      "layer": "foundation",
+      "css": "--ag-tracking-body",
+      "resolved": "0em"
+    },
+    "type.en-immersive-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-en-immersive-weight",
+      "resolved": "400"
+    },
+    "type.ar-immersive-weight": {
+      "type": "number",
+      "value": "{weight.regular}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-immersive-weight",
+      "resolved": "400"
+    },
+    "type.en-immersive-line": {
+      "type": "number",
+      "value": "1.05",
+      "layer": "semantic",
+      "css": "--ag-type-en-immersive-line",
+      "resolved": "1.05"
+    },
+    "type.ar-immersive-line": {
+      "type": "number",
+      "value": "1.21",
+      "layer": "semantic",
+      "css": "--ag-type-ar-immersive-line",
+      "resolved": "1.21"
+    },
+    "type.en-immersive-tracking": {
+      "type": "dimension",
+      "value": "{tracking.display}",
+      "layer": "semantic",
+      "css": "--ag-type-en-immersive-tracking",
+      "resolved": "-.04em"
+    },
+    "type.ar-immersive-tracking": {
+      "type": "dimension",
+      "value": "{tracking.body}",
+      "layer": "semantic",
+      "css": "--ag-type-ar-immersive-tracking",
+      "resolved": "0em"
+    },
+    "motion.expand": {
+      "type": "duration",
+      "value": "380ms",
+      "description": "Expand a disclosure to its measured height.",
+      "layer": "foundation",
+      "css": "--ag-motion-expand",
+      "resolved": "380ms"
+    },
+    "motion.collapse": {
+      "type": "duration",
+      "value": "300ms",
+      "description": "Close an expanded disclosure without snapping.",
+      "layer": "foundation",
+      "css": "--ag-motion-collapse",
+      "resolved": "300ms"
+    },
+    "motion.disclosure-ease": {
+      "type": "css",
+      "value": "cubic-bezier(.25,.85,.25,1)",
+      "layer": "foundation",
+      "css": "--ag-motion-disclosure-ease",
+      "resolved": "cubic-bezier(.25,.85,.25,1)"
+    },
+    "component.accordion.open": {
+      "type": "duration",
+      "value": "{motion.expand}",
+      "layer": "component",
+      "css": "--ag-component-accordion-open",
+      "resolved": "380ms"
+    },
+    "component.accordion.close": {
+      "type": "duration",
+      "value": "{motion.collapse}",
+      "layer": "component",
+      "css": "--ag-component-accordion-close",
+      "resolved": "300ms"
+    },
+    "component.accordion.easing": {
+      "type": "css",
+      "value": "{motion.disclosure-ease}",
+      "layer": "component",
+      "css": "--ag-component-accordion-easing",
+      "resolved": "cubic-bezier(.25,.85,.25,1)"
+    },
+    "component.buttons.inverse-fill": {
+      "type": "color",
+      "value": "{color.white}",
+      "layer": "component",
+      "css": "--ag-component-buttons-inverse-fill",
+      "resolved": "#FFFFFF"
+    },
+    "component.buttons.inverse-text": {
+      "type": "color",
+      "value": "{color.midnight}",
+      "layer": "component",
+      "css": "--ag-component-buttons-inverse-text",
+      "resolved": "#010432"
+    },
+    "component.buttons.inverse-ring": {
+      "type": "color",
+      "value": "{color.white-50}",
+      "layer": "component",
+      "css": "--ag-component-buttons-inverse-ring",
+      "resolved": "#ffffff80"
+    },
+    "component.voice-player.thumb": {
+      "type": "dimension",
+      "value": "{size.14}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-thumb",
+      "resolved": "14px"
+    },
+    "component.voice-player.stroke": {
+      "type": "dimension",
+      "value": "2.8px",
+      "layer": "component",
+      "css": "--ag-component-voice-player-stroke",
+      "resolved": "2.8px"
+    },
+    "component.voice-player.rate-width": {
+      "type": "dimension",
+      "value": "{size.48}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-rate-width",
+      "resolved": "48px"
+    },
+    "component.voice-player.rate-height": {
+      "type": "dimension",
+      "value": "{size.32}",
+      "layer": "component",
+      "css": "--ag-component-voice-player-rate-height",
+      "resolved": "32px"
+    }
+  }
+}

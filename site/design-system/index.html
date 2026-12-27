@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenty Design System</title><link rel="alternate" type="application/json" title="Agenty AI manifest" href="design-system.json"><link rel="icon" href="assets/logo/agenty-symbol-dark.svg"><link rel="stylesheet" href="brand-tokens.css"><link rel="stylesheet" href="system.css"><link rel="stylesheet" href="interactions.css"><script defer src="glass.js"></script><script defer src="interactions.js"></script><script defer src="components.js"></script><script defer src="lucide-catalog.js"></script><script defer src="states.js"></script><script defer src="token-index.js"></script><script defer src="system.js"></script><script defer src="inspector.js"></script></head>
+<body id="overview"><aside><div class="brandrow"><a href="#overview"><img src="assets/logo/agenty-symbol-dark.svg" width="22" alt="Agenty">Design System</a><a class="btn quick-md" href="Agenty-Design-System.md" download aria-label="Download Markdown for AI chats">Get .md</a><button id="menu" aria-controls="rail" aria-expanded="false" aria-label="Toggle navigation" data-icon="menu"></button></div>
+<div id="rail"><nav aria-label="Documentation">
+<a href="#overview" data-mark="layout-grid">Overview</a>
+<a href="#use-with-ai" data-mark="file-text">Use with AI</a>
+<a href="#brand-guidelines" data-mark="gem">Brand guidelines</a>
+<a href="#foundations" data-mark="layers">Foundations</a>
+<a href="#tokens" data-mark="braces">Design tokens</a>
+<a href="#icons" data-mark="shapes">Icons</a>
+<a href="#backgrounds" data-mark="image">Backgrounds</a>
+<a href="#guidelines" data-mark="book-open">Page guidelines</a>
+<a href="#components" data-mark="component">Components</a>
+<div id="links"></div></nav>
+<a class="btn" download href="Agenty-Design-System.md">Download Markdown</a></div></aside>
+<main class="wrap">
+<div class="intro"><div><img class="lockup" src="assets/logo/agenty-brand-lockup-dark.svg" width="130" alt="Agenty"><h1>Agenty Design System</h1></div><p>Brand guidelines, foundations and components for building consistent Agenty experiences in English and Arabic.</p></div>
+<div class="stage" aria-label="Component carousel" role="region"><div id="demo"></div><div class="control"><a href="#components" id="caption" aria-live="polite"></a><button aria-label="Previous component" data-icon="left"></button><button aria-label="Next component" data-icon="right"></button></div></div>
+<section id="use-with-ai" aria-labelledby="ai-title">
+<h2 id="ai-title">Use with AI</h2>
+<p>Attach the Markdown file to a new chat. Copy this prompt and fill in the brackets.</p>
+<div class="prompt-panel">
+<p id="starter-prompt" tabindex="0">Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.</p>
+<div class="prompt-actions">
+<a class="btn" href="Agenty-Design-System.md" download>Download Markdown</a>
+<button class="btn secondary" id="copy-prompt" type="button">Copy prompt</button>
+</div>
+</div>
+<div class="icon-foot ai-files">
+<a href="Agenty-UI.zip" download>Source kit (.zip)</a>
+<a href="design-system.json" download>AI manifest (.json)</a>
+<a href="https://aisubs2000-cyber.github.io/agenty-website/design-system/Agenty-Design-System.html" download id="get-offline">Offline showcase (.html)</a>
+</div>
+</section>
+<section id="brand-guidelines">
+<h2>Brand guidelines</h2>
+<p class="brand-intro">Agenty helps businesses automate everyday work with AI. Based in Doha, we connect AI to the tools teams already use and manage it as they grow.</p>
+<div id="brand-options" class="tabs" aria-label="Brand topics" role="group"></div>
+<div class="brand-panel" id="identity">
+<div class="brand-line"><h3>Logo artwork</h3><div class="tabs" id="surface" role="group" aria-label="Logo background"></div></div>
+<div id="marks"></div>
+<p>Use the full signature by default. Leave at least one quarter of the artwork’s height clear on every side. Switch to the symbol in compact layouts under 130px.</p>
+<details><summary>Artwork rules</summary><p>Use dark artwork on light surfaces and light artwork on dark surfaces. Keep the ribbon on the left in Arabic. Preserve the original paths and proportions. Avoid recoloring, stretching, shadows and retyped lettering.</p></details>
+</div>
+<div class="brand-panel" hidden>
+<h3>Core palette</h3>
+<div id="brand-colors"></div>
+<p>Use Midnight for text and Deep Blue for primary actions. Pair Electric Cyan and Signal Ice with Midnight text. Keep warm accents and Prism in decorative backgrounds.</p>
+<h3>Typography</h3>
+<div class="brand-pair">
+<div><small>English · IBM Plex Sans</small><strong>Start a project</strong><span>Regular · Medium · Semibold · Bold</span></div>
+<div lang="ar" dir="rtl"><small>العربية · <bdi lang="en" dir="ltr">Almarai</bdi></small><strong>ابدأ مشروعاً</strong><span>خفيف · عادي · عريض · عريض جداً</span></div>
+</div>
+<p>IBM Plex Sans and Almarai are the only Agenty brand typefaces. All pages and Three.js text use the same typography tokens. Immersive display words retain their responsive oversized scale.</p>
+</div>
+<div class="brand-panel" hidden>
+<h3>Writing for Agenty</h3>
+<p>Name the task, explain how it helps the team and give one clear next step.</p>
+<div class="brand-pair">
+<div><small>English</small><p>Connect WhatsApp, booking, and customer support so your team spends less time switching tools.</p><b>Start a project</b></div>
+<div lang="ar" dir="rtl"><small>العربية</small><p>اربط واتساب والحجوزات وخدمة العملاء ليقضي فريقك وقتاً أقل في التنقّل بين الأدوات.</p><b>ابدأ مشروعاً</b></div>
+</div>
+<p>Mirror the layout for Arabic and keep the logo unchanged. Set the language and reading direction on each localized block. Have a native speaker review Arabic before launch.</p>
+<details><summary>Service names</summary><p>AI Agents · Business Automation · AI Systems Integration · AI Deployment &amp; Management</p></details>
+</div>
+<div class="brand-panel" hidden>
+<h3>Photography and product demos</h3>
+<p>Show people doing the work in a recognizable setting. Follow one customer request through the tools a team uses and show who approves the decision.</p>
+<div class="brand-story"><small>Doha hotel · Illustrative scenario</small><strong>“Can I check out at 2 pm?”</strong><span>The manager approves the request. Housekeeping gets the updated time and the guest receives confirmation.</span></div>
+<p>Use cyan to highlight the change on screen. Label mockups, use fictional customer data and publish results only with a verified baseline, time period and permission.</p>
+</div>
+</section>
+<section id="foundations"><h2>Foundations</h2><div class="tabs" id="tabs"></div><div id="foundation"></div></section>
+<section id="tokens" aria-labelledby="token-title">
+<div class="token-head"><h2 id="token-title">Design tokens</h2>
+<a class="btn" href="design-system.json" download><i data-icon="download"></i>AI manifest</a></div>
+<p>Select a token to copy its CSS variable. The AI manifest includes values, aliases and component states.</p>
+<div class="finder token-tools">
+<label><i data-icon="search"></i><input id="token-search" type="search" placeholder="Search tokens or values" aria-label="Search tokens or values"></label>
+<span class="select-wrap"><select id="token-filter" class="field" aria-label="Filter tokens by group or component"><option value="">All tokens</option></select><i data-icon="chevron-down"></i></span>
+</div>
+<div class="token-list">
+<div class="token-line token-label" aria-hidden="true"><span>Token</span><span>Alias of</span><span>Value</span></div>
+<div id="token-rows"></div>
+</div>
+<div class="token-bottom">
+<span id="token-count" role="status"></span>
+<a id="token-back" hidden></a>
+<button type="button" class="icon" id="token-prev" aria-label="Previous tokens" data-icon="left"></button>
+<button type="button" class="icon" id="token-next" aria-label="Next tokens" data-icon="right"></button>
+</div>
+<div class="icon-foot token-files">
+<a href="Agenty-Design-System.md" download>Markdown for AI</a>
+<a href="Agenty-UI.zip" download>Download kit</a>
+<a href="brand-tokens.css" download>CSS variables <i data-icon="download"></i></a>
+<a href="tokens.json" download>Source JSON <i data-icon="download"></i></a>
+<a href="AI-GUIDE.md" download>Developer guide</a>
+</div>
+</section>
+<section id="icons">
+<h2>Icons</h2>
+<p>Use Lucide at 16px for compact actions, 20px for controls and 26px for feature cards. Select an icon to copy or download its SVG.</p>
+<div class="finder"><label><i data-icon="search"></i><input type="search" placeholder="Search icons" aria-label="Search Lucide icons" id="find-icon"></label><span id="matches" role="status"></span></div>
+<div id="glyphs"></div>
+<div class="icon-foot"><a href="https://lucide.dev/icons/" target="_blank" rel="noopener">Lucide 1.96.0</a><a href="assets/fonts/lucide.woff2" download>Icon font <i data-icon="download"></i></a><button class="btn secondary" id="more-icons">Show more</button></div>
+</section>
+<section id="backgrounds"><div class="row gallery-head"><h2>Backgrounds</h2><button class="btn secondary end" id="text-preview" aria-pressed="false">Preview text</button></div><p>Choose a background to preview it in the overview, or download the full 2560 × 1024 image.</p><div id="gallery"></div></section>
+<section id="components"><h2>Components</h2><div id="library"></div></section>
+<section id="guidelines">
+<div class="guide-head"><h2>Page guidelines</h2><a class="btn secondary" href="https://aisubs2000-cyber.github.io/agenty-website/services/receptionist.html" target="_blank" rel="noopener">View Receptionist AI</a></div>
+<details open><summary>Page composition</summary>
+<p>Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.</p>
+<p>Lead with the outcome. In “Keep taking bookings when your team is busy,” use Midnight for the first phrase and muted gray for the second. Place one sentence below the headline, then the wide video preview.</p>
+<p>Let visitors compare voices before explaining how a call works. Follow with three capability cards, the channel examples and a centered invitation to try the AI receptionist.</p>
+</details>
+<details open><summary>Section backgrounds</summary>
+<div class="guide-art">
+<div><img data-background="voice" alt="">Voice player<small>Soft Rose</small></div>
+<div><img data-background="call" alt="">Call example<small>Signal</small></div>
+<div><img data-background="services" alt="">Capability cards<small>Soft Sand</small></div>
+<div><img data-background="channels" alt="">Channel examples<small>Prism</small></div>
+</div>
+<p>Keep Rose fixed when a visitor changes voices. Carry the selected orb into the call button and booking preview. Use white panels for text and controls over the artwork.</p>
+</details>
+<details><summary>Layout and mobile behavior</summary>
+<p>Center the page at 90% width, up to 1120px. Leave 76–122px between sections. At 840px and below, collapse the navigation, stack the cards and arrange the voices in two columns.</p>
+<p>Place WhatsApp, phone and web chat controls to the left of the example. At 660px and below, move them above it. Keep each channel’s icon and label together.</p>
+</details>
+<details><summary>Logo and language</summary>
+<p>Use the 130px Agenty lockup where it fits. Switch to the symbol when space is tighter. Keep the symbol on the left and leave a quarter of the logo height clear on each side.</p>
+<p>Use the voice’s name and dialect beside its orb. Set Arabic scripts in Almarai, right to left, and English in IBM Plex Sans, left to right. Set lang and dir on each script and isolate Latin names with bdi.</p>
+</details>
+<details><summary>Video and voice playback</summary>
+<p>Link the announcement to the voice player. “Watch demo” starts the full 33-second video. “Hear the call” skips to the Arabic conversation at 0:15.</p>
+<p>Start audio only on request. Show the spoken text, playback speed and remaining time. Pause the previous sample when another voice starts. Provide captions, keyboard controls, visible focus and a still orb for reduced motion.</p>
+</details>
+<details><summary>Booking preview</summary>
+<p>Use “Book a demo” in the header and “Call AI receptionist” on the final button. Pair the selected orb with a waveform. State before the call that the preview won’t reserve a time.</p>
+<p>Offer tap replies alongside the microphone. Explain how speech may be processed before asking for access. Show times in Doha local time and label the result as a preview.</p>
+</details>
+</section>
+
+</main>
+<footer class="wrap ag-foot" id="footer"></footer>
+<output role="status"></output>
+</body></html>

@@ -2,7 +2,34 @@
 
 Version 1.3.0 · 612 tokens · 21 components · 90 preview states · English and Arabic
 
-Use this reference to build Agenty pages, review designs or brief an AI coding tool. The rules, component specifications, aliases and resolved values are included here. Asset paths identify files in the source kit. The companion HTML contains the artwork, fonts, voice sample and interactive examples.
+Attach this file to a new chat and describe the task. It includes the full token catalog, component states and an inline SVG of the Agenty signature. The linked kit supplies font files, artwork, audio and working code.
+
+[Live showcase](https://aisubs2000-cyber.github.io/agenty-website/design-system/) · [Design tokens](https://aisubs2000-cyber.github.io/agenty-website/design-system/#tokens) · [Source kit](https://aisubs2000-cyber.github.io/agenty-website/design-system/Agenty-UI.zip) · [JSON manifest](https://aisubs2000-cyber.github.io/agenty-website/design-system/design-system.json)
+
+## Starter prompt
+
+> Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.
+
+Replace each bracketed phrase. Include approved copy, assets and the destination for each action. For example, “Build an English and Arabic service page for hotel managers in Doha. Show how the receptionist handles a reservation. Use a booking preview and label it clearly.”
+
+## Quick reference
+
+| Decision | Agenty default |
+| --- | --- |
+| Typography | IBM Plex Sans for English. Almarai for every Arabic glyph, including mixed-language labels. |
+| Text and canvas | Midnight `#010432` on `#FFFFFF`. Supporting copy uses `#5d6273`. |
+| Content | 90% width, 1120px maximum. Stack at 840px. Keep paragraphs within 75ch. |
+| Primary action | 44px pill, 20px horizontal padding and a clear verb. No directional icons on CTAs. |
+| Feedback | 160ms for controls. 380ms to open and 300ms to close panels. Skip motion when requested. |
+| Icons and imagery | Lucide at 16px inline and 20px for controls. Place interactive elements on a legible solid surface. |
+
+## Working from this attachment
+
+- Match the existing project and the user's brief. Read the relevant component entries, including their interaction states, before implementing them.
+- With the source kit, load the files in [Implementation](#implementation) and reuse the named components. With only this document, implement the same behavior in the existing framework using the resolved values in the tables. Each component also links to a live example.
+- Use semantic roles for shared choices and component tokens for local overrides. For example, `component.buttons.hover` maps to `--ag-component-buttons-hover` with the resolved value `#001962`. Avoid copying a whole token catalog into each page.
+- Keep supplied copy and real destinations intact. If a logo or font file is missing, use the approved SVG or request the relevant kit asset. Label previews and sample records clearly. A demo action must never imply that a booking or payment succeeded.
+- Check [Brand](#brand), [Component catalog](#component-catalog), [Shared state roles](#shared-state-roles) and [Shared token reference](#shared-token-reference) as needed. The [approved signature](#approved-signature) is at the end.
 
 ## Build a page
 
@@ -65,6 +92,18 @@ Set `lang="en" dir="ltr"` and `lang="ar" dir="rtl"` on localized blocks. Use log
 - Use 12px corners on ordinary tiles and 16px on cards in groups. Large demo panels use a 24px radius, 26px padding and a 464px maximum width. Mobile panels use 18px corners and 18px padding.
 - Form fields are 44px high with 12px corners. Center the language chevron vertically, 14px from the inline end. Leave room for it and preserve native select behavior.
 
+### Primary actions on light and dark surfaces
+
+Use the filled button on a light surface. On dark artwork start with the white inverse button. Keep the following states consistent in the header, page body and closing section.
+
+| State | Treatment |
+| --- | --- |
+| Default | `#010432` fill with `#FFFFFF` text. The inverse variant starts with `#FFFFFF` and `#010432` text. |
+| Hover | Use `#001962` with white text and `translateY(-1px)`. Keep a fine light inset edge on the inverse button. |
+| Pressed | Use `#182f78` and `scale(.97)`. |
+| Keyboard focus | Apply `3px solid #3778cf` with a 3px offset. |
+| Loading or disabled | Keep the button size stable, block repeat submissions and expose the state to assistive technology. |
+
 ### Icons, motion and access
 
 Use Lucide on a 24-unit grid with rounded caps and joins. Use 16px for inline actions, 20px for controls and 26px inside a 56px tile for feature cards. Set a text alternative on icon-only buttons and hide decorative glyphs from screen readers.
@@ -99,6 +138,13 @@ Lead with a short headline and a single sentence above the video. Follow with vo
 
 Use “Book a demo” in the header and “Call AI receptionist” at the end. Start the booking preview in English and recall the selected Arabic voice when the visitor switches languages. Explain speech processing before requesting the microphone and offer tap replies. Use Doha time for the Qatar demo. Make preview status clear before and after a simulated booking.
 
+### Interaction checks before delivery
+
+- Compare the header and closing actions in default, hover, active and focus states. Check rendered icons, including pseudo-elements.
+- Open one answer with Enter, close it with Space and reverse direction halfway through. Only one item in an exclusive group should remain open. Escape dismisses a dialog and returns focus.
+- Switch between English and Arabic. Verify Almarai rendered, check wrapping and confirm that controls stay in place. Test at phone and desktop widths.
+- On audio pages, switch voices and change speed. Confirm that playing, pausing and dragging work with touch and keyboard. Never request microphone access on page load.
+
 ## Implementation
 
 Paths use dots. CSS variables begin with `--ag-` and replace each dot with a hyphen. For example, `component.feature-cards.icon-size` becomes `var(--ag-component-feature-cards-icon-size)`. Braces in source values identify dependencies. Use a component role for one UI element, a semantic role for a shared intent and a foundation for a scale. For a scoped change, override the final component role at its container. Root aliases resolve where declared.
@@ -128,6 +174,8 @@ Each entry lists the reusable ID, preview states, related groups and component-s
 
 ### 01 / Voice player · `voice-player`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-0) · `AgentyUI.mount(root, 'voice-player')`
+
 Use a real waveform and a fixed play button. Drag to preview, release to seek, or use the arrow keys. Offer three playback speeds.
 
 48px play control · 48px seek area · 0.25 s keyboard steps
@@ -154,6 +202,8 @@ Use a real waveform and a fixed play button. Drag to preview, release to seek, o
 | `component.voice-player.rate-height` | dimension | `32px` | `{size.32}` |
 
 ### 02 / Buttons · `buttons`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-1) · `AgentyUI.mount(root, 'buttons')`
 
 Use a filled pill for the main action, an outline for a second choice and a white pill on dark artwork. Keep CTA labels free of arrows and chevrons.
 
@@ -192,6 +242,8 @@ Use a filled pill for the main action, an outline for a second choice and a whit
 
 ### 03 / Segmented control · `segmented-control`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-2) · `AgentyUI.mount(root, 'segmented-control')`
+
 Switch related views in place. Keep the labels short and show a single active choice.
 
 36px options · 4px inset · raised selection
@@ -213,6 +265,8 @@ Switch related views in place. Keep the labels short and show a single active ch
 
 ### 04 / Service card · `service-card`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-3) · `AgentyUI.mount(root, 'service-card')`
+
 Introduce one service with a brief outcome and a single action that reveals more detail.
 
 24px title · 16px body · 24px radius
@@ -228,6 +282,8 @@ Introduce one service with a brief outcome and a single action that reveals more
 | `component.service-card.radius` | dimension | `24px` | `{surface.radius}` |
 
 ### 05 / Accordion · `accordion`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-4) · `AgentyUI.mount(root, 'accordion')`
 
 Let people scan questions, then open an answer with a click, Enter or Space. Reverse smoothly if they change their mind.
 
@@ -248,6 +304,8 @@ Let people scan questions, then open an answer with a click, Enter or Space. Rev
 
 ### 06 / Chat composer · `chat-composer`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-5) · `AgentyUI.mount(root, 'chat-composer')`
+
 Let visitors try a question before starting a conversation. This local demo accepts text without sending it.
 
 Single-line input · Enter to preview
@@ -264,6 +322,8 @@ Single-line input · Enter to preview
 | `component.chat-composer.gap` | dimension | `14px` | `{space.14}` |
 
 ### 07 / Language picker · `language-picker`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-6) · `AgentyUI.mount(root, 'language-picker')`
 
 Offer a native selector when the available languages need more space than tabs.
 
@@ -284,6 +344,8 @@ Offer a native selector when the available languages need more space than tabs.
 
 ### 08 / Switch · `switch`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-7) · `AgentyUI.mount(root, 'switch')`
+
 Use a switch for a setting that takes effect immediately.
 
 44px × 26px track · on and off states
@@ -303,6 +365,8 @@ Use a switch for a setting that takes effect immediately.
 | `component.switch.off` | color | `#b4b9c6` | `{color.slate-400}` |
 
 ### 09 / Filter chips · `filter-chips`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-8) · `AgentyUI.mount(root, 'filter-chips')`
 
 Narrow a list to a single channel. Keep an option to restore the full list.
 
@@ -325,6 +389,8 @@ Narrow a list to a single channel. Keep an option to restore the full list.
 
 ### 10 / Speech speed · `speech-speed`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-9) · `AgentyUI.mount(root, 'speech-speed')`
+
 Let listeners fine-tune the sample. Show the new value while they drag.
 
 0.5× to 2× · 0.1× increments
@@ -340,6 +406,8 @@ Let listeners fine-tune the sample. Show the new value while they drag.
 | `component.speech-speed.value` | dimension | `20px` | `{font-size.20}` |
 
 ### 11 / Email field · `email-field`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-10) · `AgentyUI.mount(root, 'email-field')`
 
 Check the address format before moving to the next step. This example stores nothing.
 
@@ -358,6 +426,8 @@ Email input · inline feedback
 
 ### 12 / Checklist · `checklist`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-11) · `AgentyUI.mount(root, 'checklist')`
+
 Show how many steps remain in a short setup process.
 
 Native checkboxes · live progress
@@ -373,6 +443,8 @@ Native checkboxes · live progress
 | `component.checklist.progress` | dimension | `20px` | `{font-size.20}` |
 
 ### 13 / Pagination · `pagination`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-12) · `AgentyUI.mount(root, 'pagination')`
 
 Move between related examples without changing the surrounding layout.
 
@@ -390,6 +462,8 @@ Move between related examples without changing the surrounding layout.
 | `component.pagination.muted` | number | `.35` | `{semantic.unavailable-opacity}` |
 
 ### 14 / Dialog · `dialog`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-13) · `AgentyUI.mount(root, 'dialog')`
 
 Keep longer supporting information available without leaving the current view.
 
@@ -409,6 +483,8 @@ Keep longer supporting information available without leaving the current view.
 
 ### 15 / Notification · `notification`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-14) · `AgentyUI.mount(root, 'notification')`
+
 Confirm a reversible action and offer a way to undo it.
 
 Inline status · undo action
@@ -424,6 +500,8 @@ Inline status · undo action
 | `component.notification.gap` | dimension | `14px` | `{space.14}` |
 
 ### 16 / Comparison table · `comparison-table`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-15) · `AgentyUI.mount(root, 'comparison-table')`
 
 Switch categories to compare sample agent configurations. Pair each checkmark with an accessible availability label.
 
@@ -446,6 +524,8 @@ Category tabs · dotted rows · labeled checkmarks
 
 ### 17 / Data table · `data-table`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-16) · `AgentyUI.mount(root, 'data-table')`
+
 Select a column heading to sort the sample agent directory. Select it again to reverse the order.
 
 Sortable headings · text status labels
@@ -465,6 +545,8 @@ Sortable headings · text status labels
 | `component.data-table.divider` | border | `1px dashed #dadce3` | `{size.1} dashed {table.line}` |
 
 ### 18 / Plan cards · `plan-cards`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-17) · `AgentyUI.mount(root, 'plan-cards')`
 
 Compare three rollout stages. Highlight one stage with the Signal background. Separate list rows with spacing and omit dashed dividers.
 
@@ -489,6 +571,8 @@ Full-width actions · feature lists · illustrative stages
 
 ### 19 / Feature cards · `feature-cards`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-18) · `AgentyUI.mount(root, 'feature-cards')`
+
 Use a Lucide icon and one example to explain each capability. Keep icons centered and columns equal in height.
 
 26px Lucide icons · equal-height columns · detail dialogs
@@ -512,6 +596,8 @@ Use a Lucide icon and one example to explain each capability. Keep icons centere
 
 ### 20 / Footer · `footer`
 
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-19) · `AgentyUI.mount(root, 'footer')`
+
 Group navigation and downloads by purpose. Keep the logo and primary action together.
 
 Three link groups · responsive columns
@@ -534,6 +620,8 @@ Three link groups · responsive columns
 | `component.footer.compact-padding` | dimension | `18px` | `{space.18}` |
 
 ### 21 / Glass orb · `glass-orb`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-20) · `AgentyUI.mount(root, 'glass-orb')`
 
 Each orb shares its palette and wave direction with an Agenty background. Play a sample to see the glow respond to speech.
 
