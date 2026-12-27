@@ -158,7 +158,11 @@ function renderTurn(n){
  language.textContent=tr('العربية','English')
  label($('.call-top .close'),tr('Close preview','إغلاق التجربة'))
  label($('#hang'),tr('End call','إنهاء المكالمة'))
- $('#title').textContent=tr(name+' · '+dialect+' English',['سالم · قطري','أروى · فصحى','ماجد · إماراتي'][callVoice])
+ const complete=n===2
+ inquiry.classList.toggle('preview-complete',complete)
+ $('#title').textContent=complete
+  ?tr('Sample booking confirmed','تم تأكيد الحجز التجريبي')
+  :tr(name+' · '+dialect+' English',['سالم · قطري','أروى · فصحى','ماجد · إماراتي'][callVoice])
  avatar.setAttribute('tone',art)
  const message=$('#talk')
  message.textContent=n===0?greeting:wording[callVoice][n-1]
@@ -198,7 +202,8 @@ function renderTurn(n){
  mic.hidden=n===2||!Recognition
  $('#notice').textContent=n===2?'':tr('Preview only. No slot is reserved.','للتجربة فقط. لن يُحجز أي موعد.')+(mic.hidden?'':tr(' Your browser may send speech to its recognition service.',' قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام.'))
  $('#notice').hidden=n===2
- message.focus({preventScroll:true})
+ const focusTarget=complete?$('#title'):message
+ focusTarget.focus({preventScroll:true})
  inquiry.scrollTop=0
  voiceAudio.src='assets/voices/'+name.toLowerCase()+(n||'')+'.mp3'
  speak()
