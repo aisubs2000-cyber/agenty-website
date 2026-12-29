@@ -1,6 +1,6 @@
 {
   "name": "Agenty Design System",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "format": "agenty-css-v1",
   "usage": [
     "Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.",
@@ -26,6 +26,26 @@
     "icons": "lucide-catalog.js"
   },
   "brand": {
+    "halo": {
+      "studio": "exports/Agenty-Halo.html",
+      "source": "logo.symbol-dark",
+      "editions": [
+        "Midnight",
+        "Ice",
+        "Prism",
+        "Sand",
+        "Rose",
+        "Signal"
+      ],
+      "blueMesh": true,
+      "blur": 0,
+      "export": {
+        "format": "png",
+        "width": 3200,
+        "height": 1600,
+        "artworkOnly": true
+      }
+    },
     "palette": [
       "color.midnight",
       "color.deep-blue",
@@ -124,6 +144,302 @@
       "semantic.success"
     ]
   },
+  "foundations": [
+    {
+      "id": "materials",
+      "tab": "Glass",
+      "title": "Glass materials",
+      "use": "Choose the lightest surface that keeps the label readable. Use solid panels for long text and reduced transparency.",
+      "avoid": "Avoid stacking glass layers or lowering the opacity of the text itself.",
+      "options": [
+        [
+          "Clear",
+          "Floating navigation over quiet, light artwork.",
+          "surface.glass-clear",
+          "surface.liquid-filter",
+          "surface.liquid-rim"
+        ],
+        [
+          "Frosted",
+          "Default for cards and forms over Signal artwork.",
+          "surface.liquid-frost",
+          "surface.liquid-filter",
+          "surface.liquid-elevation"
+        ],
+        [
+          "Tinted",
+          "A selected item or an active group of controls.",
+          "surface.glass-tinted",
+          "surface.liquid-filter",
+          "semantic.primary"
+        ],
+        [
+          "Midnight",
+          "High-contrast controls on a dark hero. Use white labels.",
+          "surface.glass-midnight",
+          "semantic.on-primary",
+          "surface.liquid-filter"
+        ],
+        [
+          "Solid",
+          "Dense text, detailed tables and accessibility fallback.",
+          "semantic.surface",
+          "semantic.text",
+          "semantic.border"
+        ]
+      ]
+    },
+    {
+      "id": "depth",
+      "tab": "Depth",
+      "title": "Elevation and depth",
+      "use": "Use elevation to show which layer is interactive and what sits above the page.",
+      "avoid": "Avoid heavy shadows on every tile. Use a border when elements share a plane.",
+      "options": [
+        [
+          "0 · Flat",
+          "In-flow content, table rows and static panels.",
+          "shadow.level-0"
+        ],
+        [
+          "1 · Control",
+          "Buttons, selected tabs and small controls.",
+          "shadow.level-1"
+        ],
+        [
+          "2 · Card",
+          "A grouped feature or a voice preview.",
+          "shadow.level-2"
+        ],
+        [
+          "3 · Floating",
+          "Menus and popovers over a card.",
+          "shadow.level-3"
+        ],
+        [
+          "4 · Dialog",
+          "A modal above the page. Pair it with a backdrop and focus management.",
+          "shadow.level-4",
+          "semantic.backdrop"
+        ]
+      ]
+    },
+    {
+      "id": "grid",
+      "tab": "Grid",
+      "title": "Grid and layout",
+      "use": "Center the content frame. Align headings and controls to the same grid. Stack page sections at the page stack breakpoint.",
+      "avoid": "Avoid shrinking the desktop layout onto a phone. Reflow content in reading order.",
+      "options": [
+        [
+          "Desktop",
+          "Above the tablet breakpoint, use 12 columns. A 7 + 5 split pairs a headline with a product preview.",
+          "layout.columns-desktop",
+          "layout.content",
+          "layout.gap",
+          "layout.gutter",
+          "breakpoint.tablet"
+        ],
+        [
+          "Tablet",
+          "Between phone and desktop, use 8 columns. Stack the split at the page stack breakpoint.",
+          "layout.columns-tablet",
+          "layout.page-stack",
+          "layout.gap",
+          "layout.gutter"
+        ],
+        [
+          "Phone",
+          "At or below the mobile breakpoint, use 4 columns. Give both panels a full row.",
+          "layout.columns-phone",
+          "breakpoint.mobile",
+          "layout.gap",
+          "layout.gutter"
+        ]
+      ]
+    },
+    {
+      "id": "feedback",
+      "tab": "Semantic colors",
+      "title": "Semantic colors",
+      "use": "Pair the text color with its matching surface, a status icon and a clear message.",
+      "avoid": "Avoid relying on color alone. Reserve error red for problems that need attention.",
+      "options": [
+        [
+          "Success",
+          "Your changes were saved.",
+          "semantic.success",
+          "semantic.success-fill"
+        ],
+        [
+          "Warning",
+          "Review the time before confirming.",
+          "semantic.warning",
+          "semantic.warning-fill"
+        ],
+        [
+          "Error",
+          "Enter a valid email address.",
+          "semantic.error",
+          "semantic.error-fill"
+        ],
+        [
+          "Information",
+          "Times are shown in Doha time.",
+          "semantic.info",
+          "semantic.info-fill"
+        ],
+        [
+          "Neutral",
+          "No updates yet.",
+          "semantic.neutral",
+          "semantic.neutral-fill"
+        ]
+      ]
+    },
+    {
+      "id": "motion",
+      "tab": "Motion",
+      "title": "Motion and interaction",
+      "use": "Match timing to the size of the change. Let users reverse an interaction before it finishes.",
+      "avoid": "Avoid delaying input or hiding information until an animation ends. With reduced motion, show the final state immediately.",
+      "options": [
+        [
+          "Control",
+          "A small shift for a hover or a selection.",
+          "motion.duration",
+          "motion.ease",
+          "motion.hover"
+        ],
+        [
+          "Enter",
+          "Introduce a card with a short fade and lift.",
+          "motion.appear",
+          "motion.enter-ease",
+          "motion.offset"
+        ],
+        [
+          "Expand",
+          "Open a panel to fit its content.",
+          "motion.expand",
+          "motion.disclosure-ease"
+        ],
+        [
+          "Collapse",
+          "Close a panel with a shorter return.",
+          "motion.collapse",
+          "motion.disclosure-ease"
+        ]
+      ]
+    },
+    {
+      "id": "intelligence",
+      "tab": "AI states",
+      "title": "AI intelligence states",
+      "signals": [
+        {
+          "tone": "signal",
+          "glyph": "mic",
+          "level": 0,
+          "amplitude": 0
+        },
+        {
+          "tone": "signal",
+          "glyph": "mic",
+          "level": 0.38,
+          "amplitude": 12
+        },
+        {
+          "tone": "prism",
+          "glyph": "messages-square",
+          "level": 0.12,
+          "amplitude": 5
+        },
+        {
+          "tone": "prism",
+          "glyph": "audio-lines",
+          "level": 0.85,
+          "amplitude": 22
+        },
+        {
+          "tone": "amber",
+          "glyph": "clock",
+          "level": 0.24,
+          "amplitude": 8
+        },
+        {
+          "tone": "signal",
+          "glyph": "circle-check",
+          "level": 0,
+          "amplitude": 0
+        },
+        {
+          "tone": "sand",
+          "glyph": "headset",
+          "level": 0,
+          "amplitude": 0
+        },
+        {
+          "tone": "coral",
+          "glyph": "circle-x",
+          "level": 0,
+          "amplitude": 0
+        }
+      ],
+      "use": "Match the label and orb to the real agent state. Announce changes politely. Only show microphone activity with permission and use actual audio levels in production.",
+      "avoid": "Avoid implying that an agent is listening, a task succeeded or a person joined before it happens. These previews simulate activity.",
+      "options": [
+        [
+          "Idle",
+          "Ready when you are.",
+          "semantic.agent-idle",
+          "motion.agent-still"
+        ],
+        [
+          "Listening",
+          "Listening for your question.",
+          "semantic.agent-listening",
+          "motion.agent-listening"
+        ],
+        [
+          "Thinking",
+          "Working out the next step.",
+          "semantic.agent-thinking",
+          "motion.agent-thinking"
+        ],
+        [
+          "Speaking",
+          "Playing the response.",
+          "semantic.agent-speaking",
+          "motion.agent-speaking"
+        ],
+        [
+          "Processing",
+          "Checking available times.",
+          "semantic.agent-processing",
+          "motion.agent-processing"
+        ],
+        [
+          "Success",
+          "Your request is complete.",
+          "semantic.agent-success",
+          "motion.agent-still"
+        ],
+        [
+          "Handoff",
+          "Waiting for a team member.",
+          "semantic.agent-handoff",
+          "motion.agent-still"
+        ],
+        [
+          "Error",
+          "Connection lost. Please try again.",
+          "semantic.agent-error",
+          "motion.agent-still"
+        ]
+      ]
+    }
+  ],
   "components": {
     "voice-player": {
       "name": "Voice player",
@@ -649,6 +965,7 @@
         "component.plan-cards.check-stroke"
       ],
       "sharedGroups": [
+        "surface",
         "deck",
         "component.buttons",
         "component.dialog"
@@ -682,6 +999,7 @@
         "component.feature-cards.hover-shadow"
       ],
       "sharedGroups": [
+        "surface",
         "deck",
         "component.dialog"
       ]
@@ -713,6 +1031,7 @@
         "component.footer.compact-padding"
       ],
       "sharedGroups": [
+        "surface",
         "component.buttons",
         "logo"
       ]
@@ -748,9 +1067,183 @@
         "component.glass-orb.swatch-active"
       ],
       "sharedGroups": [
+        "surface",
         "component.buttons",
         "orb",
         "background"
+      ]
+    },
+    "tab-bar": {
+      "name": "Tab bar",
+      "usage": "Move between the main areas of a workspace. Pair each icon with a short label.",
+      "spec": "62px navigation · sliding selection",
+      "index": 21,
+      "preview": "#component-21",
+      "selector": "[data-component=\"tab-bar\"]",
+      "stateSelector": "#component-21 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'tab-bar')",
+      "states": [
+        "Calls",
+        "Inbox",
+        "Team",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.tab-bar.height"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "slide-to-confirm": {
+      "name": "Slide to confirm",
+      "usage": "Ask for a deliberate gesture before a consequential step. This preview never books a call.",
+      "spec": "56px track · release to confirm · keyboard support",
+      "index": 22,
+      "preview": "#component-22",
+      "selector": "[data-component=\"slide-to-confirm\"]",
+      "stateSelector": "#component-22 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'slide-to-confirm')",
+      "states": [
+        "Ready",
+        "Dragging",
+        "Confirmed",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.slide-to-confirm.height"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "search": {
+      "name": "Search",
+      "usage": "Filter a small directory as the visitor types. Keep a clear way back to the full list.",
+      "spec": "48px search field · live matches · Escape to clear",
+      "index": 23,
+      "preview": "#component-23",
+      "selector": "[data-component=\"search\"]",
+      "stateSelector": "#component-23 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'search')",
+      "states": [
+        "Empty",
+        "Results",
+        "No results",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.search.height"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "date-reel": {
+      "name": "Date reel",
+      "usage": "Pick a date for a sample call. Swipe a column, use the mouse wheel or press the up and down keys.",
+      "spec": "42px rows · calendar-aware day limits",
+      "index": 24,
+      "preview": "#component-24",
+      "selector": "[data-component=\"date-reel\"]",
+      "stateSelector": "#component-24 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'date-reel')",
+      "states": [
+        "Today",
+        "Selected",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.date-reel.row"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "action-button": {
+      "name": "Action button",
+      "usage": "Give a frequent action a single round control. This example simulates a microphone without requesting access.",
+      "spec": "64px touch target · toggle state",
+      "index": 25,
+      "preview": "#component-25",
+      "selector": "[data-component=\"action-button\"]",
+      "stateSelector": "#component-25 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'action-button')",
+      "states": [
+        "Idle",
+        "Listening",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.action-button.size"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "badge": {
+      "name": "Badge",
+      "usage": "Pair a short status with a symbol so color is never the only signal.",
+      "spec": "34px status pill · icon and label",
+      "index": 26,
+      "preview": "#component-26",
+      "selector": "[data-component=\"badge\"]",
+      "stateSelector": "#component-26 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'badge')",
+      "states": [
+        "Ready",
+        "Testing",
+        "Offline"
+      ],
+      "tokens": [
+        "component.badge.height"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "button-group": {
+      "name": "Button group",
+      "usage": "Keep related channel filters together. Show a clear selection and update the summary in place.",
+      "spec": "44px joined controls · single selection",
+      "index": 27,
+      "preview": "#component-27",
+      "selector": "[data-component=\"button-group\"]",
+      "stateSelector": "#component-27 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'button-group')",
+      "states": [
+        "All",
+        "Voice",
+        "Chat",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.button-group.height"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "dropdown-menu": {
+      "name": "Dropdown menu",
+      "usage": "Choose how to order the agent directory. Press Escape to dismiss the choices.",
+      "spec": "44px options · selected indicator",
+      "index": 28,
+      "preview": "#component-28",
+      "selector": "[data-component=\"dropdown-menu\"]",
+      "stateSelector": "#component-28 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'dropdown-menu')",
+      "states": [
+        "Closed",
+        "Open",
+        "Selected",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.dropdown-menu.row"
+      ],
+      "sharedGroups": [
+        "surface"
       ]
     }
   },
@@ -5056,6 +5549,342 @@
       "layer": "component",
       "css": "--ag-component-voice-player-rate-height",
       "resolved": "32px"
+    },
+    "surface.liquid-frost": {
+      "type": "color",
+      "value": "#F7FBFFC2",
+      "layer": "semantic",
+      "css": "--ag-surface-liquid-frost",
+      "resolved": "#F7FBFFC2"
+    },
+    "surface.liquid-rim": {
+      "type": "color",
+      "value": "#FFFFFFDB",
+      "layer": "semantic",
+      "css": "--ag-surface-liquid-rim",
+      "resolved": "#FFFFFFDB"
+    },
+    "surface.liquid-wash": {
+      "type": "color",
+      "value": "#E6F1FF70",
+      "layer": "semantic",
+      "css": "--ag-surface-liquid-wash",
+      "resolved": "#E6F1FF70"
+    },
+    "surface.liquid-filter": {
+      "type": "filter",
+      "value": "blur(20px) saturate(145%)",
+      "layer": "semantic",
+      "css": "--ag-surface-liquid-filter",
+      "resolved": "blur(20px) saturate(145%)"
+    },
+    "surface.liquid-elevation": {
+      "type": "shadow",
+      "value": "inset 0 1px 1px #FFFFFF, inset 0 -1px 2px #0019621A, 0 12px 36px #00196221, 0 2px 5px #0019620D",
+      "layer": "semantic",
+      "css": "--ag-surface-liquid-elevation",
+      "resolved": "inset 0 1px 1px #FFFFFF, inset 0 -1px 2px #0019621A, 0 12px 36px #00196221, 0 2px 5px #0019620D"
+    },
+    "surface.liquid-glaze": {
+      "type": "gradient",
+      "value": "linear-gradient(165deg, #FFFFFF9C, #FFFFFF18 43%, #B2E8FF24)",
+      "layer": "semantic",
+      "css": "--ag-surface-liquid-glaze",
+      "resolved": "linear-gradient(165deg, #FFFFFF9C, #FFFFFF18 43%, #B2E8FF24)"
+    },
+    "surface.liquid-tint": {
+      "type": "gradient",
+      "value": "linear-gradient(175deg, #FFFFFF30, #FFFFFF00 56%, #4CB8E52E)",
+      "layer": "semantic",
+      "css": "--ag-surface-liquid-tint",
+      "resolved": "linear-gradient(175deg, #FFFFFF30, #FFFFFF00 56%, #4CB8E52E)"
+    },
+    "surface.liquid-control": {
+      "type": "shadow",
+      "value": "inset 0 1px 1px #FFFFFF99, inset 0 -1px 1px #00196236, 0 3px 9px #00196217",
+      "layer": "semantic",
+      "css": "--ag-surface-liquid-control",
+      "resolved": "inset 0 1px 1px #FFFFFF99, inset 0 -1px 1px #00196236, 0 3px 9px #00196217"
+    },
+    "component.tab-bar.height": {
+      "type": "dimension",
+      "value": "{size.62}",
+      "layer": "component",
+      "css": "--ag-component-tab-bar-height",
+      "resolved": "62px"
+    },
+    "component.slide-to-confirm.height": {
+      "type": "dimension",
+      "value": "{size.56}",
+      "layer": "component",
+      "css": "--ag-component-slide-to-confirm-height",
+      "resolved": "56px"
+    },
+    "component.search.height": {
+      "type": "dimension",
+      "value": "{size.48}",
+      "layer": "component",
+      "css": "--ag-component-search-height",
+      "resolved": "48px"
+    },
+    "component.date-reel.row": {
+      "type": "dimension",
+      "value": "{size.42}",
+      "layer": "component",
+      "css": "--ag-component-date-reel-row",
+      "resolved": "42px"
+    },
+    "component.action-button.size": {
+      "type": "dimension",
+      "value": "64px",
+      "layer": "component",
+      "css": "--ag-component-action-button-size",
+      "resolved": "64px"
+    },
+    "component.badge.height": {
+      "type": "dimension",
+      "value": "{size.34}",
+      "layer": "component",
+      "css": "--ag-component-badge-height",
+      "resolved": "34px"
+    },
+    "component.button-group.height": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "component",
+      "css": "--ag-component-button-group-height",
+      "resolved": "44px"
+    },
+    "component.dropdown-menu.row": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "component",
+      "css": "--ag-component-dropdown-menu-row",
+      "resolved": "44px"
+    },
+    "surface.glass-clear": {
+      "type": "color",
+      "value": "#FFFFFF66",
+      "layer": "semantic",
+      "css": "--ag-surface-glass-clear",
+      "resolved": "#FFFFFF66"
+    },
+    "surface.glass-tinted": {
+      "type": "color",
+      "value": "#B2E8FFCC",
+      "layer": "semantic",
+      "css": "--ag-surface-glass-tinted",
+      "resolved": "#B2E8FFCC"
+    },
+    "surface.glass-midnight": {
+      "type": "color",
+      "value": "#010432E6",
+      "layer": "semantic",
+      "css": "--ag-surface-glass-midnight",
+      "resolved": "#010432E6"
+    },
+    "shadow.level-0": {
+      "type": "shadow",
+      "value": "none",
+      "layer": "foundation",
+      "css": "--ag-shadow-level-0",
+      "resolved": "none"
+    },
+    "shadow.level-1": {
+      "type": "shadow",
+      "value": "{shadow.button}",
+      "layer": "foundation",
+      "css": "--ag-shadow-level-1",
+      "resolved": "0 2px 3px #01043209"
+    },
+    "shadow.level-2": {
+      "type": "shadow",
+      "value": "{shadow.panel}",
+      "layer": "foundation",
+      "css": "--ag-shadow-level-2",
+      "resolved": "0 3px 12px #01043209"
+    },
+    "shadow.level-3": {
+      "type": "shadow",
+      "value": "{shadow.lift}",
+      "layer": "foundation",
+      "css": "--ag-shadow-level-3",
+      "resolved": "0 8px 24px #0019621c"
+    },
+    "shadow.level-4": {
+      "type": "shadow",
+      "value": "{shadow.raised}",
+      "layer": "foundation",
+      "css": "--ag-shadow-level-4",
+      "resolved": "0 14px 38px #00196221,0 2px 5px #0019620a"
+    },
+    "layout.columns-desktop": {
+      "type": "number",
+      "value": "12",
+      "layer": "semantic",
+      "css": "--ag-layout-columns-desktop",
+      "resolved": "12"
+    },
+    "layout.columns-tablet": {
+      "type": "number",
+      "value": "8",
+      "layer": "semantic",
+      "css": "--ag-layout-columns-tablet",
+      "resolved": "8"
+    },
+    "layout.columns-phone": {
+      "type": "number",
+      "value": "4",
+      "layer": "semantic",
+      "css": "--ag-layout-columns-phone",
+      "resolved": "4"
+    },
+    "semantic.success-fill": {
+      "type": "color",
+      "value": "#E4F6EE",
+      "layer": "semantic",
+      "css": "--ag-semantic-success-fill",
+      "resolved": "#E4F6EE"
+    },
+    "semantic.warning": {
+      "type": "color",
+      "value": "#824300",
+      "layer": "semantic",
+      "css": "--ag-semantic-warning",
+      "resolved": "#824300"
+    },
+    "semantic.warning-fill": {
+      "type": "color",
+      "value": "{semantic.pending}",
+      "layer": "semantic",
+      "css": "--ag-semantic-warning-fill",
+      "resolved": "#fff0d5"
+    },
+    "semantic.error-fill": {
+      "type": "color",
+      "value": "#FFE9EE",
+      "layer": "semantic",
+      "css": "--ag-semantic-error-fill",
+      "resolved": "#FFE9EE"
+    },
+    "semantic.info": {
+      "type": "color",
+      "value": "{color.deep-blue}",
+      "layer": "semantic",
+      "css": "--ag-semantic-info",
+      "resolved": "#001962"
+    },
+    "semantic.info-fill": {
+      "type": "color",
+      "value": "#E5F3FF",
+      "layer": "semantic",
+      "css": "--ag-semantic-info-fill",
+      "resolved": "#E5F3FF"
+    },
+    "semantic.neutral": {
+      "type": "color",
+      "value": "{semantic.text-muted}",
+      "layer": "semantic",
+      "css": "--ag-semantic-neutral",
+      "resolved": "#5d6273"
+    },
+    "semantic.neutral-fill": {
+      "type": "color",
+      "value": "{semantic.surface-muted}",
+      "layer": "semantic",
+      "css": "--ag-semantic-neutral-fill",
+      "resolved": "#f5f6f8"
+    },
+    "semantic.agent-idle": {
+      "type": "color",
+      "value": "{semantic.neutral}",
+      "layer": "semantic",
+      "css": "--ag-semantic-agent-idle",
+      "resolved": "#5d6273"
+    },
+    "semantic.agent-listening": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "semantic",
+      "css": "--ag-semantic-agent-listening",
+      "resolved": "#001962"
+    },
+    "semantic.agent-thinking": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "semantic",
+      "css": "--ag-semantic-agent-thinking",
+      "resolved": "#001962"
+    },
+    "semantic.agent-speaking": {
+      "type": "color",
+      "value": "{semantic.primary}",
+      "layer": "semantic",
+      "css": "--ag-semantic-agent-speaking",
+      "resolved": "#001962"
+    },
+    "semantic.agent-processing": {
+      "type": "color",
+      "value": "{semantic.info}",
+      "layer": "semantic",
+      "css": "--ag-semantic-agent-processing",
+      "resolved": "#001962"
+    },
+    "semantic.agent-success": {
+      "type": "color",
+      "value": "{semantic.success}",
+      "layer": "semantic",
+      "css": "--ag-semantic-agent-success",
+      "resolved": "#166446"
+    },
+    "semantic.agent-handoff": {
+      "type": "color",
+      "value": "{semantic.warning}",
+      "layer": "semantic",
+      "css": "--ag-semantic-agent-handoff",
+      "resolved": "#824300"
+    },
+    "semantic.agent-error": {
+      "type": "color",
+      "value": "{semantic.error}",
+      "layer": "semantic",
+      "css": "--ag-semantic-agent-error",
+      "resolved": "#a72035"
+    },
+    "motion.agent-still": {
+      "type": "duration",
+      "value": "0ms",
+      "layer": "foundation",
+      "css": "--ag-motion-agent-still",
+      "resolved": "0ms"
+    },
+    "motion.agent-listening": {
+      "type": "duration",
+      "value": "920ms",
+      "layer": "foundation",
+      "css": "--ag-motion-agent-listening",
+      "resolved": "920ms"
+    },
+    "motion.agent-thinking": {
+      "type": "duration",
+      "value": "1800ms",
+      "layer": "foundation",
+      "css": "--ag-motion-agent-thinking",
+      "resolved": "1800ms"
+    },
+    "motion.agent-speaking": {
+      "type": "duration",
+      "value": "530ms",
+      "layer": "foundation",
+      "css": "--ag-motion-agent-speaking",
+      "resolved": "530ms"
+    },
+    "motion.agent-processing": {
+      "type": "duration",
+      "value": "1200ms",
+      "layer": "foundation",
+      "css": "--ag-motion-agent-processing",
+      "resolved": "1200ms"
     }
   }
 }

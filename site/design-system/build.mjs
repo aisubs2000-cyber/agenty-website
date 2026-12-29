@@ -113,7 +113,7 @@ const context={
     return valuesByName[name]
   }})
 }
-for(const file of ['components.js','states.js'])runInNewContext(read(file),context,{filename:file})
+for(const file of ['components.js','states.js','foundations.js'])runInNewContext(read(file),context,{filename:file})
 const {AgentyUI:ui,AgentyStates:states}=context.window
 assert.equal(ui.components.length,states.length)
 assert.equal(new Set(ui.ids).size,ui.ids.length)
@@ -130,7 +130,7 @@ for(const [i,[name,usage,spec]] of ui.components.entries()){
   const id=ui.ids[i]
   const own=paths.filter(key=>key.startsWith('component.'+id+'.'))
   assert(own.length && states[i].length,'Missing tokens or states for '+id)
-  const groups=[...(i<17?['surface']:[]),...(shared[id]||[])]
+  const groups=['surface',...(shared[id]||[])]
   components[id]={
     name,usage,spec,index:i,preview:'#component-'+i,selector:'[data-component="'+id+'"]',
     stateSelector:'#component-'+i+' .preview-states button',
@@ -145,7 +145,7 @@ for(const path of paths.filter(p=>p.startsWith('component.'))){
   assert(runtime.includes(`getPropertyValue('${variable(path)}')`) || runtime.includes('var('+variable(path)+')') || runtime.includes('var('+variable(path)+','),'Unused '+path)
 }
 const manifest={
-  name:'Agenty Design System',version:'1.3.0',format:'agenty-css-v1',
+  name:'Agenty Design System',version:'1.4.0',format:'agenty-css-v1',
   usage:[
     'Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.',
     'Use a component token for a local change, a semantic role for a shared intent and a primitive for a scale.',
@@ -161,6 +161,7 @@ const manifest={
   ],
   sources:{tokens:'tokens.json',styles:'system.css',interactionStyles:'interactions.css',interactions:'interactions.js',components:'components.js',states:'states.js',guide:'AI-GUIDE.md',icons:'lucide-catalog.js'},
   brand:{
+    halo:{studio:'exports/Agenty-Halo.html',source:'logo.symbol-dark',editions:['Midnight','Ice','Prism','Sand','Rose','Signal'],blueMesh:true,blur:0,export:{format:'png',width:3200,height:1600,artworkOnly:true}},
     palette:['midnight','deep-blue','electric-cyan','signal-ice','white','black'].map(k=>'color.'+k),
     locales:{en:{font:'font.en',direction:'ltr'},ar:{font:'font.ar',direction:'rtl'}},
     roles:['display','heading','title','body','label','caption'],
@@ -179,8 +180,9 @@ const manifest={
     disabled:['semantic.disabled-opacity','semantic.disabled-grayscale','semantic.unavailable-opacity'],
     loading:['semantic.busy-opacity','motion.spinner'],error:['semantic.error','semantic.error-border'],valid:['semantic.success']
   },
-  components,tokens
+  foundations:context.window.AgentyFoundations,components,tokens
 }
+for(const topic of manifest.foundations)for(const row of topic.options)row.slice(2).forEach(key=>resolve(key))
 for(const key of [...manifest.coreSpacing,...Object.values(manifest.stateRoles).flat()])resolve(key)
 for(const [,key] of JSON.stringify([manifest.brand,manifest.page]).matchAll(/"([a-z-]+\.[a-z0-9.-]+)"/g))resolve(key)
 for(const item of Object.values(components))for(const group of item.sharedGroups)assert(paths.some(k=>k.startsWith(group+'.')),group)

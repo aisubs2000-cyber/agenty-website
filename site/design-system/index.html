@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenty Design System</title><link rel="alternate" type="application/json" title="Agenty AI manifest" href="design-system.json"><link rel="icon" href="assets/logo/agenty-symbol-dark.svg"><link rel="stylesheet" href="brand-tokens.css"><link rel="stylesheet" href="system.css"><link rel="stylesheet" href="interactions.css"><script defer src="glass.js"></script><script defer src="interactions.js"></script><script defer src="components.js"></script><script defer src="lucide-catalog.js"></script><script defer src="states.js"></script><script defer src="token-index.js"></script><script defer src="system.js"></script><script defer src="inspector.js"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenty Design System</title><link rel="alternate" type="application/json" title="Agenty AI manifest" href="design-system.json"><link rel="icon" href="assets/logo/agenty-symbol-dark.svg"><link rel="stylesheet" href="brand-tokens.css?v=halo15"><link rel="stylesheet" href="system.css?v=halo15"><link rel="stylesheet" href="interactions.css?v=halo15"><script defer src="glass.js?v=halo15"></script><script defer src="interactions.js?v=halo15"></script><script defer src="components.js?v=halo15"></script><script defer src="lucide-catalog.js?v=halo15"></script><script defer src="states.js?v=halo15"></script><script defer src="token-index.js?v=halo15"></script><script defer src="foundations.js?v=halo15"></script><script defer src="system.js?v=halo15"></script><script defer src="inspector.js?v=halo15"></script></head>
 <body id="overview"><aside><div class="brandrow"><a href="#overview"><img src="assets/logo/agenty-symbol-dark.svg" width="22" alt="Agenty">Design System</a><a class="btn quick-md" href="Agenty-Design-System.md" download aria-label="Download Markdown for AI chats">Get .md</a><button id="menu" aria-controls="rail" aria-expanded="false" aria-label="Toggle navigation" data-icon="menu"></button></div>
 <div id="rail"><nav aria-label="Documentation">
 <a href="#overview" data-mark="layout-grid">Overview</a>
@@ -7,6 +7,7 @@
 <a href="#foundations" data-mark="layers">Foundations</a>
 <a href="#tokens" data-mark="braces">Design tokens</a>
 <a href="#icons" data-mark="shapes">Icons</a>
+<a href="#halo" data-mark="image">Halo</a>
 <a href="#backgrounds" data-mark="image">Backgrounds</a>
 <a href="#guidelines" data-mark="book-open">Page guidelines</a>
 <a href="#components" data-mark="component">Components</a>
@@ -63,13 +64,15 @@
 <details><summary>Service names</summary><p>AI Agents · Business Automation · AI Systems Integration · AI Deployment &amp; Management</p></details>
 </div>
 <div class="brand-panel" hidden>
+<h3>Signature pattern</h3>
+<p>Use <a href="#halo">Halo</a> for covers, launches and editorial backgrounds. Its fine diamonds trace the central folds of the Agenty ribbon. Keep the wordmark separate and place it in the open space.</p>
 <h3>Photography and product demos</h3>
 <p>Show people doing the work in a recognizable setting. Follow one customer request through the tools a team uses and show who approves the decision.</p>
 <div class="brand-story"><small>Doha hotel · Illustrative scenario</small><strong>“Can I check out at 2 pm?”</strong><span>The manager approves the request. Housekeeping gets the updated time and the guest receives confirmation.</span></div>
 <p>Use cyan to highlight the change on screen. Label mockups, use fictional customer data and publish results only with a verified baseline, time period and permission.</p>
 </div>
 </section>
-<section id="foundations"><h2>Foundations</h2><div class="tabs" id="tabs"></div><div id="foundation"></div></section>
+<section id="foundations"><h2>Foundations</h2><div class="tabs" id="tabs" role="group" aria-label="Foundation topics"></div><div id="foundation"></div></section>
 <section id="tokens" aria-labelledby="token-title">
 <div class="token-head"><h2 id="token-title">Design tokens</h2>
 <a class="btn" href="design-system.json" download><i data-icon="download"></i>AI manifest</a></div>
@@ -103,6 +106,9 @@
 <div id="glyphs"></div>
 <div class="icon-foot"><a href="https://lucide.dev/icons/" target="_blank" rel="noopener">Lucide 1.96.0</a><a href="assets/fonts/lucide.woff2" download>Icon font <i data-icon="download"></i></a><button class="btn secondary" id="more-icons">Show more</button></div>
 </section>
+<section id="halo"><div class="row gallery-head"><h2>Halo</h2><a class="btn secondary end" href="exports/Agenty-Halo.html" download>Download Halo studio</a></div>
+<p>Choose an edition to preview the ribbon pattern. Blue mesh is on by default. Save a 3200 × 1600 PNG without the text or logo.</p>
+<iframe id="halo-preview" src="exports/Agenty-Halo.html" title="Halo background studio" loading="lazy" style="display:block;width:100%;height:920px;border:0;margin-top:24px"></iframe></section>
 <section id="backgrounds"><div class="row gallery-head"><h2>Backgrounds</h2><button class="btn secondary end" id="text-preview" aria-pressed="false">Preview text</button></div><p>Choose a background to preview it in the overview, or download the full 2560 × 1024 image.</p><div id="gallery"></div></section>
 <section id="components"><h2>Components</h2><div id="library"></div></section>
 <section id="guidelines">
@@ -119,7 +125,7 @@
 <div><img data-background="services" alt="">Capability cards<small>Soft Sand</small></div>
 <div><img data-background="channels" alt="">Channel examples<small>Prism</small></div>
 </div>
-<p>Keep Rose fixed when a visitor changes voices. Carry the selected orb into the call button and booking preview. Use white panels for text and controls over the artwork.</p>
+<p>Keep Rose fixed when a visitor changes voices. Carry the selected orb into the call button and booking preview. Use light frosted panels over artwork. Switch to solid white when transparency is reduced.</p>
 </details>
 <details><summary>Layout and mobile behavior</summary>
 <p>Center the page at 90% width, up to 1120px. Leave 76–122px between sections. At 840px and below, collapse the navigation, stack the cards and arrange the voices in two columns.</p>

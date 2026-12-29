@@ -1,6 +1,6 @@
 # Agenty Design System
 
-Version 1.3.0 · 612 tokens · 21 components · 90 preview states · English and Arabic
+Version 1.4.0 · 660 tokens · 29 components · 119 preview states · English and Arabic
 
 Attach this file to a new chat for Agenty copy, proposals, campaigns or product design. Start with the [agency brief](#agency-brief) for business context. For visual work, continue to the [design reference](#quick-reference), component states, token catalog and inline SVG signature. The source kit includes fonts, artwork, audio and working code.
 
@@ -79,7 +79,11 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 | Content | 90% width, 1120px maximum. Stack at 840px. Keep paragraphs within 75ch. |
 | Primary action | 44px pill, 20px horizontal padding and a clear verb. No directional icons on CTAs. |
 | Feedback | 160ms for controls. 380ms to open and 300ms to close panels. Skip motion when requested. |
-| Icons and imagery | Lucide at 16px inline and 20px for controls. Place interactive elements on a legible solid surface. |
+| Icons and imagery | Lucide at 16px inline and 20px for controls. Place interactive elements on a legible frosted or opaque surface. |
+
+### Liquid glass
+
+Use the Liquid Glass UI engine bundled in `glass.js` for the outer component surface. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Show Signal artwork behind the material in examples. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
 
 ## Working from this attachment
 
@@ -92,7 +96,7 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 ## Build a page
 
 1. Lead with one specific customer outcome. Give the visitor one main action. Use the dark filled pill for that action and the outlined pill for an alternative.
-2. Keep headings short and place a working example close to the claim. Use real product controls on white panels over a restrained wave background.
+2. Keep headings short and place a working example close to the claim. Use real product controls on light frosted panels over a restrained wave background.
 3. Start with the semantic roles in the token reference. For each component, check its state list and local tokens before changing shared values.
 4. **Never add arrows or chevrons to calls to action.** This includes buttons, links and announcement banners. Reserve directional icons for controls such as pagination, selection and Back to top. Check the rendered UI, including script-inserted icons and CSS pseudo-elements.
 5. Test a small phone, a wide screen and both writing directions. Review keyboard navigation, reduced motion, focus, error messages, loading and disabled behavior.
@@ -170,6 +174,12 @@ Controls transition over 160ms with `cubic-bezier(.22,1,.36,1)`. Accordions and 
 
 Keep the play button, elapsed time, total time and three speed choices in fixed positions. Draw the waveform from the recording. Preview time while dragging, seek once on release and resume only if the sample was playing. Arrow keys move a quarter second. Preserve the selected speed when switching voices.
 
+### Halo signature pattern
+
+Use the [Halo studio](https://aisubs2000-cyber.github.io/agenty-website/design-system/#halo) or its [standalone HTML](https://aisubs2000-cyber.github.io/agenty-website/design-system/exports/Agenty-Halo.html) for covers, campaigns and editorial backgrounds. Halo follows the two central curves of the standalone Agenty ribbon icon. Retain the fine printed diamonds and the stronger blue mesh. Keep blur at zero. Never build the pattern from the wordmark or substitute it for the official logo.
+
+Choose Midnight or Signal for dark compositions, Ice or Sand for light layouts, Prism or Rose for accents. Use the open area for short copy. Keep the original logo separate, check contrast at the final crop and put dense text on a solid surface. Export the 3200 × 1600 PNG without copy. In the UI kit, open `exports/Agenty-Halo.html` offline.
+
 ### Wave backgrounds and glass orbs
 
 Keep the grain and soft wave edges consistent across colorways. Use warm tones for artwork. Place dense text on a solid panel. Signal is the blue anchor. Prism uses cobalt, gold and coral. Amber descends, Coral rises, Rose arches through the center and Sand forms layered waves. Keep the orb tone and scene coordinated. Use the matching still image when motion is reduced or WebGL is unavailable.
@@ -225,6 +235,80 @@ The source kit is available from **Download kit** in the HTML. Load the shared f
 Mount into an empty element using the component ID. The preview toolbar demonstrates each state. Replace illustrative data and actions before launch. Keep font and icon licenses with distributed assets.
 
 For a global update, edit `tokens.json` in the kit and run `node build.mjs`. Check a page with `node build.mjs --check path/to/page.html` and inspect the rendered CTAs. Keep breakpoint markers, artwork and reduced-motion stills in sync.
+
+## Foundation recipes
+
+### Glass materials
+
+Choose the lightest surface that keeps the label readable. Use solid panels for long text and reduced transparency. Avoid stacking glass layers or lowering the opacity of the text itself.
+
+| Variant | Example or purpose | CSS tokens |
+| --- | --- | --- |
+| Clear | Floating navigation over quiet, light artwork. | `var(--ag-surface-glass-clear)` · `var(--ag-surface-liquid-filter)` · `var(--ag-surface-liquid-rim)` |
+| Frosted | Default for cards and forms over Signal artwork. | `var(--ag-surface-liquid-frost)` · `var(--ag-surface-liquid-filter)` · `var(--ag-surface-liquid-elevation)` |
+| Tinted | A selected item or an active group of controls. | `var(--ag-surface-glass-tinted)` · `var(--ag-surface-liquid-filter)` · `var(--ag-semantic-primary)` |
+| Midnight | High-contrast controls on a dark hero. Use white labels. | `var(--ag-surface-glass-midnight)` · `var(--ag-semantic-on-primary)` · `var(--ag-surface-liquid-filter)` |
+| Solid | Dense text, detailed tables and accessibility fallback. | `var(--ag-semantic-surface)` · `var(--ag-semantic-text)` · `var(--ag-semantic-border)` |
+
+### Elevation and depth
+
+Use elevation to show which layer is interactive and what sits above the page. Avoid heavy shadows on every tile. Use a border when elements share a plane.
+
+| Variant | Example or purpose | CSS tokens |
+| --- | --- | --- |
+| 0 · Flat | In-flow content, table rows and static panels. | `var(--ag-shadow-level-0)` |
+| 1 · Control | Buttons, selected tabs and small controls. | `var(--ag-shadow-level-1)` |
+| 2 · Card | A grouped feature or a voice preview. | `var(--ag-shadow-level-2)` |
+| 3 · Floating | Menus and popovers over a card. | `var(--ag-shadow-level-3)` |
+| 4 · Dialog | A modal above the page. Pair it with a backdrop and focus management. | `var(--ag-shadow-level-4)` · `var(--ag-semantic-backdrop)` |
+
+### Grid and layout
+
+Center the content frame. Align headings and controls to the same grid. Stack page sections at the page stack breakpoint. Avoid shrinking the desktop layout onto a phone. Reflow content in reading order.
+
+| Variant | Example or purpose | CSS tokens |
+| --- | --- | --- |
+| Desktop | Above the tablet breakpoint, use 12 columns. A 7 + 5 split pairs a headline with a product preview. | `var(--ag-layout-columns-desktop)` · `var(--ag-layout-content)` · `var(--ag-layout-gap)` · `var(--ag-layout-gutter)` · `var(--ag-breakpoint-tablet)` |
+| Tablet | Between phone and desktop, use 8 columns. Stack the split at the page stack breakpoint. | `var(--ag-layout-columns-tablet)` · `var(--ag-layout-page-stack)` · `var(--ag-layout-gap)` · `var(--ag-layout-gutter)` |
+| Phone | At or below the mobile breakpoint, use 4 columns. Give both panels a full row. | `var(--ag-layout-columns-phone)` · `var(--ag-breakpoint-mobile)` · `var(--ag-layout-gap)` · `var(--ag-layout-gutter)` |
+
+### Semantic colors
+
+Pair the text color with its matching surface, a status icon and a clear message. Avoid relying on color alone. Reserve error red for problems that need attention.
+
+| Variant | Example or purpose | CSS tokens |
+| --- | --- | --- |
+| Success | Your changes were saved. | `var(--ag-semantic-success)` · `var(--ag-semantic-success-fill)` |
+| Warning | Review the time before confirming. | `var(--ag-semantic-warning)` · `var(--ag-semantic-warning-fill)` |
+| Error | Enter a valid email address. | `var(--ag-semantic-error)` · `var(--ag-semantic-error-fill)` |
+| Information | Times are shown in Doha time. | `var(--ag-semantic-info)` · `var(--ag-semantic-info-fill)` |
+| Neutral | No updates yet. | `var(--ag-semantic-neutral)` · `var(--ag-semantic-neutral-fill)` |
+
+### Motion and interaction
+
+Match timing to the size of the change. Let users reverse an interaction before it finishes. Avoid delaying input or hiding information until an animation ends. With reduced motion, show the final state immediately.
+
+| Variant | Example or purpose | CSS tokens |
+| --- | --- | --- |
+| Control | A small shift for a hover or a selection. | `var(--ag-motion-duration)` · `var(--ag-motion-ease)` · `var(--ag-motion-hover)` |
+| Enter | Introduce a card with a short fade and lift. | `var(--ag-motion-appear)` · `var(--ag-motion-enter-ease)` · `var(--ag-motion-offset)` |
+| Expand | Open a panel to fit its content. | `var(--ag-motion-expand)` · `var(--ag-motion-disclosure-ease)` |
+| Collapse | Close a panel with a shorter return. | `var(--ag-motion-collapse)` · `var(--ag-motion-disclosure-ease)` |
+
+### AI intelligence states
+
+Match the label and orb to the real agent state. Announce changes politely. Only show microphone activity with permission and use actual audio levels in production. Avoid implying that an agent is listening, a task succeeded or a person joined before it happens. These previews simulate activity.
+
+| Variant | Example or purpose | CSS tokens |
+| --- | --- | --- |
+| Idle | Ready when you are. Signal orb · mic · still | `var(--ag-semantic-agent-idle)` · `var(--ag-motion-agent-still)` |
+| Listening | Listening for your question. Signal orb · mic · wave amplitude 12 px | `var(--ag-semantic-agent-listening)` · `var(--ag-motion-agent-listening)` |
+| Thinking | Working out the next step. Prism orb · messages-square · wave amplitude 5 px | `var(--ag-semantic-agent-thinking)` · `var(--ag-motion-agent-thinking)` |
+| Speaking | Playing the response. Prism orb · audio-lines · wave amplitude 22 px | `var(--ag-semantic-agent-speaking)` · `var(--ag-motion-agent-speaking)` |
+| Processing | Checking available times. Amber orb · clock · wave amplitude 8 px | `var(--ag-semantic-agent-processing)` · `var(--ag-motion-agent-processing)` |
+| Success | Your request is complete. Signal orb · circle-check · still | `var(--ag-semantic-agent-success)` · `var(--ag-motion-agent-still)` |
+| Handoff | Waiting for a team member. Sand orb · headset · still | `var(--ag-semantic-agent-handoff)` · `var(--ag-motion-agent-still)` |
+| Error | Connection lost. Please try again. Coral orb · circle-x · still | `var(--ag-semantic-agent-error)` · `var(--ag-motion-agent-still)` |
 
 ## Component catalog
 
@@ -612,7 +696,7 @@ Full-width actions · feature lists · illustrative stages
 
 **States** · Default · Pilot · Rollout · Expansion
 
-**Shared groups** · `deck`, `component.buttons`, `component.dialog`
+**Shared groups** · `surface`, `deck`, `component.buttons`, `component.dialog`
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
@@ -637,7 +721,7 @@ Use a Lucide icon and one example to explain each capability. Keep icons centere
 
 **States** · Default · Hover · Focus · Disabled
 
-**Shared groups** · `deck`, `component.dialog`
+**Shared groups** · `surface`, `deck`, `component.dialog`
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
@@ -662,7 +746,7 @@ Three link groups · responsive columns
 
 **States** · Default · Dark · Compact
 
-**Shared groups** · `component.buttons`, `logo`
+**Shared groups** · `surface`, `component.buttons`, `logo`
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
@@ -687,7 +771,7 @@ Voice-reactive WebGL · 768px transparent PNG
 
 **States** · Signal · Prism · Amber · Coral · Rose · Sand
 
-**Shared groups** · `component.buttons`, `orb`, `background`
+**Shared groups** · `surface`, `component.buttons`, `orb`, `background`
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
@@ -702,6 +786,134 @@ Voice-reactive WebGL · 768px transparent PNG
 | `component.glass-orb.default-size` | dimension | `44px` | `{size.44}` |
 | `component.glass-orb.default-halo` | dimension | `3px` | `{size.3}` |
 | `component.glass-orb.swatch-active` | color | `#001962` | `{semantic.primary}` |
+
+### 22 / Tab bar · `tab-bar`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-21) · `AgentyUI.mount(root, 'tab-bar')`
+
+Move between the main areas of a workspace. Pair each icon with a short label.
+
+62px navigation · sliding selection
+
+**States** · Calls · Inbox · Team · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.tab-bar.height` | dimension | `62px` | `{size.62}` |
+
+### 23 / Slide to confirm · `slide-to-confirm`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-22) · `AgentyUI.mount(root, 'slide-to-confirm')`
+
+Ask for a deliberate gesture before a consequential step. This preview never books a call.
+
+56px track · release to confirm · keyboard support
+
+**States** · Ready · Dragging · Confirmed · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.slide-to-confirm.height` | dimension | `56px` | `{size.56}` |
+
+### 24 / Search · `search`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-23) · `AgentyUI.mount(root, 'search')`
+
+Filter a small directory as the visitor types. Keep a clear way back to the full list.
+
+48px search field · live matches · Escape to clear
+
+**States** · Empty · Results · No results · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.search.height` | dimension | `48px` | `{size.48}` |
+
+### 25 / Date reel · `date-reel`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-24) · `AgentyUI.mount(root, 'date-reel')`
+
+Pick a date for a sample call. Swipe a column, use the mouse wheel or press the up and down keys.
+
+42px rows · calendar-aware day limits
+
+**States** · Today · Selected · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.date-reel.row` | dimension | `42px` | `{size.42}` |
+
+### 26 / Action button · `action-button`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-25) · `AgentyUI.mount(root, 'action-button')`
+
+Give a frequent action a single round control. This example simulates a microphone without requesting access.
+
+64px touch target · toggle state
+
+**States** · Idle · Listening · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.action-button.size` | dimension | `64px` | — |
+
+### 27 / Badge · `badge`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-26) · `AgentyUI.mount(root, 'badge')`
+
+Pair a short status with a symbol so color is never the only signal.
+
+34px status pill · icon and label
+
+**States** · Ready · Testing · Offline
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.badge.height` | dimension | `34px` | `{size.34}` |
+
+### 28 / Button group · `button-group`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-27) · `AgentyUI.mount(root, 'button-group')`
+
+Keep related channel filters together. Show a clear selection and update the summary in place.
+
+44px joined controls · single selection
+
+**States** · All · Voice · Chat · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.button-group.height` | dimension | `44px` | `{size.44}` |
+
+### 29 / Dropdown menu · `dropdown-menu`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-28) · `AgentyUI.mount(root, 'dropdown-menu')`
+
+Choose how to order the agent directory. Press Escape to dismiss the choices.
+
+44px options · selected indicator
+
+**States** · Closed · Open · Selected · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.dropdown-menu.row` | dimension | `44px` | `{size.44}` |
 
 ## Shared state roles
 
@@ -767,6 +979,22 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `semantic.services-background` | asset | `url("assets/signal-sand.jpg")` | `{background.signal-sand}` |
 | `semantic.channels-background` | asset | `url("assets/signal-prism.jpg")` | `{background.signal-prism}` |
 | `semantic.wave-accent` | color | `#4CB8E5` | `{color.electric-cyan}` |
+| `semantic.success-fill` | color | `#E4F6EE` | — |
+| `semantic.warning` | color | `#824300` | — |
+| `semantic.warning-fill` | color | `#fff0d5` | `{semantic.pending}` |
+| `semantic.error-fill` | color | `#FFE9EE` | — |
+| `semantic.info` | color | `#001962` | `{color.deep-blue}` |
+| `semantic.info-fill` | color | `#E5F3FF` | — |
+| `semantic.neutral` | color | `#5d6273` | `{semantic.text-muted}` |
+| `semantic.neutral-fill` | color | `#f5f6f8` | `{semantic.surface-muted}` |
+| `semantic.agent-idle` | color | `#5d6273` | `{semantic.neutral}` |
+| `semantic.agent-listening` | color | `#001962` | `{semantic.primary}` |
+| `semantic.agent-thinking` | color | `#001962` | `{semantic.primary}` |
+| `semantic.agent-speaking` | color | `#001962` | `{semantic.primary}` |
+| `semantic.agent-processing` | color | `#001962` | `{semantic.info}` |
+| `semantic.agent-success` | color | `#166446` | `{semantic.success}` |
+| `semantic.agent-handoff` | color | `#824300` | `{semantic.warning}` |
+| `semantic.agent-error` | color | `#a72035` | `{semantic.error}` |
 
 ### Border
 
@@ -787,6 +1015,17 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `surface.shadow` | shadow | `0 14px 38px #00196221,0 2px 5px #0019620a` | `{shadow.raised}` |
 | `surface.sample-shadow` | shadow | `0 3px 12px #01043209` | `{shadow.panel}` |
 | `surface.width` | dimension | `464px` | — |
+| `surface.liquid-frost` | color | `#F7FBFFC2` | — |
+| `surface.liquid-rim` | color | `#FFFFFFDB` | — |
+| `surface.liquid-wash` | color | `#E6F1FF70` | — |
+| `surface.liquid-filter` | filter | `blur(20px) saturate(145%)` | — |
+| `surface.liquid-elevation` | shadow | `inset 0 1px 1px #FFFFFF, inset 0 -1px 2px #0019621A, 0 12px 36px #00196221, 0 2px 5px #0019620D` | — |
+| `surface.liquid-glaze` | gradient | `linear-gradient(165deg, #FFFFFF9C, #FFFFFF18 43%, #B2E8FF24)` | — |
+| `surface.liquid-tint` | gradient | `linear-gradient(175deg, #FFFFFF30, #FFFFFF00 56%, #4CB8E52E)` | — |
+| `surface.liquid-control` | shadow | `inset 0 1px 1px #FFFFFF99, inset 0 -1px 1px #00196236, 0 3px 9px #00196217` | — |
+| `surface.glass-clear` | color | `#FFFFFF66` | — |
+| `surface.glass-tinted` | color | `#B2E8FFCC` | — |
+| `surface.glass-midnight` | color | `#010432E6` | — |
 
 ### Field
 
@@ -840,6 +1079,9 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `layout.page-width` | dimension | `90%` | — |
 | `layout.page-stack` | dimension | `840px` | — |
 | `layout.page-prose` | dimension | `75ch` | — |
+| `layout.columns-desktop` | number | `12` | — |
+| `layout.columns-tablet` | number | `8` | — |
+| `layout.columns-phone` | number | `4` | — |
 
 ### Responsive breakpoints
 
@@ -1159,6 +1401,11 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `motion.expand` | duration | `380ms` | — |
 | `motion.collapse` | duration | `300ms` | — |
 | `motion.disclosure-ease` | css | `cubic-bezier(.25,.85,.25,1)` | — |
+| `motion.agent-still` | duration | `0ms` | — |
+| `motion.agent-listening` | duration | `920ms` | — |
+| `motion.agent-thinking` | duration | `1800ms` | — |
+| `motion.agent-speaking` | duration | `530ms` | — |
+| `motion.agent-processing` | duration | `1200ms` | — |
 
 ### Shadow
 
@@ -1171,6 +1418,11 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `shadow.rail` | shadow | `0 15px 25px #01043212` | `0 15px 25px {color.cloud-300}` |
 | `shadow.icon` | shadow | `0 3px 9px #0019620b,0 1px 2px #00196210` | — |
 | `shadow.lift` | shadow | `0 8px 24px #0019621c` | — |
+| `shadow.level-0` | shadow | `none` | — |
+| `shadow.level-1` | shadow | `0 2px 3px #01043209` | `{shadow.button}` |
+| `shadow.level-2` | shadow | `0 3px 12px #01043209` | `{shadow.panel}` |
+| `shadow.level-3` | shadow | `0 8px 24px #0019621c` | `{shadow.lift}` |
+| `shadow.level-4` | shadow | `0 14px 38px #00196221,0 2px 5px #0019620a` | `{shadow.raised}` |
 
 ### Spacing
 

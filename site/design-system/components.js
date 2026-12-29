@@ -205,6 +205,176 @@ components.push(['Glass orb','Each orb shares its palette and wave direction wit
  const pref=matchMedia('(prefers-reduced-motion: reduce)')
  pause.hidden=pref.matches
 }])
+// DOM adaptations of Liquid Glass controls. Presets share the live handlers.
+function glassExample(name,usage,spec,setup){
+ components.push([name,usage,spec,root=>{
+  root.classList.add('liquid-example')
+  const report=i=>root.dispatchEvent(new CustomEvent('previewchange',{detail:i}))
+  root.preset=setup(root,report)
+  root.preset(0)
+ }])
+}
+function glassChoices(root,report,style,label,items){
+ root.innerHTML='<div class="'+style+'" role="group" aria-label="'+label+'"></div><div class="glass-caption" role="status"></div>'
+ const group=root.firstElementChild
+ segment(group,items.map(([name,glyph])=>icon(glyph)+name),i=>{
+  root.querySelector('.glass-caption').textContent=items[i][2]
+  group.style.setProperty('--choice',i)
+  report(i)
+ })
+ return i=>group.children[i].click()
+}
+glassExample('Tab bar','Move between the main areas of a workspace. Pair each icon with a short label.','{component.tab-bar.height} navigation · sliding selection',
+ (root,report)=>glassChoices(root,report,'liquid-bar','Workspace',[
+  ['Calls','phone','Two calls need a follow-up.'],['Inbox','message-circle','One new booking request.'],['Team','users','Three agents available.']
+ ]))
+glassExample('Slide to confirm','Ask for a deliberate gesture before a consequential step. This preview never books a call.','{component.slide-to-confirm.height} track · release to confirm · keyboard support',(root,report)=>{
+ root.innerHTML='<div class="slide-track" dir="ltr"><span>Slide to confirm</span><input type="range" min="0" max="100" step="1" value="0" aria-label="Slide to confirm preview"></div><button type="button" class="btn secondary slide-reset" hidden>Reset preview</button><div class="glass-caption" role="status"></div>'
+ const track=root.firstElementChild,input=track.querySelector('input'),label=track.querySelector('span'),reset=root.querySelector('button')
+ function paint(){
+  track.style.setProperty('--progress',input.value/100)
+  label.style.opacity=String(Math.max(0,1-input.value/55))
+  input.setAttribute('aria-valuetext',input.value+' percent')
+ }
+ function state(i){
+  track.hidden=i===2
+  reset.hidden=i!==2
+  input.value=[0,45,100][i]
+  paint()
+  root.querySelector('.glass-caption').textContent=i===2?'Preview confirmed. No call was booked.':'Drag to the end or press End to confirm.'
+  report(i)
+ }
+ input.oninput=()=>{paint();report(input.valueAsNumber?1:0)}
+ input.onchange=()=>{
+  if(input.valueAsNumber===100){state(2);reset.focus({preventScroll:true})}
+  else if(!keyboard)state(0)
+ }
+ let keyboard=false
+ input.onkeydown=e=>{keyboard=true;if(e.key==='Escape')state(0)}
+ input.onpointerdown=()=>{keyboard=false}
+ input.onpointercancel=()=>state(0)
+ input.onblur=()=>{if(!track.hidden)state(0)}
+ reset.onclick=()=>{state(0);input.focus({preventScroll:true})}
+ return state
+})
+glassExample('Search','Filter a small directory as the visitor types. Keep a clear way back to the full list.','{component.search.height} search field · live matches · Escape to clear',(root,report)=>{
+ const rows=[['Receptionist','phone'],['Sales assistant','users'],['Booking assistant','calendar-clock']]
+ root.innerHTML='<label class="agent-search">'+icon('search')+'<input type="search" placeholder="Find an agent" aria-label="Find an agent"></label><div class="agent-results" aria-live="polite"></div>'
+ const input=root.querySelector('input')
+ function update(){
+  const term=input.value.trim().toLowerCase(),matches=rows.filter(([name])=>name.toLowerCase().includes(term))
+  root.querySelector('.agent-results').innerHTML=matches.map(([name,glyph])=>'<span>'+icon(glyph)+name+'</span>').join('')||'<span>No agents found</span>'
+  report(!term?0:matches.length?1:2)
+ }
+ input.oninput=update
+ input.onkeydown=e=>{if(e.key==='Escape'){input.value='';update()}}
+ return i=>{input.value=['','assistant','Design'][i];update()}
+})
+glassExample('Date reel','Pick a date for a sample call. Swipe a column, use the mouse wheel or press the up and down keys.','{component.date-reel.row} rows · calendar-aware day limits',(root,report)=>{
+ root.innerHTML='<div class="date-wheels" dir="ltr"></div><div class="glass-caption" role="status"></div>'
+ const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+ const now=new Date(),base=now.getFullYear()
+ const values=[now.getMonth(),now.getDate()-1,0]
+ const limits=()=>[12,new Date(base+values[2],values[0]+1,0).getDate(),10]
+ const name=(k,v)=>k===0?months[v]:String(v+(k===1?1:base))
+ const wheels=['Month','Day','Year'].map((label,k)=>{
+  const wheel=document.createElement('div')
+  wheel.tabIndex=0;wheel.setAttribute('role','spinbutton');wheel.setAttribute('aria-label',label)
+  root.firstElementChild.append(wheel)
+  function move(delta){
+   const max=limits()[k]
+   values[k]=k===2?Math.min(max-1,Math.max(0,values[k]+delta)):(values[k]+delta+max)%max
+   render()
+  }
+  wheel.onkeydown=e=>{
+   const delta={ArrowUp:1,ArrowDown:-1,Home:-values[k],End:limits()[k]-1-values[k]}[e.key]
+   if(delta!==undefined){e.preventDefault();move(delta)}
+  }
+  let start=null,total=0,dragged=false
+  wheel.addEventListener('wheel',e=>{e.preventDefault();total+=e.deltaY;if(Math.abs(total)>=15){move(Math.sign(total));total=0}},{passive:false})
+  wheel.onpointerdown=e=>{start=e.clientY;dragged=false;wheel.setPointerCapture(e.pointerId)}
+  wheel.onpointermove=e=>{
+   if(start===null)return
+   const step=Math.trunc((start-e.clientY)/(wheel.clientHeight/3))
+   if(step){dragged=true;move(step);start=e.clientY}
+  }
+  wheel.onpointerup=e=>{
+   if(start===null)return
+   const row=Math.floor((e.clientY-wheel.getBoundingClientRect().top)*3/wheel.clientHeight)
+   if(!dragged&&row>=0&&row<=2)move(row-1)
+   start=null
+  }
+  wheel.onpointercancel=()=>start=null
+  return wheel
+ })
+ function render(){
+  const max=limits()
+  values[1]=Math.min(values[1],max[1]-1)
+  wheels.forEach((wheel,k)=>{
+   const v=values[k],offset=k===2?base:1
+   for(const [key,num] of Object.entries({min:offset,max:max[k]-1+offset,now:v+offset,text:name(k,v)}))wheel.setAttribute('aria-value'+key,num)
+   wheel.innerHTML=[-1,0,1].map(i=>'<span aria-hidden="true">'+(k===2&&(v+i<0||v+i>=max[k])?'':name(k,(v+i+max[k])%max[k]))+'</span>').join('')
+  })
+  root.querySelector('.glass-caption').textContent=new Date(base+values[2],values[0],values[1]+1).toLocaleDateString('en-GB',{dateStyle:'full'})
+  report(values[2]===0&&values[0]===now.getMonth()&&values[1]===now.getDate()-1?0:1)
+ }
+ return i=>{const date=new Date(base,now.getMonth(),now.getDate()+(i?7:0));values.splice(0,3,date.getMonth(),date.getDate()-1,date.getFullYear()-base);render()}
+})
+glassExample('Action button','Give a frequent action a single round control. This example simulates a microphone without requesting access.','{component.action-button.size} touch target · toggle state',(root,report)=>{
+ root.innerHTML='<button type="button" class="liquid-action" aria-label="Microphone preview">'+icon('mic')+'</button><div class="glass-caption" role="status"></div>'
+ const button=root.firstElementChild
+ function set(i){
+  button.setAttribute('aria-pressed',i===1)
+  root.querySelector('.glass-caption').textContent=i?'Listening · preview only':'Tap to try voice input'
+  report(i)
+ }
+ button.onclick=()=>set(button.getAttribute('aria-pressed')==='true'?0:1)
+ return set
+})
+glassExample('Badge','Pair a short status with a symbol so color is never the only signal.','{component.badge.height} status pill · icon and label',(root,report)=>{
+ root.innerHTML='<div class="row"><strong>Voice agent</strong><span class="agent-badge end" role="status"></span></div><button type="button" class="btn secondary">Cycle status</button>'
+ const labels=['Ready','Testing','Offline']
+ let current=0
+ function set(i){
+  current=i
+  const badge=root.querySelector('.agent-badge')
+  badge.dataset.mode=labels[i]
+  badge.innerHTML=icon(['circle-check','clock','circle-x'][i])+labels[i]
+  report(i)
+ }
+ root.querySelector('button').onclick=()=>set((current+1)%labels.length)
+ return set
+})
+glassExample('Button group','Keep related channel filters together. Show a clear selection and update the summary in place.','{component.button-group.height} joined controls · single selection',
+ (root,report)=>glassChoices(root,report,'liquid-group','Channel filters',[
+  ['All','layout-grid','12 conversations'],['Voice','audio-lines','8 phone calls'],['Chat','messages-square','4 chat threads']
+ ]))
+glassExample('Dropdown menu','Choose how to order the agent directory. Press Escape to dismiss the choices.','{component.dropdown-menu.row} options · selected indicator',(root,report)=>{
+ const labels=['Recently used','Name','Availability']
+ root.innerHTML='<button type="button" class="sort-toggle" aria-expanded="false"><span></span>'+icon('layout-grid')+'</button><div class="sort-items" role="group" aria-label="Sort agents" hidden>'+labels.map(label=>'<button type="button">'+label+icon('check')+'</button>').join('')+'</div>'
+ const toggle=root.firstElementChild,list=root.querySelector('.sort-items')
+ let picked=0
+ function show(open){
+  toggle.firstElementChild.textContent='Sort by '+labels[picked].toLowerCase()
+  list.hidden=!open
+  toggle.setAttribute('aria-expanded',open)
+  Array.from(list.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===picked))
+  report(open?1:picked?2:0)
+ }
+ toggle.onclick=()=>show(list.hidden)
+ Array.from(list.children).forEach((b,i)=>b.onclick=()=>{picked=i;show(false);toggle.focus({preventScroll:true})})
+ root.onkeydown=e=>{
+  if(e.key==='Escape'){show(false);toggle.focus({preventScroll:true})}
+  if(['ArrowDown','ArrowUp'].includes(e.key)){
+   e.preventDefault()
+   const i=Array.from(list.children).indexOf(e.target)
+   show(true)
+   list.children[i<0?picked:(i+(e.key==='ArrowDown'?1:2))%3].focus({preventScroll:true})
+  }
+ }
+ root.onfocusout=e=>{if(!root.contains(e.relatedTarget))show(false)}
+ return i=>{picked=i===2?1:0;show(i===1)}
+})
 // Expose the same token-resolved specifications to the gallery and build.
 for(const item of components){
  item[2]=item[2].replace(/\{([a-z0-9.-]+)\}/g,(_,key)=>
@@ -214,11 +384,13 @@ const ids=components.map(([name])=>name.toLowerCase().replaceAll(' ','-'))
 function mount(root,id){
  const index=typeof id==='string'?ids.indexOf(id):id
  if(!Number.isInteger(index)||!components[index])throw new RangeError('Unknown Agenty component '+id)
+ root.disposeLiquid?.()
  root.firstElementChild?.voice?.dispose()
  root.classList.add('ag-component')
  root.dataset.component=ids[index]
  root.innerHTML='<div class="card"></div>'
  components[index][3](root.firstChild)
+ root.disposeLiquid=window.AgentyLiquid?.(root)
  const inverse=root.querySelector(".inverse-demo button")
  if(inverse)inverse.onclick=()=>modal("Primary action on dark artwork","<p>The white button stands out against Midnight. On hover it turns Deep Blue and lifts one pixel, just like the primary button. A fine light border keeps the edge visible.</p>")
 }

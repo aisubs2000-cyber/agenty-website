@@ -25,6 +25,8 @@ def read(name):
 def check(page):
     subprocess.run(['node','build.mjs','--check',str(page)],check=True)
 
+subprocess.run(['node','pearl/edition.cjs'],check=True)
+check('exports/Agenty-Halo.html')
 check('index.html')
 data = json.loads(read('design-system.json'))
 tokens, components = data['tokens'], data['components']
@@ -69,7 +71,7 @@ def markdown():
         ['Content',f"{v('layout.page-width')} width, {v('layout.content')} maximum. Stack at {v('layout.page-stack')}. Keep paragraphs within {v('layout.page-prose')}."],
         ['Primary action',f"{v('component.buttons.height')} pill, {v('component.buttons.inset')} horizontal padding and a clear verb. No directional icons on CTAs."],
         ['Feedback',f"{v('motion.duration')} for controls. {v('motion.expand')} to open and {v('motion.collapse')} to close panels. Skip motion when requested."],
-        ['Icons and imagery',f"Lucide at {v('icon.inline')} inline and {v('icon.control')} for controls. Place interactive elements on a legible solid surface."],
+        ['Icons and imagery',f"Lucide at {v('icon.inline')} inline and {v('icon.control')} for controls. Place interactive elements on a legible frosted or opaque surface."],
     ])
     palette=table(['Swatch','Hex','Use'],[
         [title(key.split('.')[1]),code(v(key)),note] for key,note in zip(data['brand']['palette'],[
@@ -86,6 +88,14 @@ def markdown():
         for k in dict.fromkeys(key.split('.')[1] for key in tokens if key.startswith('orb.'))
     ])
     home=live.removesuffix('design-system/')
+    brief=[]
+    for topic in data['foundations']:
+        rows=[[label,desc,' · '.join(code('var('+tokens[key]['css']+')') for key in paths)] for label,desc,*paths in topic['options']]
+        if 'signals' in topic:
+            for row,signal in zip(rows,topic['signals'],strict=True):
+                row[1]+=' '+signal['tone'].title()+' orb · '+signal['glyph']+' · '+('wave amplitude '+str(signal['amplitude'])+' px' if signal['amplitude'] else 'still')
+        brief.extend(['### '+topic['title'],topic['use']+' '+topic['avoid'],table(['Variant','Example or purpose','CSS tokens'],rows)])
+    foundation_guide='\n\n'.join(brief)
     guide=f"""# Agenty Design System
 
 Version {data['version']} · {len(tokens)} tokens · {len(components)} components · {states} preview states · English and Arabic
@@ -162,6 +172,10 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 
 {essentials}
 
+### Liquid glass
+
+Use the Liquid Glass UI engine bundled in `glass.js` for the outer component surface. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Show Signal artwork behind the material in examples. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
+
 ## Working from this attachment
 
 - Match the existing project and the user's brief. Read the relevant component entries, including their interaction states, before implementing them.
@@ -173,7 +187,7 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 ## Build a page
 
 1. Lead with one specific customer outcome. Give the visitor one main action. Use the dark filled pill for that action and the outlined pill for an alternative.
-2. Keep headings short and place a working example close to the claim. Use real product controls on white panels over a restrained wave background.
+2. Keep headings short and place a working example close to the claim. Use real product controls on light frosted panels over a restrained wave background.
 3. Start with the semantic roles in the token reference. For each component, check its state list and local tokens before changing shared values.
 4. **Never add arrows or chevrons to calls to action.** This includes buttons, links and announcement banners. Reserve directional icons for controls such as pagination, selection and Back to top. Check the rendered UI, including script-inserted icons and CSS pseudo-elements.
 5. Test a small phone, a wide screen and both writing directions. Review keyboard navigation, reduced motion, focus, error messages, loading and disabled behavior.
@@ -237,6 +251,12 @@ Controls transition over {v('motion.duration')} with `{v('motion.ease')}`. Accor
 
 Keep the play button, elapsed time, total time and three speed choices in fixed positions. Draw the waveform from the recording. Preview time while dragging, seek once on release and resume only if the sample was playing. Arrow keys move a quarter second. Preserve the selected speed when switching voices.
 
+### Halo signature pattern
+
+Use the [Halo studio]({live}#halo) or its [standalone HTML]({live}exports/Agenty-Halo.html) for covers, campaigns and editorial backgrounds. Halo follows the two central curves of the standalone Agenty ribbon icon. Retain the fine printed diamonds and the stronger blue mesh. Keep blur at zero. Never build the pattern from the wordmark or substitute it for the official logo.
+
+Choose Midnight or Signal for dark compositions, Ice or Sand for light layouts, Prism or Rose for accents. Use the open area for short copy. Keep the original logo separate, check contrast at the final crop and put dense text on a solid surface. Export the 3200 × 1600 PNG without copy. In the UI kit, open `exports/Agenty-Halo.html` offline.
+
 ### Wave backgrounds and glass orbs
 
 Keep the grain and soft wave edges consistent across colorways. Use warm tones for artwork. Place dense text on a solid panel. Signal is the blue anchor. Prism uses cobalt, gold and coral. Amber descends, Coral rises, Rose arches through the center and Sand forms layered waves. Keep the orb tone and scene coordinated. Use the matching still image when motion is reduced or WebGL is unavailable.
@@ -286,6 +306,10 @@ Mount into an empty element using the component ID. The preview toolbar demonstr
 
 For a global update, edit `tokens.json` in the kit and run `node build.mjs`. Check a page with `node build.mjs --check path/to/page.html` and inspect the rendered CTAs. Keep breakpoint markers, artwork and reduced-motion stills in sync.
 
+## Foundation recipes
+
+{foundation_guide}
+
 ## Component catalog
 
 Each entry lists the reusable ID, preview states, related groups and component-specific tokens. Shared token definitions follow the catalog.
@@ -329,12 +353,15 @@ def pack(md):
     files={t['resolved'][5:-2] for t in tokens.values() if t['type']=='asset'}
     files.update('assets/orbs/'+tone.lower()+'.png' for tone in components['glass-orb']['states'])
     files.update(p.as_posix() for p in Path('assets/fonts').iterdir() if p.is_file() and not p.name.startswith('.'))
+    files.update(['pearl/edition.html','pearl/edition.cjs','exports/Agenty-Halo.html'])
+    mime['html']='text/html;charset=utf-8'
     files.update(['assets/voice.wav','assets/LUCIDE-LICENSE.txt'])
     # Only ship the kit sources. Exclude the generated offline HTML on rebuild.
     files.update([md_name,'export.py','AI-GUIDE.md','README.md','index.html','build.mjs',
         'brand-tokens.css','brand-tokens.json','design-system.json','tokens.json','token-index.js',
-        'components.js','states.js','system.js','inspector.js','interactions.js','glass.js',
+        'components.js','states.js','foundations.js','system.js','inspector.js','interactions.js','glass.js',
         'lucide-catalog.js','fonts.css','interactions.css','system.css'])
+    files.update(['liquid.ts','build-liquid.sh','components/liquid-glass/engine.ts','components/liquid-glass/LICENSE'])
     content=BytesIO()
     offsets={}
     with ZipFile(content,'w') as archive:
@@ -342,7 +369,7 @@ def pack(md):
             payload=md.encode() if name==md_name else Path(name).read_bytes()
             ext=name.rsplit('.',1)[-1]
             # Only directly accessed assets and downloads need an uncompressed range.
-            direct=ext in mime and name!='system.css'
+            direct=ext in mime and name not in ('system.css','index.html','pearl/edition.html')
             # Stable dates keep a rebuild of the same sources byte-identical.
             archive.writestr(ZipInfo(name),payload,compress_type=ZIP_STORED if direct else ZIP_DEFLATED)
             if direct:
@@ -396,6 +423,8 @@ def standalone(archive,files):
     base=read('index.html')
     styles=re.findall(r'<link rel="stylesheet" href="([^"]+)">',base)
     scripts=re.findall(r'<script defer src="([^"]+)"></script>',base)
+    styles=[path.split('?')[0] for path in styles]
+    scripts=[path.split('?')[0] for path in scripts]
     assert len(styles)==3 and len(scripts)>=6
     css='\n'.join(map(read,styles))
     body=base[base.index('<body'):base.rindex('</body>')]
@@ -410,7 +439,7 @@ def standalone(archive,files):
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; font-src blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; frame-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
 <title>Agenty Design System</title>
 <link rel="icon" href="data:image/svg+xml;base64,{icon}">
 <style>body{{visibility:hidden}}</style>
@@ -430,7 +459,8 @@ const localKit=(()=>{
   const kit=new Blob([bytes],{type:'application/zip'})
   const urls=new Map([['Agenty-UI.zip',URL.createObjectURL(kit)]])
   const names=new Map()
-  for(const [name,[start,size,type]] of Object.entries(__OFFSETS__)){
+  const entries=__OFFSETS__
+  for(const [name,[start,size,type]] of Object.entries(entries)){
     const url=URL.createObjectURL(kit.slice(start,start+size,type))
     urls.set(name,url)
     names.set(url,name)
@@ -440,7 +470,13 @@ const localKit=(()=>{
     return urls.get(path)
   }
   function bind(root){
-    for(const item of root.querySelectorAll('[data-local-src]'))item.src=file(item.dataset.localSrc)
+    for(const item of root.querySelectorAll('[data-local-src]')){
+      if(item.id==='halo-preview'){
+        const [start,size]=entries['exports/Agenty-Halo.html']
+        item.loading='eager'
+        item.srcdoc=new TextDecoder().decode(bytes.subarray(start,start+size))
+      }else item.src=file(item.dataset.localSrc)
+    }
     for(const item of root.querySelectorAll('[data-local-href]')){
       const name=item.dataset.localHref
       item.href=file(name)
@@ -490,6 +526,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     md=markdown()
     archive,files=pack(md)
+    Path(kit_name).write_bytes(archive)
     page=standalone(archive,files)
     Path(md_name).write_text(md,encoding='utf-8')
     (out/md_name).write_text(md,encoding='utf-8')

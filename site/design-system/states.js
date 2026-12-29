@@ -20,7 +20,15 @@ window.AgentyStates=[
   ['Default','Pilot','Rollout','Expansion'],
   ['Default','Hover','Focus','Disabled'],
   ['Default','Dark','Compact'],
-  Object.keys(AgentyGlass.palettes).map(k=>k[0].toUpperCase()+k.slice(1))
+  Object.keys(AgentyGlass.palettes).map(k=>k[0].toUpperCase()+k.slice(1)),
+  ['Calls','Inbox','Team','Disabled'],
+  ['Ready','Dragging','Confirmed','Disabled'],
+  ['Empty','Results','No results','Disabled'],
+  ['Today','Selected','Disabled'],
+  ['Idle','Listening','Disabled'],
+  ['Ready','Testing','Offline'],
+  ['All','Voice','Chat','Disabled'],
+  ['Closed','Open','Selected','Disabled']
  ]
 window.mountPreview=(host,index,title,mount)=>{
  const options=window.AgentyStates[index]
@@ -57,6 +65,11 @@ window.mountPreview=(host,index,title,mount)=>{
    const targets=index===1?root.querySelectorAll('.btn'):[target]
    for(const item of targets)item?.classList.add('simulate-'+state.toLowerCase())
    if(index===3||index===18) (find('article')||root).classList.add('lifted')
+  }
+  if(root.preset){
+   root.addEventListener('previewchange',event=>{mark(event.detail);sample.dataset.preview=options[event.detail].toLowerCase()})
+   root.preset(n)
+   return
   }
   switch(index){
    case 0:{

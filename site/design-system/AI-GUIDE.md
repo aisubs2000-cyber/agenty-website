@@ -54,6 +54,10 @@ For a global change, edit the source in [tokens.json](tokens.json) and rebuild. 
 - Start audio on request, provide a transcript and honor reduced motion. Keep illustrative data and booking previews clearly labeled.
 - Confirm the mobile layout, long labels and all relevant states before shipping. Keep asset paths and font and icon licenses with the kit.
 
+## Halo signature pattern
+
+Use the two middle folds of the standalone ribbon SVG. Preserve the printed diamonds, stronger blue mesh and zero blur. Use the artwork without baked-in branding. See `brand.halo` in the manifest. Edit `pearl/edition.html`, then run `node pearl/edition.cjs` for the studio. Run `node build.mjs` and `python3 export.py` to rebuild the system, Markdown, offline showcase and ZIP.
+
 ## Maintain the kit
 
 Run `node build.mjs` with Node 18 or later. Run `node build.mjs --check` to verify the alias graph, assets, component ownership, CSS references and generated files without writing anything. No package installation is required.
@@ -68,3 +72,9 @@ Load `interactions.css` last and `interactions.js` before mounting components. B
 - Use native `details` and `summary`, with a common `name` for mutually exclusive sections. The answer opens in 380 ms and closes in 300 ms. The height is measured for each language. Rapid changes reverse in place. Reduced motion keeps native instant disclosure. Contact dialogs use the same timing with a short fade and 8 px of vertical travel. Keep Escape and native focus handling available throughout.
 - Use one color across a voice heading. Keep all controls stationary while switching languages. Play only on request. A drag previews the time and seeks once on release. Arrow keys move 0.25 seconds, Page Up and Page Down move one second, and Home and End move to either edge. Preserve the playback speed across samples.
 - The voice player accepts recordings with a duration in seconds and a base-36 amplitude envelope. Use 192 equal time windows of the original audio, scale their RMS levels to 0–35 and encode one digit per window. Regenerate the envelope if the recording changes.
+
+## Liquid Glass UI
+
+Mount components as usual. The compiled adapter in `glass.js` uses the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs/installation) WebGL2 engine (MIT, see `components/liquid-glass/LICENSE`). No React runtime or network request is needed. The CSS tokens under `surface.liquid-*` supply frosting, elevation, highlights and tinted controls. Reserve refraction for the edges of surfaces over Signal artwork. Keep text and focus indicators opaque.
+
+Remounting automatically releases the previous lens. Call `root.disposeLiquid?.()` when permanently removing a mounted root. Reduced motion skips the animated lens. Reduced transparency and forced colors use solid surfaces. To rebuild the bundled adapter after editing `liquid.ts` or the engine, run `sh build-liquid.sh` with esbuild 0.25.12 on PATH, then run the standard build and export.

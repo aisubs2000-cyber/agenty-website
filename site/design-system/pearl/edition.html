@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenty · Pearl Grid / Halo</title>
+<style>
+@font-face{font-family:Plex;src:url(data:font/ttf;base64,FONT400)}
+@font-face{font-family:Plex;src:url(data:font/ttf;base64,FONT600);font-weight:600}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(90%,1240px);color:#010432;font:16px/1.45 Plex,sans-serif}
+header,footer,.bar,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:23px 0;color:#5d6273;font-size:14px}
+header img{width:130px}
+figure{position:relative;margin:0;overflow:hidden;border-radius:22px;background:#010432}
+canvas{display:block;width:100%}
+.copy{position:absolute;left:6%;top:50%;transform:translateY(-50%);color:white}
+.copy img{width:clamp(130px,13vw,183px);margin-bottom:clamp(16px,3vw,42px)}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(30px,4.6vw,66px);letter-spacing:-.05em;line-height:1.04}
+h2{font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.04em}
+p{max-width:56ch;color:#5d6273}
+.bar{padding:22px 0 30px;border-bottom:1px solid #e4e6ed}
+button{cursor:pointer;font:inherit;font-size:14px;background:transparent;color:inherit;border:0;padding:0}
+button:focus-visible{outline:3px solid #297ce6;outline-offset:4px}
+.tools{gap:6px}
+.tools button{border-radius:99px;padding:10px 17px;background:#f4f5f7}
+.tools button:hover{background:#e9edf5}
+.tools #mesh[aria-pressed=true]{background:#e0edff;color:#001962;box-shadow:inset 0 0 0 1px #a5c7ff}
+.tools #save{color:white;background:#010432}
+.tools #save:hover{background:#001962}
+.line{margin:34px 0 22px}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 18px;margin-bottom:44px}
+#gallery button{text-align:left;font-size:16px;border-radius:14px}
+#gallery canvas{border-radius:14px;margin-bottom:10px;aspect-ratio:1.6;object-fit:cover}
+#gallery button[aria-pressed=true] canvas,#gallery button:hover canvas{outline:2px solid #001962;outline-offset:3px}
+#gallery button[aria-pressed=true]{font-weight:600}
+small{color:#5d6273;font-size:14px}
+footer{border-top:1px solid #e4e6ed}
+@media(max-width:720px){#gallery{grid-template-columns:1fr 1fr;gap:20px 12px}header{padding:17px 0}figure canvas{height:380px;object-fit:cover;object-position:65% center}.copy{top:8%;transform:none}.copy img{margin-bottom:15px}.copy h1{font-size:32px}figure:after{content:'';position:absolute;inset:0;background:linear-gradient(155deg,var(--ground) 5%,transparent 63%)}.copy{z-index:1}.tools button{padding:10px 13px}header span{font-size:12px}}
+.embedded body{width:100%;max-width:none}
+.embedded header,.embedded footer,.embedded details,.embedded .line{display:none}
+.embedded #gallery{margin:0;padding:5px}
+.embedded .bar{border:0}
+.embedded .copy h1{font-size:clamp(26px,4.6vw,60px)}
+@media(max-width:460px){.embedded .tools{gap:5px}.embedded .tools button{padding:10px;font-size:13px}}
+</style>
+<header><img src="DARKLOGO" alt="Agenty"><span>Pearl Grid &nbsp; / &nbsp; Halo</span></header>
+<main>
+<figure><canvas id="hero" width="3200" height="1600"></canvas><div class="copy"><img id="brand" alt="Agenty" src="LIGHTLOGO"><h1>Human intelligence.<br>Artificial intelligence.<br>One direction.</h1></div></figure>
+<div class="bar"><div aria-live="polite"><span id="name"></span> &nbsp; <small>3200 × 1600 px</small></div><div class="tools"><button id="mesh" aria-pressed="true">Blue mesh</button><button id="toggle" aria-pressed="true">Hide copy</button><button id="save">Save background PNG</button></div></div>
+<div class="line"><h2 style="display:flex;align-items:center;gap:14px"><img width="38" height="38" src="SYMBOLSRC" alt="Agenty ribbon icon">One pattern, six editions.</h2><p>The two central folds of Agenty’s ribbon icon shape every edition. Select a color to see how the diamonds follow each turn.</p></div>
+<div id="gallery"></div>
+</main><footer>Agenty · Design System <span>Downloads include artwork only</span></footer>
+<details><summary>Font license</summary><pre style="white-space:pre-wrap">LICENSEFONT</pre></details>
+<script>
+if(window.frameElement?.id==='halo-preview'){
+ document.documentElement.classList.add('embedded')
+ new ResizeObserver(()=>{window.frameElement.style.height=Math.ceil(document.body.getBoundingClientRect().height+8)+'px'}).observe(document.body)
+}
+const $=id=>document.getElementById(id)
+const editions=[
+ ['Midnight','#010432','#001962','#147be2','#b2e8ff',.83,.67,-.48],
+ ['Ice','#f5faff','#c6eaff','#4cb8e5','#001962',.96,.32,.46,true],
+ ['Prism','#040632','#3234ba','#6895ff','#ffbd68',.83,.29,-.65],
+ ['Sand','#fffaf3','#ffebc8','#cf9773','#391134',.86,.68,.28,true],
+ ['Rose','#240e30','#772456','#ed548e','#ffd0cf',.88,.54,.72],
+ ['Signal','#001962','#045bd6','#4cb8e5','#efffff',.91,.76,-.24]
+]
+const folds=RIBBON_PATHS
+// Sample each cubic along its original outline, with equal spacing by distance.
+function trace(commands){
+ const points=[]
+ let x,y,length=0
+ for(const [type,...p] of commands){
+  if(type!=='C'){[x,y]=p;continue}
+  for(let i=0;i<=160;i++){
+   const t=i/160,u=1-t
+   const cubic=(a,b,c,d)=>u**3*a+3*u*u*t*b+3*u*t*t*c+t**3*d
+   const px=cubic(x,p[0],p[2],p[4]),py=cubic(y,p[1],p[3],p[5])
+   const last=points.at(-1)
+   if(last)length+=Math.hypot(px-last.x,py-last.y)
+   points.push({x:px,y:py,length})
+  }
+  ;[x,y]=p.slice(4)
+ }
+ return t=>{
+  let left=0,right=points.length-1
+  const target=t*length
+  while(right-left>1){
+   const m=(left+right)>>1
+   if(points[m].length<target)left=m
+   else right=m
+  }
+  const a=points[left],b=points[right],f=(target-a.length)/(b.length-a.length||1)
+  return [a.x+f*(b.x-a.x),a.y+f*(b.y-a.y)]
+ }
+}
+// Start the right fold at its inner edge, omitting the straight closing seam.
+const seam=folds[1].findIndex(cmd=>cmd[0]==='L')
+const edges=[trace(folds[0]),trace([...folds[1].slice(seam),...folds[1].slice(1,seam)])]
+let mesh=true
+function drawMesh(c,paper,turn){
+ function bloom(x,y,w,h,angle,color,opacity){
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(w,h)
+  const g=c.createRadialGradient(0,0,0,0,0,1)
+  g.addColorStop(0,color);g.addColorStop(.48,color+'80');g.addColorStop(1,color+'00')
+  c.globalAlpha=opacity;c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
+ }
+ bloom(820,125,935,485,-.46,paper?'#93d7ff':'#124bff',paper ? .60 : .75)
+ bloom(800,745,805,375,-.55,paper?'#a8edff':'#0875dc',.64)
+ bloom(1270,390+turn*250,625,255,turn,paper?'#ffffff':'#84e4ff',.43)
+ bloom(1570,620,510,545,.4,paper?'#699bff':'#183ceb',.37)
+}
+function render(canvas,edition){
+ const [name,bg,low,mid,high,x,y,turn,paper]=edition
+ const c=canvas.getContext('2d'),s=canvas.width/1600
+ c.setTransform(s,0,0,s,0,0)
+ c.fillStyle=bg;c.fillRect(0,0,1600,800)
+ c.save();c.translate(x*1600,y*800);c.rotate(turn)
+ const wash=c.createRadialGradient(0,0,15,0,0,810)
+ wash.addColorStop(0,mid);wash.addColorStop(.48,low);wash.addColorStop(1,bg)
+ c.fillStyle=wash;c.fillRect(-2000,-2000,4000,4000)
+ for(const [index,edge] of edges.entries()){
+  c.save()
+  const side=index===0?1:-1
+  const gradient=c.createLinearGradient(-650*side,0,170*side,0)
+  ;[[0,bg],[.17,low],[.4,mid],[.71,high],[1,mid]].forEach(([p,k])=>gradient.addColorStop(p,k))
+  c.fillStyle=gradient
+  for(let j=0;j<47;j++){
+   const v=j/46
+   c.globalAlpha=(1-v)**1.3
+   c.beginPath()
+   for(let i=0;i<154;i++){
+    const t=(i+(j%2)*.5)/154
+    const [px,py]=edge(t)
+    const X=(px-70)*(6.6+5.3*v),Y=(py-70)*6.6+(py-70+side*19)*17*v
+    const r=5.6*(1-v**1.6)*Math.min(1,Math.sin(Math.PI*t)*3)**.65
+    c.moveTo(X-r,Y);c.lineTo(X,Y-r);c.lineTo(X+r,Y);c.lineTo(X,Y+r);c.closePath()
+   }
+   c.fill()
+  }
+  c.restore()
+ }
+ c.restore()
+ const fade=c.createLinearGradient(340,0,1050,0)
+ fade.addColorStop(0,bg);fade.addColorStop(1,bg+'00')
+ c.fillStyle=fade;c.fillRect(0,0,1600,800)
+ if(mesh)drawMesh(c,paper,turn)
+ const pixels=c.getImageData(0,0,canvas.width,canvas.height),data=pixels.data
+ let seed=123
+ for(let i=0;i<data.length;i+=4){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0
+  const a=(seed/4294967296-.5)*7
+  for(let j=0;j<3;j++)data[i+j]+=a
+ }
+ c.putImageData(pixels,0,0)
+}
+let current=0
+function select(i){
+ current=i
+ const e=editions[i]
+ render($('hero'),e)
+ $('name').textContent=e[0]
+ $('hero').setAttribute('aria-label',e[0]+' Pearl Grid')
+ $('brand').src=e[8]?'DARKLOGO':'LIGHTLOGO'
+ $('brand').parentElement.style.color=e[8]?'#010432':'white'
+ $('hero').parentElement.style.setProperty('--ground',e[1])
+ Array.from($('gallery').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+}
+editions.forEach((e,i)=>{
+ const button=document.createElement('button'),canvas=document.createElement('canvas')
+ canvas.width=960;canvas.height=480;render(canvas,e)
+ button.append(canvas,e[0]);button.onclick=()=>{select(i);$('hero').scrollIntoView({block:'nearest'})}
+ $('gallery').append(button)
+})
+$('mesh').onclick=()=>{
+ mesh=!mesh
+ $('mesh').setAttribute('aria-pressed',mesh)
+ select(current)
+ document.querySelectorAll('#gallery canvas').forEach((canvas,i)=>render(canvas,editions[i]))
+}
+$('toggle').onclick=()=>{
+ const copy=$('brand').parentElement
+ copy.hidden=!copy.hidden
+ $('toggle').textContent=copy.hidden?'Show copy':'Hide copy'
+ $('toggle').setAttribute('aria-pressed',!copy.hidden)
+}
+$('save').onclick=()=>{
+ const name=editions[current][0]+(mesh?'-Blue-Mesh':'')
+ $('hero').toBlob(blob=>{
+ const a=document.createElement('a')
+ a.download='Agenty-Halo-'+name+'.png';a.href=URL.createObjectURL(blob);a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ })
+}
+select(0)
+</script></html>
