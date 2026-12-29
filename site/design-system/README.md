@@ -1,4 +1,4 @@
-# Agenty UI 2.2.4
+# Agenty UI 2.2.5
 
 For an AI chat, [download the Markdown guide](https://aisubs2000-cyber.github.io/agenty-website/design-system/#use-with-ai) and attach it with your brief. The guide contains all component states and token values. The [source kit](https://aisubs2000-cyber.github.io/agenty-website/design-system/Agenty-UI.zip) adds code, artwork, fonts and audio.
 
@@ -101,8 +101,8 @@ Load `interactions.css` last and `interactions.js` before mounting components. B
 
 ## Version 2 release and QA
 
-Edit release.json for the version, service list, application presets, category order and page recipes. Retain component indices for existing URLs. Keep approved service labels synchronized with the brand panel. The build validates this and the agent activity mapping. Run node build.mjs followed by python3 export.py to regenerate the token outputs, Halo palette, studio, Markdown and offline attachments. Ship the generated site directory together.
+Edit release.json for the version, service list, visual references, category order and page recipes. Retain component indices for existing URLs. Keep approved service labels synchronized with the brand panel. The build validates this and the agent activity mapping. Run node build.mjs followed by python3 export.py to regenerate the token outputs, Halo palette, studio, Markdown and offline attachments. Ship the generated site directory together.
 
-The documentation controls preview Arabic content and RTL, a phone-width constraint, a dark canvas and reduced motion. Preview language changes reset examples. The recorded English sample and its transcript remain in English. The editor outputs PNGs for review, with separate Arabic and English drafts per template. Keep page and email text accessible in HTML. Confirm final print specifications separately.
+The documentation controls preview Arabic content and RTL, a phone-width constraint, a dark canvas and reduced motion. Preview language changes reset examples. The recorded English sample and its transcript remain in English. The visual gallery displays static examples. The Markdown includes English and Arabic headline references. Keep page and email text accessible in HTML. Confirm final print specifications separately.
 
 Run node regression.cjs against a local preview using Chrome and Playwright. DS_URL defaults to http://127.0.0.1:4398/. Use DS_SHOTS to specify an output folder and DS_COMPARE=1 to compare against those PNGs on the same host with matching fonts and Chrome. Keep screenshots outside the release directory. The tests exercise examples, including local audio, but never submit data or request a microphone.

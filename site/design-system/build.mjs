@@ -192,7 +192,7 @@ const manifest={
     sectionSpacing:['layout.page-section-min','layout.page-section-max'],
     backgrounds:{voice:'semantic.voice-background',call:'semantic.call-background',services:'semantic.services-background',channels:'semantic.channels-background'}
   },
-  surfaces:{default:'solid',glass:'Opt in over artwork. Reading and form panels stay opaque.',inverse:'Midnight backdrop with light content panels and inverse actions.'},
+  surfaces:{default:'solid',glass:'When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque.',inverse:'Midnight backdrop with light content panels and inverse actions.'},
   coreSpacing:[4,8,12,16,24,32,48,64,96].map(n=>'space.'+n),
   stateRoles:{
     focus:['border.focus','semantic.focus-offset'],hover:['semantic.action-hover','semantic.action-secondary-hover','motion.hover'],

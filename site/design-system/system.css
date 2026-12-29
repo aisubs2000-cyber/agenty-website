@@ -832,21 +832,16 @@ output{width:max-content;max-width:90vw;overflow-wrap:anywhere}
 .v-grid img,#more-covers canvas{aspect-ratio:1.6}
 #applications{container-type:inline-size}
 #applications .v-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.v-editor{background:var(--ag-semantic-surface-muted);border-radius:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding:clamp(16px,3vw,36px);align-items:center;margin:40px 0}
-.v-editor canvas{display:block;max-width:100%;max-height:600px;margin:auto;border-radius:12px;box-shadow:var(--ag-shadow-level-2)}
-.v-form{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
-.v-form label{font-size:14px;min-width:0}
-.v-form label:nth-child(3),.v-form label:nth-child(4){grid-column:1/-1}
-.v-form :is(label>.field,label>.select-wrap){margin-bottom:0}
-.v-form .btn{padding-inline:10px;font-size:14px}
+#applications .v-grid>div{padding:var(--ag-space-12) var(--ag-space-12) var(--ag-space-18)}
+#applications .v-grid :is(strong,span){padding-inline:var(--ag-space-8)}
 .v-tools{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
 #preview-options{position:sticky;top:0;z-index:4;padding:10px 0;background:white;border-bottom:var(--ag-border-default)}
 #preview-options button{font-size:14px;background:var(--ag-semantic-surface-muted);min-height:36px;padding:6px 14px}
 #preview-options [aria-pressed=true]{color:white;background:var(--ag-semantic-action)}
 #scales>h3,#resources>h3{margin:24px 0 8px}
 #components .entry{scroll-margin-top:70px}
-@container(max-width:740px){.v-editor{grid-template-columns:1fr}.v-editor canvas{max-height:400px}#applications .v-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container(max-width:465px){#applications .v-grid{grid-template-columns:1fr}.v-form{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:740px){#applications .v-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:465px){#applications .v-grid{grid-template-columns:1fr}}
 @media(max-width:850px){#preview-options{top:64px}#components .entry{scroll-margin-top:184px}}
 /* Material and direction rules shared by previews and mounted components. */
 .ag-component[data-lens=off] :is(.card:not(.deck),.deck article){

@@ -121,7 +121,7 @@ Attach this file to a new chat for Agenty copy, proposals, campaigns or product 
 - Start with the customer task. Use only these service names in headings: {', '.join(release['services'])}. Keep service descriptions distinct from use cases.
 - Set English in IBM Plex Sans and Arabic in Almarai. Mirror layout and navigation for Arabic. Preserve the original logo without reversing its paths. Keep the icon on the left of the wordmark.
 - Use Midnight for a primary button on light surfaces, Ink on hover and white for the inverse button. Keep CTA labels free of arrows and chevrons. Preserve a visible focus state.
-- Keep inputs, reading areas and dense tables solid. Default to solid panels. Opt into a single frosted layer only over artwork. Provide opaque and reduced motion fallbacks.
+- When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque. Default to solid panels. Opt into a single frosted layer only over artwork. Provide opaque and reduced motion fallbacks.
 - Choose one visual family per composition. For signature artwork use the standalone ribbon folds, a crisp diamond print and stronger blue mesh. Do not blur Halo, use the full wordmark as texture or put text inside the exported background.
 - Respect the chosen agent identity across activity changes. Never present a simulated booking, payment, microphone or handoff as real.
 
@@ -198,6 +198,8 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 {essentials}
 
 ### Liquid glass
+
+When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque. Use the [Liquid Glass UI reference](https://liquidglass.onemorethink.dev/docs/installation) and the bundled adapter. For a new component use `AgentyUI.mount(root, "service-card", {{surface:"glass"}})`. For an existing component use `AgentyUI.setSurface(root, "glass")`. In standalone HTML without the kit, reproduce the Frosted finish using `surface.liquid-frost`, `surface.liquid-filter`, `surface.liquid-rim` and `surface.liquid-elevation` from the token catalog.
 
 Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and compact previews only. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Use white cards on Mist for everyday examples. Keep switches flat with no shadow, glaze or gradient. Reserve Signal for hero artwork and dedicated glass demonstrations. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
 
@@ -303,11 +305,11 @@ Keep the play button, elapsed time, total time and three speed choices in fixed 
 
 {' · '.join(artwork)}
 
-### Templates and output
+### Visual references
 
 {applications}
 
-Select a matching preset and edit the headline and caption. Use a single short idea, preserve symbol clearance and check the final crop. The editor exports RGB PNGs. For web and email use live text with working links. For print confirm trim, bleed and color conversion with the printer. Treat sample names and statistics as placeholders.
+These examples show artwork, headline placement and suggested dimensions. Use a single short idea, preserve symbol clearance and check the final crop. For web and email use live text with working links. For print confirm trim, bleed and color conversion with the printer. Treat sample names and statistics as placeholders.
 
 ### Pattern recipes
 

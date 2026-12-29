@@ -1,6 +1,6 @@
 // Shared by the live playground, the JSON manifest and the Markdown exporter.
 window.AgentyFoundations=[
- {id:'materials',tab:'Glass',title:'Glass materials',use:'Choose the lightest surface that keeps the label readable. Use solid panels for long text and reduced transparency.',avoid:'Avoid stacking glass layers or lowering the opacity of the text itself.',options:[
+ {id:'materials',tab:'Glass',title:'Glass materials',use:'When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque.',avoid:'Avoid stacking glass layers or lowering the opacity of the text itself.',options:[
  ['Clear','Floating navigation over quiet, light artwork.','surface.glass-clear','surface.liquid-filter','surface.liquid-rim'],
  ['Frosted','Floating controls over artwork. Keep everyday cards and form fields solid white.','surface.liquid-frost','surface.liquid-filter','surface.liquid-elevation'],
  ['Tinted','A selected item or an active group of controls.','surface.glass-tinted','surface.liquid-filter','semantic.primary'],

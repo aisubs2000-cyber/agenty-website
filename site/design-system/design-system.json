@@ -1,6 +1,6 @@
 {
   "release": {
-    "version": "2.2.4",
+    "version": "2.2.5",
     "services": [
       "AI Agents",
       "Business Automation",
@@ -48,7 +48,7 @@
       ],
       [
         "Liquid Glass",
-        "Use on floating controls and short interactive panels. Keep reading surfaces solid."
+        "When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque."
       ],
       [
         "Paper and Horizon",
@@ -268,7 +268,7 @@
     ]
   },
   "name": "Agenty Design System",
-  "version": "2.2.4",
+  "version": "2.2.5",
   "format": "agenty-css-v1",
   "usage": [
     "Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.",
@@ -376,7 +376,7 @@
   },
   "surfaces": {
     "default": "solid",
-    "glass": "Opt in over artwork. Reading and form panels stay opaque.",
+    "glass": "When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque.",
     "inverse": "Midnight backdrop with light content panels and inverse actions."
   },
   "coreSpacing": [
@@ -427,7 +427,7 @@
       "id": "materials",
       "tab": "Glass",
       "title": "Glass materials",
-      "use": "Choose the lightest surface that keeps the label readable. Use solid panels for long text and reduced transparency.",
+      "use": "When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque.",
       "avoid": "Avoid stacking glass layers or lowering the opacity of the text itself.",
       "options": [
         [

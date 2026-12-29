@@ -1,5 +1,5 @@
 {
- "version":"2.2.4",
+ "version":"2.2.5",
  "services":["AI Agents","Business Automation","Systems Integration","AI Enablement"],
  "agency":{
   "intro": "Agenty is an AI agency based in Doha. We help businesses in Qatar grow by giving teams more time for customers and less work chasing updates, checking paperwork and copying data between tools.",
@@ -28,7 +28,7 @@
  ["Signal","Grainy waves for storytelling, social posts and product demos."],
  ["Arc","Quiet gradients for proposals, education and case studies."],
  ["Glass orbs","Show agent identity and activity in voice interfaces."],
- ["Liquid Glass","Use on floating controls and short interactive panels. Keep reading surfaces solid."],
+ ["Liquid Glass","When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque."],
  ["Paper and Horizon","Use restrained textures for presentations and long-form editorial work."]
  ],
  "groups":{

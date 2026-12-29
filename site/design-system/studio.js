@@ -14,7 +14,6 @@ grid('sizes',[
  ['Motion','160 ms control, 240 ms feedback, 300 ms exit and 380 ms expansion.'],
  ['Materials','Solid tables, reading surfaces and inputs. Frosted floating controls. Avoid stacking glass.']
 ])
-const studio=el('editor'),app=el('template'),lang=el('language'),art=el('art'),format=el('format'),heading=el('headline'),caption=el('kicker'),save=el('save-cover'),canvas=el('composition')
 const url=k=>getComputedStyle(document.documentElement).getPropertyValue('--ag-'+k).trim().slice(5,-2)
 const arc=['midnight-arc','ice-arc','cobalt-arc','silver-arc','blue-hour-arc','daylight-paper','midnight-horizon']
 const label=s=>s.replace(/(^|-)([a-z])/g,(_,a,b)=>(a?' ':'')+b.toUpperCase())
@@ -22,9 +21,6 @@ for(const key of arc){
  const a=document.createElement('a'),im=new Image()
  im.src=a.href=url('background-'+key);im.alt='';im.loading='lazy'
  a.download='Agenty-'+key+'.png';a.append(im,label(key));el('arc-grid').append(a)
-}
-for(const tone of ['signal','signal-rose','signal-sand','signal-prism','signal-amber','signal-coral',...arc,...['midnight','signal','ice','rose','prism','sand'].map(x=>'halo-'+x)]){
- art.add(new Option(tone==='halo-signal'?'Halo Azure':label(tone),tone))
 }
 const cache=new Map()
 function image(key){
@@ -79,51 +75,17 @@ async function draw(target,w,h,tone,title,sub,ar){
  ctx.font='400 '+u*(wide?.05:.041)+'px '+family
  ctx.fillText(sub,x,h-pad-u*.022,available)
 }
-const drafts=new Map(),tiles=[]
-function choose(i){
- app.value=i;art.value=apps[i][4];format.value=''
- tiles.forEach((tile,k)=>tile.setAttribute('aria-pressed',k===i));load()
-}
-function load(){
- const item=apps[+app.value],ar=lang.value==='ar'
- ;[heading.value,caption.value]=drafts.get(app.value+lang.value)||[item[ar?2:1],item[ar?3:0]]
- for(const input of [heading,caption]){input.lang=lang.value;input.dir=ar?'rtl':'ltr'}
- update()
-}
-let frame,sequence=0
-function update(){
- const n=++sequence
- save.disabled=true
- drafts.set(app.value+lang.value,[heading.value,caption.value])
- cancelAnimationFrame(frame)
- frame=requestAnimationFrame(async()=>{
-  const [w,h]=format.value?format.value.split(' × ').map(Number):apps[+app.value].slice(-2)
-  const next=document.createElement('canvas')
-  try{
-   await draw(next,w,h,art.value,heading.value,caption.value,lang.value==='ar')
-   if(n!==sequence)return
-   canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(next,0,0)
-   canvas.setAttribute('aria-label',heading.value+' · '+caption.value)
-   el('dimensions').textContent=w+' × '+h+' px'
-   save.disabled=false
-  }catch(err){el('dimensions').textContent='Artwork unavailable. Choose a different background.';console.error(err)}
- })
-}
-apps.forEach(([name,title,, ,tone,desc],i)=>{
- app.add(new Option(name,i))
- const b=document.createElement('button'),thumb=document.createElement('canvas')
- b.innerHTML='<strong>'+name+'</strong><span>'+desc+'</span>'
- b.prepend(thumb);tiles.push(b);el(i<6?'covers':'more-covers').append(b)
+apps.forEach(([name,title,,,tone,desc],i)=>{
+ const tile=document.createElement('div'),thumb=document.createElement('canvas')
+ const heading=document.createElement('strong'),body=document.createElement('span')
+ heading.textContent=name
+ body.textContent=desc
+ thumb.setAttribute('role','img')
+ thumb.setAttribute('aria-label',title+' · '+label(tone==='halo-signal'?'halo-azure':tone))
+ tile.append(thumb,heading,body)
+ el(i<6?'covers':'more-covers').append(tile)
  draw(thumb,480,i<6?600:300,tone,title,name,false)
- b.onclick=()=>{choose(i);studio.scrollIntoView({block:'center'});heading.focus({preventScroll:true})}
 })
-heading.oninput=caption.oninput=art.onchange=format.onchange=update
-lang.onchange=load;app.onchange=()=>choose(+app.value)
-save.onclick=()=>{
- const a=document.createElement('a');a.download='Agenty-'+app.selectedOptions[0].text.replaceAll(' ','-')+'-'+lang.value+'.png'
- canvas.toBlob(blob=>{a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)})
-}
-choose(0)
 const example=document.createElement('canvas')
 example.width=1600;example.height=800
 paintHalo(example,'midnight')

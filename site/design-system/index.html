@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenty Design System</title><link rel="alternate" type="application/json" title="Agenty AI manifest" href="design-system.json"><link rel="icon" href="assets/logo/agenty-symbol-dark.svg"><link rel="stylesheet" href="brand-tokens.css?v=agenty2.2.4"><link rel="stylesheet" href="system.css?v=agenty2.2.4"><link rel="stylesheet" href="interactions.css?v=agenty2.2.4"><script defer src="glass.js?v=agenty2.2.4"></script><script defer src="interactions.js?v=agenty2.2.4"></script><script defer src="foundations.js?v=agenty2.2.4"></script><script defer src="components.js?v=agenty2.2.4"></script><script defer src="lucide-catalog.js?v=agenty2.2.4"></script><script defer src="states.js?v=agenty2.2.4"></script><script defer src="token-index.js?v=agenty2.2.4"></script><script defer src="release.js?v=agenty2.2.4"></script><script defer src="system.js?v=agenty2.2.4"></script><script defer src="inspector.js?v=agenty2.2.4"></script><script defer src="halo-paint.js?v=agenty2.2.4"></script><script defer src="studio.js?v=agenty2.2.4"></script><script defer src="arabic.js?v=agenty2.2.4"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenty Design System</title><link rel="alternate" type="application/json" title="Agenty AI manifest" href="design-system.json"><link rel="icon" href="assets/logo/agenty-symbol-dark.svg"><link rel="stylesheet" href="brand-tokens.css?v=agenty2.2.5"><link rel="stylesheet" href="system.css?v=agenty2.2.5"><link rel="stylesheet" href="interactions.css?v=agenty2.2.5"><script defer src="glass.js?v=agenty2.2.5"></script><script defer src="interactions.js?v=agenty2.2.5"></script><script defer src="foundations.js?v=agenty2.2.5"></script><script defer src="components.js?v=agenty2.2.5"></script><script defer src="lucide-catalog.js?v=agenty2.2.5"></script><script defer src="states.js?v=agenty2.2.5"></script><script defer src="token-index.js?v=agenty2.2.5"></script><script defer src="release.js?v=agenty2.2.5"></script><script defer src="system.js?v=agenty2.2.5"></script><script defer src="inspector.js?v=agenty2.2.5"></script><script defer src="halo-paint.js?v=agenty2.2.5"></script><script defer src="studio.js?v=agenty2.2.5"></script><script defer src="arabic.js?v=agenty2.2.5"></script></head>
 <body id="overview"><aside><div class="brandrow"><a href="#overview"><img src="assets/logo/agenty-symbol-dark.svg" width="22" alt="Agenty">Design System</a><a class="btn quick-md" href="Agenty-Design-System.md" download aria-label="Download Markdown for AI chats">Get .md</a><button id="menu" aria-controls="rail" aria-expanded="false" aria-label="Toggle navigation" data-icon="menu"></button></div>
 <div id="rail"><nav aria-label="Documentation">
 <a href="#overview" data-mark="layout-grid">Overview</a>
@@ -6,7 +6,7 @@
 <b>Brand</b>
 <a href="#agency">About Agenty</a><a href="#brand-guidelines">Brand guidelines</a>
 <b>Visual identity</b>
-<a href="#identity-system">Artwork guide</a><a href="#halo">Halo</a><a href="#backgrounds">Signal waves</a><a href="#arc">Arc and textures</a><a href="#applications">Cover templates</a>
+<a href="#identity-system">Artwork guide</a><a href="#halo">Halo</a><a href="#backgrounds">Signal waves</a><a href="#arc">Arc and textures</a><a href="#applications">Visual references</a>
 <b>Foundations</b>
 <a href="#foundations">Foundation lab</a><a href="#scales">Scales and access</a><a href="#icons">Icons</a>
 <b>Components</b>
@@ -21,7 +21,7 @@
 <h2 id="ai-title">Use with AI</h2>
 <p>Attach the Markdown file to a new chat. Copy this prompt and fill in the brackets.</p>
 <div class="prompt-panel">
-<p id="starter-prompt" tabindex="0">Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Start with solid surfaces and preserve button widths while loading. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.</p>
+<p id="starter-prompt" tabindex="0">Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Use solid surfaces by default. When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque. Preserve button widths while loading. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.</p>
 <div class="prompt-actions">
 <a class="btn" href="Agenty-Design-System.md" download>Download Markdown</a>
 <button class="btn secondary" id="copy-prompt" type="button">Copy prompt</button>
@@ -91,18 +91,8 @@
 <iframe id="halo-preview" src="exports/Agenty-Halo.html" title="Halo background studio" loading="lazy" style="display:block;width:100%;height:920px;border:0;margin-top:24px"></iframe></section>
 <section id="backgrounds"><div class="row gallery-head"><h2>Backgrounds</h2><button class="btn secondary end" id="text-preview" aria-pressed="false">Preview text</button></div><p>Choose a background to preview it in the overview, or download the full 2560 × 1024 image.</p><div id="gallery"></div></section>
 <section id="arc"><h2>Arc and textures</h2><p>Choose an image to download the original PNG. Use a quiet crop for long titles and leave dense text on a solid surface.</p><div id="arc-grid" class="v-grid"></div></section>
-<section id="applications"><h2>Cover templates</h2><p>Choose a format, edit the headline and export a PNG. Each language keeps its own draft.</p>
+<section id="applications"><h2>Visual references</h2><p>Use these posts as examples of how to pair a background with the Agenty symbol and one short headline.</p>
 <div id="covers" class="v-grid"></div>
-<div class="v-editor" id="editor">
-<div><canvas id="composition" role="img" aria-label="Cover preview"></canvas></div>
-<div class="v-form">
-<label>Application<span class="select-wrap"><select id="template" class="field"></select><i data-icon="chevron-down"></i></span></label>
-<label>Language<span class="select-wrap"><select id="language" class="field"><option value="en">English</option><option lang="ar" value="ar">العربية</option></select><i data-icon="chevron-down"></i></span></label>
-<label>Headline<textarea class="field" id="headline" rows="3" maxlength="105"></textarea></label>
-<label>Caption<input class="field" id="kicker" maxlength="42"></label>
-<label>Artwork<span class="select-wrap"><select id="art" class="field"></select><i data-icon="chevron-down"></i></span></label>
-<label>Size<span class="select-wrap"><select id="format" class="field"><option value="">Template size</option><option>1080 × 1350</option><option>1080 × 1080</option><option>1080 × 1920</option><option>1200 × 630</option></select><i data-icon="chevron-down"></i></span></label>
-<small role="status" id="dimensions"></small><button id="save-cover" class="btn">Save cover PNG</button></div></div>
 <h3>More applications</h3><div id="more-covers" class="v-grid"></div></section>
 <section id="foundations"><h2>Foundations</h2><div class="tabs" id="tabs" role="group" aria-label="Foundation topics"></div><div id="foundation"></div></section>
 <section id="scales"><h2>Scales and accessibility</h2><div class="v-grid" id="sizes"></div>
@@ -181,7 +171,7 @@
 </div>
 </section>
 <section id="resources"><h2>Downloads and changes</h2><div class="v-tools"><a class="btn" href="Agenty-Design-System.md" download>AI Markdown</a><a class="btn secondary" download href="Agenty-UI.zip">Source kit</a><a class="btn secondary" download href="design-system.json">AI manifest</a></div>
-<h3 id="version"></h3><p>Midnight buttons with Deep Blue accents. Larger checklist targets, a glass date reel with smooth scrolling and pale cyan table accents. One field style for inputs, search, text areas and dropdowns. The text input includes focus, filled, error, read-only and disabled examples. Existing component links and token names remain available.</p>
+<h3 id="version"></h3><p>Static post references, Liquid Glass guidance and expanded agency examples. Midnight buttons with Deep Blue accents. Larger checklist targets, a glass date reel with smooth scrolling and pale cyan table accents. One field style for inputs, search, text areas and dropdowns. The text input includes focus, filled, error, read-only and disabled examples. Existing component links and token names remain available.</p>
 <h3>1.4.0</h3><p>Introduced Halo, Liquid Glass controls and the foundation lab.</p></section>
 </main>
 <footer class="wrap ag-foot" id="footer"></footer>

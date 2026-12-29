@@ -1,6 +1,6 @@
 # Agenty Design System
 
-Version 2.2.4 · 747 tokens · 35 components · 147 preview states · English and Arabic
+Version 2.2.5 · 747 tokens · 35 components · 147 preview states · English and Arabic
 
 Attach this file to a new chat for Agenty copy, proposals, campaigns or product design. Start with the [agency brief](#agency-brief) for business context. For visual work, continue to the [design reference](#quick-reference), component states, token catalog and inline SVG signature. The source kit includes fonts, artwork, audio and working code.
 
@@ -11,7 +11,7 @@ Attach this file to a new chat for Agenty copy, proposals, campaigns or product 
 - Start with the customer task. Use only these service names in headings: AI Agents, Business Automation, Systems Integration, AI Enablement. Keep service descriptions distinct from use cases.
 - Set English in IBM Plex Sans and Arabic in Almarai. Mirror layout and navigation for Arabic. Preserve the original logo without reversing its paths. Keep the icon on the left of the wordmark.
 - Use Midnight for a primary button on light surfaces, Ink on hover and white for the inverse button. Keep CTA labels free of arrows and chevrons. Preserve a visible focus state.
-- Keep inputs, reading areas and dense tables solid. Default to solid panels. Opt into a single frosted layer only over artwork. Provide opaque and reduced motion fallbacks.
+- When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque. Default to solid panels. Opt into a single frosted layer only over artwork. Provide opaque and reduced motion fallbacks.
 - Choose one visual family per composition. For signature artwork use the standalone ribbon folds, a crisp diamond print and stronger blue mesh. Do not blur Halo, use the full wordmark as texture or put text inside the exported background.
 - Respect the chosen agent identity across activity changes. Never present a simulated booking, payment, microphone or handoff as real.
 
@@ -79,7 +79,7 @@ For writing or strategy:
 
 For design or development:
 
-> Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Start with solid surfaces and preserve button widths while loading. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.
+> Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Use solid surfaces by default. When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque. Preserve button widths while loading. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.
 
 Replace each bracketed phrase. Include approved copy, assets and the destination for each action. For example, “Build an English and Arabic service page for hotel managers in Doha. Show how the receptionist handles a reservation. Use a booking preview and label it clearly.”
 
@@ -95,6 +95,8 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 | Icons and imagery | Lucide at 16px inline, 18px for fields and pagination and 20px for controls. Place interactive elements on a legible frosted or opaque surface. |
 
 ### Liquid glass
+
+When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque. Use the [Liquid Glass UI reference](https://liquidglass.onemorethink.dev/docs/installation) and the bundled adapter. For a new component use `AgentyUI.mount(root, "service-card", {surface:"glass"})`. For an existing component use `AgentyUI.setSurface(root, "glass")`. In standalone HTML without the kit, reproduce the Frosted finish using `surface.liquid-frost`, `surface.liquid-filter`, `surface.liquid-rim` and `surface.liquid-elevation` from the token catalog.
 
 Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and compact previews only. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Use white cards on Mist for everyday examples. Keep switches flat with no shadow, glaze or gradient. Reserve Signal for hero artwork and dedicated glass demonstrations. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
 
@@ -248,14 +250,14 @@ Keep the play button, elapsed time, total time and three speed choices in fixed 
 | Signal | Grainy waves for storytelling, social posts and product demos. |
 | Arc | Quiet gradients for proposals, education and case studies. |
 | Glass orbs | Show agent identity and activity in voice interfaces. |
-| Liquid Glass | Use on floating controls and short interactive panels. Keep reading surfaces solid. |
+| Liquid Glass | When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque. |
 | Paper and Horizon | Use restrained textures for presentations and long-form editorial work. |
 
 [Brand applications](https://aisubs2000-cyber.github.io/agenty-website/design-system/#applications) · [Arc and textures](https://aisubs2000-cyber.github.io/agenty-website/design-system/#arc) · [Signal backgrounds](https://aisubs2000-cyber.github.io/agenty-website/design-system/#backgrounds)
 
 [Midnight Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-midnight-arc.png) · [Ice Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-ice-arc.png) · [Cobalt Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-cobalt-arc.png) · [Blue Hour Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-blue-hour-arc.png) · [Silver Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-silver-arc.png) · [Daylight Paper](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-daylight-paper.png) · [Midnight Horizon](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-midnight-horizon.png) · [Signal Prism](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-prism.jpg) · [Signal](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal.jpg) · [Signal Amber](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-amber.jpg) · [Signal Coral](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-coral.jpg) · [Signal Rose](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-rose.jpg) · [Signal Sand](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-sand.jpg)
 
-### Templates and output
+### Visual references
 
 | Application | English | العربية | Artwork | Size |
 | --- | --- | --- | --- | --- |
@@ -273,7 +275,7 @@ Keep the play button, elapsed time, total time and three speed choices in fixed 
 | Email signature | Your name | اسمك | silver-arc | 1200 × 360 |
 | Business card | Your name | اسمك | blue-hour-arc | 1050 × 600 |
 
-Select a matching preset and edit the headline and caption. Use a single short idea, preserve symbol clearance and check the final crop. The editor exports RGB PNGs. For web and email use live text with working links. For print confirm trim, bleed and color conversion with the printer. Treat sample names and statistics as placeholders.
+These examples show artwork, headline placement and suggested dimensions. Use a single short idea, preserve symbol clearance and check the final crop. For web and email use live text with working links. For print confirm trim, bleed and color conversion with the printer. Treat sample names and statistics as placeholders.
 
 ### Pattern recipes
 
@@ -375,7 +377,7 @@ For a global update, edit `tokens.json` and `release.json` in the kit. Run `node
 
 ### Glass materials
 
-Choose the lightest surface that keeps the label readable. Use solid panels for long text and reduced transparency. Avoid stacking glass layers or lowering the opacity of the text itself.
+When asked to “use glass”, apply Agenty Liquid Glass. Start with one Frosted layer over artwork for floating controls or a compact preview. Keep text, inputs, switches, tables and reading panels opaque. Avoid stacking glass layers or lowering the opacity of the text itself.
 
 | Variant | Example or purpose | CSS tokens |
 | --- | --- | --- |

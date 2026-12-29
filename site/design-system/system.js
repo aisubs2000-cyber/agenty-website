@@ -80,6 +80,7 @@ function foundationLab(f,topic){
  }
  let gridWidth,slow=false,paused=false
  if(id==='materials'){
+  f.insertAdjacentHTML('beforeend','<p>Use <code>surface: "glass"</code> when mounting a component. The kit includes the <a class="btn secondary" href="https://liquidglass.onemorethink.dev/docs/installation" target="_blank" rel="noopener">Liquid Glass UI reference</a></p>')
   const tones=['-prism','','-rose','-amber','-sand','-coral']
   let tone=0
   action('Change artwork',()=>{tone=(tone+1)%tones.length;stage.style.backgroundImage='var(--ag-background-signal'+tones[tone]+')'})

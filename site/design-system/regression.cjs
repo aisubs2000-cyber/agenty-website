@@ -13,7 +13,7 @@ async function main(){
  page.on('response',r=>{if(r.status()>=400)errors.push(r.url().slice(0,90))})
  await page.goto(base,{waitUntil:'load'})
  const inspect=async name=>{
- const defects=await page.evaluate(()=>[...document.querySelectorAll('.sample,.sample .card,#applications,.v-editor,.v-tools,body')].filter(el=>el.scrollWidth>el.clientWidth+3).map(el=>[el.id||el.closest('.sample')?.id||el.className,el.scrollWidth-el.clientWidth]))
+ const defects=await page.evaluate(()=>[...document.querySelectorAll('.sample,.sample .card,#applications,.v-tools,body')].filter(el=>el.scrollWidth>el.clientWidth+3).map(el=>[el.id||el.closest('.sample')?.id||el.className,el.scrollWidth-el.clientWidth]))
  if(defects.length)console.log(name,defects)
  return defects.length
  }
@@ -26,7 +26,12 @@ async function main(){
   if(!fs.readFileSync(file).equals(b))errors.push('Visual difference '+key)
  }else fs.writeFileSync(file,b)
  }
- await page.waitForSelector('#save-cover:enabled')
+ async function verifyReferences(){
+  await page.waitForFunction(n=>document.querySelectorAll('#applications canvas[width="480"]').length===n,data.release.applications.length)
+  assert.equal(await page.locator('#applications :is(button,input,select,textarea)').count(),0)
+  assert.deepEqual(await page.locator('#applications strong').allTextContents(),data.release.applications.map(a=>a[0]))
+ }
+ await verifyReferences()
  assert.equal(await page.locator('.entry').count(),Object.keys(data.components).length)
  await page.evaluate(()=>document.fonts.ready)
  async function checkFields(view){
@@ -79,10 +84,6 @@ async function main(){
  assert.equal(await page.locator('#example-7').getAttribute('data-lens'),'off')
  await page.locator('#glass-mode').click()
  assert.equal(await page.locator('#example-3').getAttribute('data-lens'),'off')
- assert.equal(await page.locator('#art option[value="halo-signal"]').textContent(),'Halo Azure')
- await page.locator('#template').selectOption('9')
- await page.waitForSelector('#save-cover:enabled')
- await page.locator('#template').selectOption('0')
  await checkFields(page)
  const snippet=fs.readFileSync(path.join(__dirname,'exports/Agenty-Design-System.md'),'utf8').split('### Form controls for every generated')[1]
  const standalone=await browser.newPage({viewport:{width:375,height:812}})
@@ -153,27 +154,7 @@ async function main(){
  await shot('soft-hover','#example-1')
  await page.locator('#component-1 .preview-states button').first().click()
  await page.mouse.move(0,0)
- for(const language of ['en','ar']){
-  await page.selectOption('#language',language)
-  for(const [i,item] of data.release.applications.entries()){
-   await page.selectOption('#template',String(i))
-   await page.waitForSelector('#save-cover:enabled')
-   assert.deepEqual(await page.locator('#composition').evaluate(el=>[el.width,el.height]),item.slice(-2))
-  }
- }
- await page.selectOption('#template','0')
  let overflow=await inspect('desktop')
-
- await page.locator('#headline').fill('كيف يعمل الذكاء الاصطناعي؟')
- await page.waitForSelector('#save-cover:enabled')
- const [download]=await Promise.all([page.waitForEvent('download',{timeout:15000}),page.locator('#save-cover').click()])
- const png=fs.readFileSync(await download.path())
- assert.equal(png.readUInt32BE(16),1080);assert.equal(png.readUInt32BE(20),1350)
- await page.evaluate(()=>document.activeElement.blur())
- await page.mouse.move(0,0)
- await page.locator('#editor').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
- await page.waitForTimeout(350)
- await shot('arabic-editor','#editor')
  for(const id of ['rtl','phone','night','still'])await page.locator('#'+id).click()
  await page.waitForSelector('#example-29[dir=rtl]')
  assert.match(await page.locator('#example-29').innerText(),/جاهز/)
@@ -294,9 +275,7 @@ async function main(){
  assert.equal(arrows,0)
  await page.goto(new URL('exports/Agenty-Design-System.html#halo',base).href)
  await page.frameLocator('#halo-preview').getByRole('button',{name:'Azure',exact:true}).click()
- await page.locator('#template').selectOption('6')
- await page.waitForSelector('#save-cover:enabled')
- console.log('Offline artwork',await page.locator('#dimensions').innerText())
+ await verifyReferences()
  assert.deepEqual([...new Set(errors)].slice(0,8),[])
  assert.equal(overflow,0)
  }finally{await browser.close()}
