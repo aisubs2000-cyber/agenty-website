@@ -104,7 +104,10 @@
     "600": "600px",
     "660": "660px",
     "740": "740px",
-    "760": "760px"
+    "760": "760px",
+    "control-36": "36px",
+    "control-44": "44px",
+    "control-52": "52px"
   },
   "space": {
     "1": "1px",
@@ -155,7 +158,9 @@
   },
   "radius": {
     "4": "4px",
+    "8": "8px",
     "9": "9px",
+    "12": "12px",
     "13": "13px",
     "15": "15px",
     "16": "16px",
@@ -295,7 +300,11 @@
     "inline": "16px",
     "default": "18px",
     "control": "20px",
-    "feature": "26px"
+    "feature": "26px",
+    "scale-16": "16px",
+    "scale-20": "20px",
+    "scale-24": "24px",
+    "scale-32": "32px"
   },
   "motion": {
     "duration": "160ms",
@@ -314,7 +323,8 @@
     "agent-listening": "920ms",
     "agent-thinking": "1800ms",
     "agent-speaking": "530ms",
-    "agent-processing": "1200ms"
+    "agent-processing": "1200ms",
+    "feedback": "240ms"
   },
   "shadow": {
     "button": "0 2px 3px #01043209",
@@ -356,7 +366,72 @@
     "signal-amber": "url(\"assets/signal-amber.jpg\")",
     "signal-coral": "url(\"assets/signal-coral.jpg\")",
     "signal-rose": "url(\"assets/signal-rose.jpg\")",
-    "signal-sand": "url(\"assets/signal-sand.jpg\")"
+    "signal-sand": "url(\"assets/signal-sand.jpg\")",
+    "signal-default": "url(\"assets/signal.jpg\")",
+    "arc-default": "url(\"assets/backgrounds/agenty-midnight-arc.png\")",
+    "paper-default": "url(\"assets/backgrounds/agenty-daylight-paper.png\")",
+    "horizon-default": "url(\"assets/backgrounds/agenty-midnight-horizon.png\")",
+    "arc": {
+      "midnight": "url(\"assets/backgrounds/agenty-midnight-arc.png\")",
+      "ice": "url(\"assets/backgrounds/agenty-ice-arc.png\")",
+      "cobalt": "url(\"assets/backgrounds/agenty-cobalt-arc.png\")",
+      "blue-hour": "url(\"assets/backgrounds/agenty-blue-hour-arc.png\")",
+      "silver": "url(\"assets/backgrounds/agenty-silver-arc.png\")"
+    },
+    "waves": {
+      "signal": "url(\"assets/signal.jpg\")",
+      "amber": "url(\"assets/signal-amber.jpg\")",
+      "coral": "url(\"assets/signal-coral.jpg\")",
+      "prism": "url(\"assets/signal-prism.jpg\")",
+      "rose": "url(\"assets/signal-rose.jpg\")",
+      "sand": "url(\"assets/signal-sand.jpg\")"
+    },
+    "halo": {
+      "midnight": {
+        "ground": "#010432",
+        "shadow": "#001962",
+        "body": "#147be2",
+        "highlight": "#b2e8ff"
+      },
+      "ice": {
+        "ground": "#f5faff",
+        "shadow": "#c6eaff",
+        "body": "#4cb8e5",
+        "highlight": "#001962"
+      },
+      "prism": {
+        "ground": "#040632",
+        "shadow": "#3234ba",
+        "body": "#6895ff",
+        "highlight": "#ffbd68"
+      },
+      "sand": {
+        "ground": "#fffaf3",
+        "shadow": "#ffebc8",
+        "body": "#cf9773",
+        "highlight": "#391134"
+      },
+      "rose": {
+        "ground": "#240e30",
+        "shadow": "#772456",
+        "body": "#ed548e",
+        "highlight": "#ffd0cf"
+      },
+      "signal": {
+        "ground": "#001962",
+        "shadow": "#045bd6",
+        "body": "#4cb8e5",
+        "highlight": "#efffff"
+      },
+      "mesh-820-light": "#93d7ff",
+      "mesh-820-dark": "#124bff",
+      "mesh-800-light": "#a8edff",
+      "mesh-800-dark": "#0875dc",
+      "mesh-1270-light": "#ffffff",
+      "mesh-1270-dark": "#84e4ff",
+      "mesh-1570-light": "#699bff",
+      "mesh-1570-dark": "#183ceb"
+    }
   },
   "orb": {
     "signal": {
@@ -781,6 +856,21 @@
     },
     "dropdown-menu": {
       "row": "44px"
+    },
+    "agent-status": {
+      "size": "48px"
+    },
+    "text-area": {
+      "size": "110px"
+    },
+    "radio-group": {
+      "size": "20px"
+    },
+    "progress": {
+      "size": "8px"
+    },
+    "empty-state": {
+      "size": "32px"
     }
   }
 }

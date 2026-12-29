@@ -9,7 +9,7 @@
     const resolved=value(path)
     return {key,type,alias,css,resolved,index:[key,type,css,alias,resolved].join(' ').toLowerCase()}
   })
-  const titles={semantic:'Semantic roles',color:'Colors',font:'Font families',type:'Type scale','font-size':'Font sizes',weight:'Font weights',tracking:'Letter spacing',leading:'Line height',space:'Spacing',size:'Sizes',radius:'Radii',shadow:'Shadows',border:'Borders',icon:'Icons',motion:'Motion',layout:'Layout',breakpoint:'Breakpoints',container:'Container queries',logo:'Logos',gradient:'Gradients',background:'Backgrounds',orb:'Orb palettes',surface:'Card surfaces',field:'Form fields',table:'Tables',deck:'Card groups',component:'All components'}
+  const titles={semantic:'Semantic roles',color:'Colors',font:'Font families',type:'Type scale','font-size':'Font sizes',weight:'Font weights',tracking:'Letter spacing',leading:'Line height',space:'Spacing',size:'Sizes',radius:'Radii',shadow:'Shadows',border:'Borders',icon:'Icons',motion:'Motion',layout:'Layout',breakpoint:'Breakpoints',container:'Container queries',logo:'Logos',gradient:'Gradients',background:'Artwork and backgrounds',orb:'Orb palettes',surface:'Card surfaces',field:'Form fields',table:'Tables',deck:'Card groups',component:'All components'}
   function options(label,entries){
     const group=document.createElement('optgroup')
     group.label=label

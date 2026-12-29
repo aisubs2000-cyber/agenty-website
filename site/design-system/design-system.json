@@ -1,12 +1,257 @@
 {
+  "release": {
+    "version": "2.0.0",
+    "services": [
+      "AI Agents",
+      "Business Automation",
+      "Systems Integration",
+      "AI Enablement"
+    ],
+    "families": [
+      [
+        "Halo",
+        "Signature artwork for launches, campaigns and covers. Keep the printed diamonds sharp, with the blue mesh on."
+      ],
+      [
+        "Signal",
+        "Grainy waves for storytelling, social posts and product demos."
+      ],
+      [
+        "Arc",
+        "Quiet gradients for proposals, education and case studies."
+      ],
+      [
+        "Glass orbs",
+        "Show agent identity and activity in voice interfaces."
+      ],
+      [
+        "Liquid Glass",
+        "Use on floating controls and short interactive panels. Keep reading surfaces solid."
+      ],
+      [
+        "Paper and Horizon",
+        "Use restrained textures for presentations and long-form editorial work."
+      ]
+    ],
+    "groups": {
+      "Actions": [
+        1,
+        22,
+        25,
+        27
+      ],
+      "Navigation": [
+        12,
+        19,
+        21,
+        28
+      ],
+      "Inputs": [
+        2,
+        6,
+        7,
+        8,
+        10,
+        11,
+        23,
+        24,
+        30,
+        31
+      ],
+      "Cards": [
+        3,
+        17,
+        18
+      ],
+      "Data display": [
+        4,
+        15,
+        16
+      ],
+      "Feedback": [
+        14,
+        26,
+        32,
+        33
+      ],
+      "Voice and AI": [
+        0,
+        5,
+        9,
+        20,
+        29
+      ],
+      "Overlays": [
+        13
+      ]
+    },
+    "applications": [
+      [
+        "Product demo",
+        "Show the workflow",
+        "اعرض سير العمل",
+        "عرض المنتج",
+        "signal",
+        "Introduce one customer outcome.",
+        1080,
+        1350
+      ],
+      [
+        "Carousel",
+        "One idea per slide",
+        "فكرة واحدة لكل شريحة",
+        "منشور متسلسل",
+        "signal-rose",
+        "Sequence a problem, explanation and next step.",
+        1080,
+        1350
+      ],
+      [
+        "Prompt card",
+        "A prompt to try",
+        "جرّب هذا الطلب",
+        "طلب للتجربة",
+        "signal-sand",
+        "Give a reusable prompt and a sample input.",
+        1080,
+        1350
+      ],
+      [
+        "Business solution",
+        "From inquiry to booking",
+        "من الاستفسار إلى الحجز",
+        "حلول الأعمال",
+        "signal-prism",
+        "Show how a specific request gets resolved.",
+        1080,
+        1350
+      ],
+      [
+        "Case study",
+        "Results in focus",
+        "النتائج بالأرقام",
+        "دراسة حالة",
+        "midnight-arc",
+        "Pair a verified result with its source.",
+        1080,
+        1350
+      ],
+      [
+        "Educational post",
+        "How it works",
+        "كيف يعمل؟",
+        "محتوى تعليمي",
+        "ice-arc",
+        "Explain a process in a few steps.",
+        1080,
+        1350
+      ],
+      [
+        "Product announcement",
+        "Meet your AI receptionist",
+        "تعرّف على موظف الاستقبال الذكي",
+        "إطلاق منتج",
+        "halo-midnight",
+        "Lead with the new capability.",
+        1080,
+        1080
+      ],
+      [
+        "Presentation",
+        "AI for your team",
+        "الذكاء الاصطناعي لفريقك",
+        "عرض تقديمي",
+        "midnight-horizon",
+        "Use one title per opening slide.",
+        1920,
+        1080
+      ],
+      [
+        "Proposal",
+        "Project proposal",
+        "مقترح المشروع",
+        "مقترح",
+        "daylight-paper",
+        "Keep the client name and scope legible.",
+        1240,
+        1754
+      ],
+      [
+        "Website hero",
+        "One direction.",
+        "اتجاه واحد",
+        "حلول أجينتي",
+        "halo-signal",
+        "Use the artwork alone behind live HTML text.",
+        1920,
+        960
+      ],
+      [
+        "Event stage",
+        "Intelligence in motion",
+        "ذكاء يتطوّر",
+        "فعالية",
+        "halo-prism",
+        "Keep the title visible from the back row.",
+        2560,
+        1080
+      ],
+      [
+        "Email signature",
+        "Your name",
+        "اسمك",
+        "المسمى الوظيفي",
+        "silver-arc",
+        "Use as a visual reference. Keep actual contact links as live text.",
+        1200,
+        360
+      ],
+      [
+        "Business card",
+        "Your name",
+        "اسمك",
+        "المسمى الوظيفي",
+        "blue-hour-arc",
+        "Confirm bleed and print specifications before production.",
+        1050,
+        600
+      ]
+    ],
+    "patterns": [
+      [
+        "Marketing pages",
+        "Lead with one outcome, show a working example, then offer one next step.",
+        "Service card",
+        3
+      ],
+      [
+        "AI experiences",
+        "Keep identity stable. Pair each activity with a text label, then offer a human handoff.",
+        "Agent status",
+        29
+      ],
+      [
+        "Forms and booking",
+        "Choose a time, validate the contact details and confirm only after a successful response.",
+        "Date reel",
+        24
+      ],
+      [
+        "Dashboards",
+        "Lead with a searchable table. Include loading, empty, recovery and success states.",
+        "Data table",
+        16
+      ]
+    ]
+  },
   "name": "Agenty Design System",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "format": "agenty-css-v1",
   "usage": [
     "Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.",
     "Use a component token for a local change, a semantic role for a shared intent and a primitive for a scale.",
     "Read tokens[path].resolved for inspection. Use var(tokens[path].css) in styles. Braces in value reference other paths.",
-    "Load brand-tokens.css, system.css, interactions.css, glass.js, interactions.js and components.js in order. Mount into an empty element named root.",
+    "Load brand-tokens.css, system.css, interactions.css, glass.js, interactions.js, foundations.js and components.js in order. Mount into an empty element named root.",
     "States are interactive showcase presets. Open preview and select the named state in the toolbar.",
     "Use IBM Plex Sans exclusively for English and Almarai exclusively for Arabic brand typography. Use language and direction metadata, shared typography tokens and computed DOM styles for Three.js text. Preserve oversized immersive sizing. Keep the Agenty ribbon on the left.",
     "Use the inverse button on dark artwork. Keep its hover, focus and pressed states consistent with primary actions.",
@@ -335,7 +580,7 @@
     {
       "id": "intelligence",
       "tab": "AI states",
-      "title": "AI intelligence states",
+      "title": "Agent activity states",
       "signals": [
         {
           "tone": "signal",
@@ -386,7 +631,7 @@
           "amplitude": 0
         }
       ],
-      "use": "Match the label and orb to the real agent state. Announce changes politely. Only show microphone activity with permission and use actual audio levels in production.",
+      "use": "Use these tones for unassigned agents. Preserve a selected agent’s orb and change the activity label and icon. Announce changes politely. Only show microphone activity with permission and use actual audio levels in production.",
       "avoid": "Avoid implying that an agent is listening, a task succeeded or a person joined before it happens. These previews simulate activity.",
       "options": [
         [
@@ -1241,6 +1486,118 @@
       ],
       "tokens": [
         "component.dropdown-menu.row"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "agent-status": {
+      "name": "Agent status",
+      "usage": "Keep the chosen agent visible as its activity changes. Use real events in production.",
+      "spec": "Eight activity states · fixed identity",
+      "index": 29,
+      "preview": "#component-29",
+      "selector": "[data-component=\"agent-status\"]",
+      "stateSelector": "#component-29 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'agent-status')",
+      "states": [
+        "Idle",
+        "Listening",
+        "Thinking",
+        "Speaking",
+        "Processing",
+        "Success",
+        "Handoff",
+        "Error"
+      ],
+      "tokens": [
+        "component.agent-status.size"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "text-area": {
+      "name": "Text area",
+      "usage": "Collect a short request. Show the character limit before submission.",
+      "spec": "Multiline · 240 characters",
+      "index": 30,
+      "preview": "#component-30",
+      "selector": "[data-component=\"text-area\"]",
+      "stateSelector": "#component-30 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'text-area')",
+      "states": [
+        "Empty",
+        "Filled",
+        "Focus",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.text-area.size"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "radio-group": {
+      "name": "Radio group",
+      "usage": "Choose one contact channel. Use arrow keys to move between options.",
+      "spec": "Native single selection",
+      "index": 31,
+      "preview": "#component-31",
+      "selector": "[data-component=\"radio-group\"]",
+      "stateSelector": "#component-31 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'radio-group')",
+      "states": [
+        "Phone",
+        "WhatsApp",
+        "Web",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.radio-group.size"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "progress": {
+      "name": "Progress",
+      "usage": "Show progress when the amount of work is known.",
+      "spec": "Determinate · native progress",
+      "index": 32,
+      "preview": "#component-32",
+      "selector": "[data-component=\"progress\"]",
+      "stateSelector": "#component-32 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'progress')",
+      "states": [
+        "Start",
+        "Half",
+        "Complete"
+      ],
+      "tokens": [
+        "component.progress.size"
+      ],
+      "sharedGroups": [
+        "surface"
+      ]
+    },
+    "empty-state": {
+      "name": "Empty state",
+      "usage": "Explain what is missing and give one next step.",
+      "spec": "Empty, filtered and recovery views",
+      "index": 33,
+      "preview": "#component-33",
+      "selector": "[data-component=\"empty-state\"]",
+      "stateSelector": "#component-33 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'empty-state')",
+      "states": [
+        "Empty",
+        "Filtered",
+        "Error"
+      ],
+      "tokens": [
+        "component.empty-state.size"
       ],
       "sharedGroups": [
         "surface"
@@ -5885,6 +6242,440 @@
       "layer": "foundation",
       "css": "--ag-motion-agent-processing",
       "resolved": "1200ms"
+    },
+    "radius.8": {
+      "type": "dimension",
+      "value": "8px",
+      "layer": "foundation",
+      "css": "--ag-radius-8",
+      "resolved": "8px"
+    },
+    "radius.12": {
+      "type": "dimension",
+      "value": "12px",
+      "layer": "foundation",
+      "css": "--ag-radius-12",
+      "resolved": "12px"
+    },
+    "icon.scale-16": {
+      "type": "dimension",
+      "value": "16px",
+      "layer": "foundation",
+      "css": "--ag-icon-scale-16",
+      "resolved": "16px"
+    },
+    "icon.scale-20": {
+      "type": "dimension",
+      "value": "20px",
+      "layer": "foundation",
+      "css": "--ag-icon-scale-20",
+      "resolved": "20px"
+    },
+    "icon.scale-24": {
+      "type": "dimension",
+      "value": "24px",
+      "layer": "foundation",
+      "css": "--ag-icon-scale-24",
+      "resolved": "24px"
+    },
+    "icon.scale-32": {
+      "type": "dimension",
+      "value": "32px",
+      "layer": "foundation",
+      "css": "--ag-icon-scale-32",
+      "resolved": "32px"
+    },
+    "size.control-36": {
+      "type": "dimension",
+      "value": "36px",
+      "layer": "foundation",
+      "css": "--ag-size-control-36",
+      "resolved": "36px"
+    },
+    "size.control-44": {
+      "type": "dimension",
+      "value": "44px",
+      "layer": "foundation",
+      "css": "--ag-size-control-44",
+      "resolved": "44px"
+    },
+    "size.control-52": {
+      "type": "dimension",
+      "value": "52px",
+      "layer": "foundation",
+      "css": "--ag-size-control-52",
+      "resolved": "52px"
+    },
+    "motion.feedback": {
+      "type": "duration",
+      "value": "240ms",
+      "layer": "foundation",
+      "css": "--ag-motion-feedback",
+      "resolved": "240ms"
+    },
+    "component.agent-status.size": {
+      "type": "dimension",
+      "value": "48px",
+      "layer": "component",
+      "css": "--ag-component-agent-status-size",
+      "resolved": "48px"
+    },
+    "component.text-area.size": {
+      "type": "dimension",
+      "value": "110px",
+      "layer": "component",
+      "css": "--ag-component-text-area-size",
+      "resolved": "110px"
+    },
+    "component.radio-group.size": {
+      "type": "dimension",
+      "value": "20px",
+      "layer": "component",
+      "css": "--ag-component-radio-group-size",
+      "resolved": "20px"
+    },
+    "component.progress.size": {
+      "type": "dimension",
+      "value": "8px",
+      "layer": "component",
+      "css": "--ag-component-progress-size",
+      "resolved": "8px"
+    },
+    "component.empty-state.size": {
+      "type": "dimension",
+      "value": "32px",
+      "layer": "component",
+      "css": "--ag-component-empty-state-size",
+      "resolved": "32px"
+    },
+    "background.signal-default": {
+      "type": "asset",
+      "value": "{background.signal}",
+      "layer": "foundation",
+      "css": "--ag-background-signal-default",
+      "resolved": "url(\"assets/signal.jpg\")"
+    },
+    "background.arc-default": {
+      "type": "asset",
+      "value": "{background.midnight-arc}",
+      "layer": "foundation",
+      "css": "--ag-background-arc-default",
+      "resolved": "url(\"assets/backgrounds/agenty-midnight-arc.png\")"
+    },
+    "background.paper-default": {
+      "type": "asset",
+      "value": "{background.daylight-paper}",
+      "layer": "foundation",
+      "css": "--ag-background-paper-default",
+      "resolved": "url(\"assets/backgrounds/agenty-daylight-paper.png\")"
+    },
+    "background.horizon-default": {
+      "type": "asset",
+      "value": "{background.midnight-horizon}",
+      "layer": "foundation",
+      "css": "--ag-background-horizon-default",
+      "resolved": "url(\"assets/backgrounds/agenty-midnight-horizon.png\")"
+    },
+    "background.arc.midnight": {
+      "type": "asset",
+      "value": "{background.midnight-arc}",
+      "layer": "foundation",
+      "css": "--ag-background-arc-midnight",
+      "resolved": "url(\"assets/backgrounds/agenty-midnight-arc.png\")"
+    },
+    "background.arc.ice": {
+      "type": "asset",
+      "value": "{background.ice-arc}",
+      "layer": "foundation",
+      "css": "--ag-background-arc-ice",
+      "resolved": "url(\"assets/backgrounds/agenty-ice-arc.png\")"
+    },
+    "background.arc.cobalt": {
+      "type": "asset",
+      "value": "{background.cobalt-arc}",
+      "layer": "foundation",
+      "css": "--ag-background-arc-cobalt",
+      "resolved": "url(\"assets/backgrounds/agenty-cobalt-arc.png\")"
+    },
+    "background.arc.blue-hour": {
+      "type": "asset",
+      "value": "{background.blue-hour-arc}",
+      "layer": "foundation",
+      "css": "--ag-background-arc-blue-hour",
+      "resolved": "url(\"assets/backgrounds/agenty-blue-hour-arc.png\")"
+    },
+    "background.arc.silver": {
+      "type": "asset",
+      "value": "{background.silver-arc}",
+      "layer": "foundation",
+      "css": "--ag-background-arc-silver",
+      "resolved": "url(\"assets/backgrounds/agenty-silver-arc.png\")"
+    },
+    "background.waves.signal": {
+      "type": "asset",
+      "value": "{background.signal}",
+      "layer": "foundation",
+      "css": "--ag-background-waves-signal",
+      "resolved": "url(\"assets/signal.jpg\")"
+    },
+    "background.waves.amber": {
+      "type": "asset",
+      "value": "{background.signal-amber}",
+      "layer": "foundation",
+      "css": "--ag-background-waves-amber",
+      "resolved": "url(\"assets/signal-amber.jpg\")"
+    },
+    "background.waves.coral": {
+      "type": "asset",
+      "value": "{background.signal-coral}",
+      "layer": "foundation",
+      "css": "--ag-background-waves-coral",
+      "resolved": "url(\"assets/signal-coral.jpg\")"
+    },
+    "background.waves.prism": {
+      "type": "asset",
+      "value": "{background.signal-prism}",
+      "layer": "foundation",
+      "css": "--ag-background-waves-prism",
+      "resolved": "url(\"assets/signal-prism.jpg\")"
+    },
+    "background.waves.rose": {
+      "type": "asset",
+      "value": "{background.signal-rose}",
+      "layer": "foundation",
+      "css": "--ag-background-waves-rose",
+      "resolved": "url(\"assets/signal-rose.jpg\")"
+    },
+    "background.waves.sand": {
+      "type": "asset",
+      "value": "{background.signal-sand}",
+      "layer": "foundation",
+      "css": "--ag-background-waves-sand",
+      "resolved": "url(\"assets/signal-sand.jpg\")"
+    },
+    "background.halo.midnight.ground": {
+      "type": "color",
+      "value": "#010432",
+      "layer": "foundation",
+      "css": "--ag-background-halo-midnight-ground",
+      "resolved": "#010432"
+    },
+    "background.halo.midnight.shadow": {
+      "type": "color",
+      "value": "#001962",
+      "layer": "foundation",
+      "css": "--ag-background-halo-midnight-shadow",
+      "resolved": "#001962"
+    },
+    "background.halo.midnight.body": {
+      "type": "color",
+      "value": "#147be2",
+      "layer": "foundation",
+      "css": "--ag-background-halo-midnight-body",
+      "resolved": "#147be2"
+    },
+    "background.halo.midnight.highlight": {
+      "type": "color",
+      "value": "#b2e8ff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-midnight-highlight",
+      "resolved": "#b2e8ff"
+    },
+    "background.halo.ice.ground": {
+      "type": "color",
+      "value": "#f5faff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-ice-ground",
+      "resolved": "#f5faff"
+    },
+    "background.halo.ice.shadow": {
+      "type": "color",
+      "value": "#c6eaff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-ice-shadow",
+      "resolved": "#c6eaff"
+    },
+    "background.halo.ice.body": {
+      "type": "color",
+      "value": "#4cb8e5",
+      "layer": "foundation",
+      "css": "--ag-background-halo-ice-body",
+      "resolved": "#4cb8e5"
+    },
+    "background.halo.ice.highlight": {
+      "type": "color",
+      "value": "#001962",
+      "layer": "foundation",
+      "css": "--ag-background-halo-ice-highlight",
+      "resolved": "#001962"
+    },
+    "background.halo.prism.ground": {
+      "type": "color",
+      "value": "#040632",
+      "layer": "foundation",
+      "css": "--ag-background-halo-prism-ground",
+      "resolved": "#040632"
+    },
+    "background.halo.prism.shadow": {
+      "type": "color",
+      "value": "#3234ba",
+      "layer": "foundation",
+      "css": "--ag-background-halo-prism-shadow",
+      "resolved": "#3234ba"
+    },
+    "background.halo.prism.body": {
+      "type": "color",
+      "value": "#6895ff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-prism-body",
+      "resolved": "#6895ff"
+    },
+    "background.halo.prism.highlight": {
+      "type": "color",
+      "value": "#ffbd68",
+      "layer": "foundation",
+      "css": "--ag-background-halo-prism-highlight",
+      "resolved": "#ffbd68"
+    },
+    "background.halo.sand.ground": {
+      "type": "color",
+      "value": "#fffaf3",
+      "layer": "foundation",
+      "css": "--ag-background-halo-sand-ground",
+      "resolved": "#fffaf3"
+    },
+    "background.halo.sand.shadow": {
+      "type": "color",
+      "value": "#ffebc8",
+      "layer": "foundation",
+      "css": "--ag-background-halo-sand-shadow",
+      "resolved": "#ffebc8"
+    },
+    "background.halo.sand.body": {
+      "type": "color",
+      "value": "#cf9773",
+      "layer": "foundation",
+      "css": "--ag-background-halo-sand-body",
+      "resolved": "#cf9773"
+    },
+    "background.halo.sand.highlight": {
+      "type": "color",
+      "value": "#391134",
+      "layer": "foundation",
+      "css": "--ag-background-halo-sand-highlight",
+      "resolved": "#391134"
+    },
+    "background.halo.rose.ground": {
+      "type": "color",
+      "value": "#240e30",
+      "layer": "foundation",
+      "css": "--ag-background-halo-rose-ground",
+      "resolved": "#240e30"
+    },
+    "background.halo.rose.shadow": {
+      "type": "color",
+      "value": "#772456",
+      "layer": "foundation",
+      "css": "--ag-background-halo-rose-shadow",
+      "resolved": "#772456"
+    },
+    "background.halo.rose.body": {
+      "type": "color",
+      "value": "#ed548e",
+      "layer": "foundation",
+      "css": "--ag-background-halo-rose-body",
+      "resolved": "#ed548e"
+    },
+    "background.halo.rose.highlight": {
+      "type": "color",
+      "value": "#ffd0cf",
+      "layer": "foundation",
+      "css": "--ag-background-halo-rose-highlight",
+      "resolved": "#ffd0cf"
+    },
+    "background.halo.signal.ground": {
+      "type": "color",
+      "value": "#001962",
+      "layer": "foundation",
+      "css": "--ag-background-halo-signal-ground",
+      "resolved": "#001962"
+    },
+    "background.halo.signal.shadow": {
+      "type": "color",
+      "value": "#045bd6",
+      "layer": "foundation",
+      "css": "--ag-background-halo-signal-shadow",
+      "resolved": "#045bd6"
+    },
+    "background.halo.signal.body": {
+      "type": "color",
+      "value": "#4cb8e5",
+      "layer": "foundation",
+      "css": "--ag-background-halo-signal-body",
+      "resolved": "#4cb8e5"
+    },
+    "background.halo.signal.highlight": {
+      "type": "color",
+      "value": "#efffff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-signal-highlight",
+      "resolved": "#efffff"
+    },
+    "background.halo.mesh-820-light": {
+      "type": "color",
+      "value": "#93d7ff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-mesh-820-light",
+      "resolved": "#93d7ff"
+    },
+    "background.halo.mesh-820-dark": {
+      "type": "color",
+      "value": "#124bff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-mesh-820-dark",
+      "resolved": "#124bff"
+    },
+    "background.halo.mesh-800-light": {
+      "type": "color",
+      "value": "#a8edff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-mesh-800-light",
+      "resolved": "#a8edff"
+    },
+    "background.halo.mesh-800-dark": {
+      "type": "color",
+      "value": "#0875dc",
+      "layer": "foundation",
+      "css": "--ag-background-halo-mesh-800-dark",
+      "resolved": "#0875dc"
+    },
+    "background.halo.mesh-1270-light": {
+      "type": "color",
+      "value": "#ffffff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-mesh-1270-light",
+      "resolved": "#ffffff"
+    },
+    "background.halo.mesh-1270-dark": {
+      "type": "color",
+      "value": "#84e4ff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-mesh-1270-dark",
+      "resolved": "#84e4ff"
+    },
+    "background.halo.mesh-1570-light": {
+      "type": "color",
+      "value": "#699bff",
+      "layer": "foundation",
+      "css": "--ag-background-halo-mesh-1570-light",
+      "resolved": "#699bff"
+    },
+    "background.halo.mesh-1570-dark": {
+      "type": "color",
+      "value": "#183ceb",
+      "layer": "foundation",
+      "css": "--ag-background-halo-mesh-1570-dark",
+      "resolved": "#183ceb"
     }
   }
 }

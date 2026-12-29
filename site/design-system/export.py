@@ -76,7 +76,7 @@ def markdown():
     palette=table(['Swatch','Hex','Use'],[
         [title(key.split('.')[1]),code(v(key)),note] for key,note in zip(data['brand']['palette'],[
             'Headlines, body text and the filled primary button',
-            'Primary interaction color, hover and selection',
+            'Hover and selection',
             'Waveform accents and highlights with Midnight text',
             'Light highlights with Midnight foreground',
             'Main canvas, cards and text on dark actions',
@@ -96,6 +96,12 @@ def markdown():
                 row[1]+=' '+signal['tone'].title()+' orb · '+signal['glyph']+' · '+('wave amplitude '+str(signal['amplitude'])+' px' if signal['amplitude'] else 'still')
         brief.extend(['### '+topic['title'],topic['use']+' '+topic['avoid'],table(['Variant','Example or purpose','CSS tokens'],rows)])
     foundation_guide='\n\n'.join(brief)
+    release=data['release']
+    families=table(['Family','Choose it for'],release['families'])
+    applications=table(['Application','English','العربية','Artwork','Size'],[
+        [name,en,ar,tone,f'{w} × {h}'] for name,en,ar,sub,tone,purpose,w,h in release['applications']])
+    recipes=table(['Page','Composition','Component'],[[name,body,f'[{cta}]({live}#component-{index})'] for name,body,cta,index in release['patterns']])
+    artwork=[f'[{title(key.split(".")[1])}]({live}{v(key)[5:-2]})' for key in tokens if key.startswith('background.') and key.count('.')==1 and not key.endswith('-default')]
     guide=f"""# Agenty Design System
 
 Version {data['version']} · {len(tokens)} tokens · {len(components)} components · {states} preview states · English and Arabic
@@ -103,6 +109,19 @@ Version {data['version']} · {len(tokens)} tokens · {len(components)} component
 Attach this file to a new chat for Agenty copy, proposals, campaigns or product design. Start with the [agency brief](#agency-brief) for business context. For visual work, continue to the [design reference](#quick-reference), component states, token catalog and inline SVG signature. The source kit includes fonts, artwork, audio and working code.
 
 [Live showcase]({live}) · [Design tokens]({live}#tokens) · [Source kit]({live}{kit_name}) · [JSON manifest]({live}design-system.json)
+
+## Required brand rules
+
+- Start with the customer task. Use only these service names in headings: {', '.join(release['services'])}. Keep service descriptions distinct from use cases.
+- Set English in IBM Plex Sans and Arabic in Almarai. Mirror layout and navigation for Arabic. Preserve the original logo without reversing its paths. Keep the icon on the left of the wordmark.
+- Use Midnight for a primary button on light surfaces, Deep Blue on hover and white for the inverse button. Keep CTA labels free of arrows and chevrons. Preserve a visible focus state.
+- Keep inputs, reading areas and dense tables solid. Use a single frosted layer for short controls. Provide opaque and reduced motion fallbacks.
+- Choose one visual family per composition. For signature artwork use the standalone ribbon folds, a crisp diamond print and stronger blue mesh. Do not blur Halo, use the full wordmark as texture or put text inside the exported background.
+- Respect the chosen agent identity across activity changes. Never present a simulated booking, payment, microphone or handoff as real.
+
+### Choices and migration
+
+Select the artwork, language, format and interaction states that serve the brief. When these are unspecified, choose Midnight Halo for brand-led covers, Signal for demos and Arc for reports. Keep the original file paths and IDs for compatibility. Replace older “AI Systems Integration” and “AI Deployment & Management” headings with Systems Integration and AI Enablement where the brief describes the core services. Discuss ongoing deployment and support separately. Prefer `semantic.action` for a default CTA. `semantic.primary` remains available for interaction color. Prefer stable component IDs over numeric indices.
 
 ## Agency brief
 
@@ -120,10 +139,10 @@ Agenty helps agencies and businesses put AI to work in operations, finance, sale
 
 | Service | What we do | What the client controls |
 | --- | --- | --- |
-| [AI agents]({home}#ai-agents) · وكلاء الذكاء الاصطناعي | Build a specialist for a defined role. A purchasing agent can compare supplier offers and pass the relevant details to a reviewer. | Knowledge sources, tools, permissions and decisions that need review. |
-| [Business automation]({home}#automation) · أتمتة الأعمال | Match invoices to purchase orders, follow up on quotes and flag missing documents. | Approval rules and who reviews exceptions. |
-| [Systems integration]({home}#integration) · ربط الأنظمة | Connect sales, project and finance systems so teams enter information once. | Which record to trust, who can edit it and who gets notified when records disagree. |
-| [AI enablement]({home}#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | Train staff on their own requests, review responses together and turn useful examples into reusable templates. | Each team’s languages, access and review process. |
+| [AI Agents]({home}#ai-agents) · وكلاء الذكاء الاصطناعي | Build a specialist for a defined role. A purchasing agent can compare supplier offers and pass the relevant details to a reviewer. | Knowledge sources, tools, permissions and decisions that need review. |
+| [Business Automation]({home}#automation) · أتمتة الأعمال | Match invoices to purchase orders, follow up on quotes and flag missing documents. | Approval rules and who reviews exceptions. |
+| [Systems Integration]({home}#integration) · ربط الأنظمة | Connect sales, project and finance systems so teams enter information once. | Which record to trust, who can edit it and who gets notified when records disagree. |
+| [AI Enablement]({home}#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | Train staff on their own requests, review responses together and turn useful examples into reusable templates. | Each team’s languages, access and review process. |
 
 ### Seven use cases
 
@@ -174,7 +193,7 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 
 ### Liquid glass
 
-Use the Liquid Glass UI engine bundled in `glass.js` for the outer component surface. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Show Signal artwork behind the material in examples. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
+Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and compact previews only. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Show Signal artwork behind the material in examples. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
 
 ## Working from this attachment
 
@@ -201,7 +220,7 @@ Agenty is based in Doha, Qatar. It connects AI agents to the tools businesses us
 | English | Keep taking bookings when your team is busy. | Book a demo |
 | العربية | استمر في استقبال الحجوزات حتى عندما يكون فريقك مشغولاً. | احجز عرضاً توضيحياً |
 
-Use the approved service names AI Agents, Business Automation, AI Systems Integration and AI Deployment & Management.
+Use the approved service names {', '.join(release['services'])}.
 
 ### Logo
 
@@ -251,6 +270,30 @@ Controls transition over {v('motion.duration')} with `{v('motion.ease')}`. Accor
 
 Keep the play button, elapsed time, total time and three speed choices in fixed positions. Draw the waveform from the recording. Preview time while dragging, seek once on release and resume only if the sample was playing. Arrow keys move a quarter second. Preserve the selected speed when switching voices.
 
+### Art direction
+
+{families}
+
+[Brand applications]({live}#applications) · [Arc and textures]({live}#arc) · [Signal backgrounds]({live}#backgrounds)
+
+{' · '.join(artwork)}
+
+### Templates and output
+
+{applications}
+
+Select a matching preset and edit the headline and caption. Use a single short idea, preserve symbol clearance and check the final crop. The editor exports RGB PNGs. For web and email use live text with working links. For print confirm trim, bleed and color conversion with the printer. Treat sample names and statistics as placeholders.
+
+### Pattern recipes
+
+{recipes}
+
+Use the segmented control for views, radio group for one answer and checkboxes for independent choices. Use a switch for immediate settings. Use a comparison table for capabilities and a data table for sortable records. Prefer a status badge for a stable attribute, agent status for live activity and progress only for measured work.
+
+### Preferred scales
+
+Use 8, 12, 16, 24 and 32 px corners for details through hero panels and a pill for actions. Use 16, 20, 24 or 32 px icons for new work. Retain 26 px feature glyphs in existing 56 px tiles. Control heights are 36, 44 and 52 px. Use 160 ms for controls, 240 ms for feedback, 300 ms for exits and 380 ms for expansion. Preserve component-level exceptions.
+
 ### Halo signature pattern
 
 Use the [Halo studio]({live}#halo) or its [standalone HTML]({live}exports/Agenty-Halo.html) for covers, campaigns and editorial backgrounds. Halo follows the two central curves of the standalone Agenty ribbon icon. Retain the fine printed diamonds and the stronger blue mesh. Keep blur at zero. Never build the pattern from the wordmark or substitute it for the official logo.
@@ -296,6 +339,7 @@ The source kit is available from **Download kit** in the HTML. Load the shared f
 <div id="language"></div>
 <script src="glass.js"></script>
 <script src="interactions.js"></script>
+<script src="foundations.js"></script>
 <script src="components.js"></script>
 <script>
   AgentyUI.mount(document.getElementById('language'), 'language-picker')
@@ -304,11 +348,15 @@ The source kit is available from **Download kit** in the HTML. Load the shared f
 
 Mount into an empty element using the component ID. The preview toolbar demonstrates each state. Replace illustrative data and actions before launch. Keep font and icon licenses with distributed assets.
 
-For a global update, edit `tokens.json` in the kit and run `node build.mjs`. Check a page with `node build.mjs --check path/to/page.html` and inspect the rendered CTAs. Keep breakpoint markers, artwork and reduced-motion stills in sync.
+For a global update, edit `tokens.json` and `release.json` in the kit. Run `node build.mjs` and `python3 export.py` with Python 3.10 or later. Check a page with `node build.mjs --check path/to/page.html` and inspect the rendered CTAs. Keep breakpoint markers, artwork and reduced-motion stills in sync.
 
 ## Foundation recipes
 
 {foundation_guide}
+
+### Agent identity and activity
+
+The foundation lab shows suggested tones for unassigned agents. A selected agent keeps its own orb across all eight states. Use the label, icon and measured voice level for activity. Mount `agent-status` with foundations.js loaded and call `root.firstElementChild.setActivity('listening')` only after permission. Replace the sample state button with real events.
 
 ## Component catalog
 
@@ -353,6 +401,7 @@ def pack(md):
     files={t['resolved'][5:-2] for t in tokens.values() if t['type']=='asset'}
     files.update('assets/orbs/'+tone.lower()+'.png' for tone in components['glass-orb']['states'])
     files.update(p.as_posix() for p in Path('assets/fonts').iterdir() if p.is_file() and not p.name.startswith('.'))
+    files.update(['release.json','release.js','arabic.js','studio.js','halo-paint.js','regression.cjs'])
     files.update(['pearl/edition.html','pearl/edition.cjs','exports/Agenty-Halo.html'])
     mime['html']='text/html;charset=utf-8'
     files.update(['assets/voice.wav','assets/LUCIDE-LICENSE.txt'])

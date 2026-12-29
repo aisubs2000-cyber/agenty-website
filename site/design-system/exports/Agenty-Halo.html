@@ -147,13 +147,14 @@ if(window.frameElement?.id==='halo-preview'){
  new ResizeObserver(()=>{window.frameElement.style.height=Math.ceil(document.body.getBoundingClientRect().height+8)+'px'}).observe(document.body)
 }
 const $=id=>document.getElementById(id)
+const {palette,meshColors}={"palette":{"midnight":["#010432","#001962","#147be2","#b2e8ff"],"ice":["#f5faff","#c6eaff","#4cb8e5","#001962"],"prism":["#040632","#3234ba","#6895ff","#ffbd68"],"sand":["#fffaf3","#ffebc8","#cf9773","#391134"],"rose":["#240e30","#772456","#ed548e","#ffd0cf"],"signal":["#001962","#045bd6","#4cb8e5","#efffff"]},"meshColors":{"820-light":"#93d7ff","820-dark":"#124bff","800-light":"#a8edff","800-dark":"#0875dc","1270-light":"#ffffff","1270-dark":"#84e4ff","1570-light":"#699bff","1570-dark":"#183ceb"}}
 const editions=[
- ['Midnight','#010432','#001962','#147be2','#b2e8ff',.83,.67,-.48],
- ['Ice','#f5faff','#c6eaff','#4cb8e5','#001962',.96,.32,.46,true],
- ['Prism','#040632','#3234ba','#6895ff','#ffbd68',.83,.29,-.65],
- ['Sand','#fffaf3','#ffebc8','#cf9773','#391134',.86,.68,.28,true],
- ['Rose','#240e30','#772456','#ed548e','#ffd0cf',.88,.54,.72],
- ['Signal','#001962','#045bd6','#4cb8e5','#efffff',.91,.76,-.24]
+ ['Midnight',...palette['midnight'],.83,.67,-.48],
+ ['Ice',...palette['ice'],.96,.32,.46,true],
+ ['Prism',...palette['prism'],.83,.29,-.65],
+ ['Sand',...palette['sand'],.86,.68,.28,true],
+ ['Rose',...palette['rose'],.88,.54,.72],
+ ['Signal',...palette['signal'],.91,.76,-.24]
 ]
 const folds=[[["M",70,34],["C",33,34,0,50,0,68],["C",0,75,4,81,10,86],["C",23,73,45,67,70,67]],[["M",130,53],["C",136,58,140,64,140,71],["C",140,90,108,107,70,107],["L",70,74],["C",97,74,119,66,130,53]]]
 // Sample each cubic along its original outline, with equal spacing by distance.
@@ -195,10 +196,10 @@ function drawMesh(c,paper,turn){
   g.addColorStop(0,color);g.addColorStop(.48,color+'80');g.addColorStop(1,color+'00')
   c.globalAlpha=opacity;c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
  }
- bloom(820,125,935,485,-.46,paper?'#93d7ff':'#124bff',paper ? .60 : .75)
- bloom(800,745,805,375,-.55,paper?'#a8edff':'#0875dc',.64)
- bloom(1270,390+turn*250,625,255,turn,paper?'#ffffff':'#84e4ff',.43)
- bloom(1570,620,510,545,.4,paper?'#699bff':'#183ceb',.37)
+ bloom(820,125,935,485,-.46,paper?meshColors['820-light']:meshColors['820-dark'],paper ? .60 : .75)
+ bloom(800,745,805,375,-.55,paper?meshColors['800-light']:meshColors['800-dark'],.64)
+ bloom(1270,390+turn*250,625,255,turn,paper?meshColors['1270-light']:meshColors['1270-dark'],.43)
+ bloom(1570,620,510,545,.4,paper?meshColors['1570-light']:meshColors['1570-dark'],.37)
 }
 function render(canvas,edition){
  const [name,bg,low,mid,high,x,y,turn,paper]=edition

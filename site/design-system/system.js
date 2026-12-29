@@ -123,7 +123,7 @@ function foundationLab(f,topic){
    const ratio=(luminance(bg)+.05)/(luminance(fg)+.05)
    stage.innerHTML=`<div class="lab-pane" style="background:${bg};color:${fg}">${icon(['circle-check','triangle-alert','circle-x','info','clock'][i])}<div><b>${name}</b><small>${desc}</small></div></div><small>${ratio.toFixed(2)}:1 text contrast · ${ratio>=4.5?'AA normal text':'Review contrast'}</small>`
   }else if(id==='motion'){
-   const duration=paused||reduced.matches?0:px(keys[0])*(slow?2:1)
+   const duration=paused||reduced.matches||document.body.dataset.motion==='reduce'?0:px(keys[0])*(slow?2:1)
    stage.innerHTML=`<div class="lab-pane">${icon('calendar-check-2')}<div><b>Call summary</b><small>Follow-up requested</small></div></div><small>${duration?duration+' ms · '+(slow?'Half speed':'Actual speed'):'Instant · reduced motion'}</small>`
    const panel=stage.firstElementChild
    const frames=[
@@ -135,7 +135,7 @@ function foundationLab(f,topic){
    if(i===3)stage.insertAdjacentHTML('afterbegin','<span>Panel closed</span>')
    panel.animate(frames,{duration,easing:read(keys[1]),fill:'forwards'})
   }else{
-   const active=px(keys[1])>0&&!paused&&!reduced.matches
+   const active=px(keys[1])>0&&!paused&&!reduced.matches&&document.body.dataset.motion!=='reduce'
    const {tone,glyph,level,amplitude}=topic.signals[i]
    stage.style.setProperty('--period',css(keys[1]))
    stage.classList.toggle('running',active)
@@ -151,7 +151,7 @@ function foundationLab(f,topic){
 segment($('#tabs'),['Colors','Typography','Spacing',...window.AgentyFoundations.map(t=>t.tab)],i=>{
  let f=$('#foundation')
  if(i===0){
- f.innerHTML='<div class="palette"></div><p>Select a swatch to copy its hex value. Use Midnight for text, Deep Blue for actions and the two lighter blues for accents.</p>'
+ f.innerHTML='<div class="palette"></div><p>Select a swatch to copy its hex value. Use Midnight for text and primary buttons, Deep Blue for hover and selection and the two lighter blues for accents.</p>'
  for(let name of ['Midnight','Deep Blue','Electric Cyan','Signal Ice','White','Black']){
  let hex=value('color-'+name.toLowerCase().replace(' ','-')),b=document.createElement('button');b.className='swatch';b.innerHTML=`<span style="background:${hex}"></span>${name}<small>${hex}</small>`;b.onclick=()=>copy(hex);f.firstChild.append(b)}
  }
@@ -159,7 +159,7 @@ segment($('#tabs'),['Colors','Typography','Spacing',...window.AgentyFoundations.
   const role=name.toLowerCase()
   function sample(lang,label){
    const base='--ag-type-'+lang+'-'+role
-   return `<div lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}" style="font-size:min(var(${base}-size),10vw);font-weight:var(${base}-weight);line-height:var(${base}-line);letter-spacing:${lang==='ar'?'normal':role==='display'?'var(--ag-tracking-display)':role==='heading'?'var(--ag-tracking-title)':role==='title'?'var(--ag-tracking-label)':'var(--ag-tracking-body)'}">${label}</div>`
+   return `<div lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}" style="font-size:min(var(${base}-size),10vw);font-weight:var(${base}-weight);line-height:var(${base}-line);letter-spacing:${lang==='ar'?'normal':role==='display'?'var(--ag-tracking-display)':role==='heading'?'var(--ag-tracking-title)':role==='title'?'var(--ag-tracking-title)':'var(--ag-tracking-body)'}">${label}</div>`
   }
   return `<div class="scale"><small>${name} · ${value('type-en-'+role+'-size')}</small>${sample('en','Agenty')}${sample('ar','أهلاً بك')}</div>`
  }).join('')
@@ -168,6 +168,13 @@ segment($('#tabs'),['Colors','Typography','Spacing',...window.AgentyFoundations.
 })
 const requestedTopic=window.AgentyFoundations.findIndex(t=>t.id===new URLSearchParams(location.search).get('foundation'))
 if(requestedTopic>=0)$('#tabs').children[requestedTopic+3].click()
+for(const [label,indices] of Object.entries(AgentyRelease.groups)){
+ const title=document.createElement('b');title.textContent=label;$('#links').append(title)
+ for(const i of indices){
+  $('#links').append($('#links a[href="#component-'+i+'"]'))
+  $('#library').append($('#component-'+i))
+ }
+}
 document.querySelectorAll('nav [data-mark]').forEach(a=>a.insertAdjacentHTML('afterbegin',icon(a.dataset.mark)))
 const menu=$('#menu'),rail=$('#rail')
 function toggle(open){
@@ -178,7 +185,7 @@ function toggle(open){
 menu.onclick=()=>toggle(!rail.classList.contains('open'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('open')){toggle(false);menu.focus()}})
 document.addEventListener('click',e=>{if(!e.composedPath().includes(menu)&&rail.classList.contains('open'))toggle(false)})
-const links=[...document.querySelectorAll('nav a')].map(a=>[a,$(a.hash)]).sort((a,b)=>a[1].offsetTop-b[1].offsetTop)
+const links=[...document.querySelectorAll('nav a')].map(a=>[a,$(a.hash)]).sort((a,b)=>a[1].getBoundingClientRect().top-b[1].getBoundingClientRect().top)
 let active
 function track(){
  const next=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2?links.at(-1)[0]:links.filter(([,s])=>s.getBoundingClientRect().top<=120).at(-1)?.[0]

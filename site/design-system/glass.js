@@ -105,11 +105,11 @@ return {render,palettes,background}
  const visible=new Set()
  let frame=0,last=0
  function start(){
-  if(!frame&&!document.hidden&&!reduced.matches&&visible.size)frame=requestAnimationFrame(draw)
+  if(!frame&&!document.hidden&&document.body?.dataset.motion!=="reduce"&&!reduced.matches&&visible.size)frame=requestAnimationFrame(draw)
  }
  function draw(now){
   frame=0
-  if(document.hidden||reduced.matches)return
+  if(document.hidden||document.body?.dataset.motion==="reduce"||reduced.matches)return
   if(now-last>40){
    last=now
    for(const mark of visible){
@@ -135,6 +135,7 @@ return {render,palettes,background}
   target.refresh()
  }))
  document.addEventListener('visibilitychange',start)
+ document.addEventListener('agenty-motion',()=>{for(const mark of visible)mark.layer.hidden=true;start()})
  reduced.addEventListener('change',()=>{for(const mark of visible)mark.layer.hidden=true;start()})
  customElements.define('ag-orb',class extends HTMLElement{
   static get observedAttributes(){return ['tone','active']}

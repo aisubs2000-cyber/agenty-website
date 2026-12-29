@@ -28,12 +28,15 @@ window.AgentyStates=[
   ['Idle','Listening','Disabled'],
   ['Ready','Testing','Offline'],
   ['All','Voice','Chat','Disabled'],
-  ['Closed','Open','Selected','Disabled']
+  ['Closed','Open','Selected','Disabled'],
+  ['Idle','Listening','Thinking','Speaking','Processing','Success','Handoff','Error'],
+  ['Empty','Filled','Focus','Disabled'],['Phone','WhatsApp','Web','Disabled'],
+  ['Start','Half','Complete'],['Empty','Filtered','Error']
  ]
 window.mountPreview=(host,index,title,mount)=>{
  const options=window.AgentyStates[index]
  const bar=document.createElement('div'),sample=document.createElement('div')
- bar.className='preview-states'
+ bar.lang='en';bar.dir='ltr';bar.className='preview-states'
  bar.setAttribute('role','group')
  bar.setAttribute('aria-label',title+' preview states')
  sample.className='sample'
@@ -48,6 +51,7 @@ window.mountPreview=(host,index,title,mount)=>{
   const old=find('audio')
   if(old){old.onpause=null;old.pause()}
   mount(sample,index)
+  if(index===29)sample.querySelector('ag-orb').setAttribute('tone',theme)
   sample.dataset.preview=state.toLowerCase()
   const root=sample.firstElementChild
   const input=find('input,select'),button=find('button')
@@ -56,12 +60,12 @@ window.mountPreview=(host,index,title,mount)=>{
   mark(n)
   if(state==='Disabled'){
    root.inert=true
-   root.querySelectorAll('button,input,select').forEach(el=>el.disabled=true)
+   root.querySelectorAll('button,input,textarea,select').forEach(el=>el.disabled=true)
    root.querySelectorAll('a,summary').forEach(el=>el.setAttribute('aria-disabled','true'))
    return
   }
   if(state==='Focus'||state==='Hover'||state==='Pressed'){
-   const target=find('input:not([type=hidden]),select,summary,.btn,button')
+   const target=find('input:not([type=hidden]),textarea,select,summary,.btn,button')
    const targets=index===1?root.querySelectorAll('.btn'):[target]
    for(const item of targets)item?.classList.add('simulate-'+state.toLowerCase())
    if(index===3||index===18) (find('article')||root).classList.add('lifted')
@@ -99,7 +103,7 @@ window.mountPreview=(host,index,title,mount)=>{
     break
    }
    case 5:
-    if(n===2||n===3)fill('Can I book a viewing tomorrow?')
+    if(n===2||n===3)fill(host.lang==='ar'?'هل يمكنني حجز معاينة غداً؟':'Can I book a viewing tomorrow?')
     if(n===3)button.click()
     input.oninput=()=>mark(input.value?2:0)
     find('form').addEventListener('submit',()=>mark(3))
@@ -143,7 +147,7 @@ window.mountPreview=(host,index,title,mount)=>{
    case 14:
     if(n===1){button.click();bar.children[n].focus({preventScroll:true})}
     if(n===2){find('[role=status]').textContent='Couldn’t save preset.';button.textContent='Retry'}
-    root.addEventListener('click',()=>mark(find('button').textContent==='Undo'?1:0))
+    root.addEventListener('click',()=>mark(['Undo','تراجع'].includes(find('button').textContent)?1:0))
     break
    case 16:
     if(n===1)button.click()

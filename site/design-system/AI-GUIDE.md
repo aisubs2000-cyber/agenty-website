@@ -6,7 +6,7 @@ Start with [design-system.json](design-system.json). It is a self-contained inde
 
 1. Find the entry in `components` by its stable ID, such as `language-picker`. Check `usage` and `states` before choosing it.
 2. Use `tokens` on that entry for its own styles. For common surfaces, fields and other reused controls, look up the prefixes in `sharedGroups`. The top-level `stateRoles` lists shared interaction styles.
-3. Load `brand-tokens.css`, `system.css` and `interactions.css` in order. Load `glass.js` and `interactions.js` before `components.js`. Keep the assets folder beside the page. The scripts run in a browser with a DOM.
+3. Load `brand-tokens.css`, `system.css` and `interactions.css` in order. Load `glass.js`, `interactions.js` and `foundations.js` before `components.js`. Keep the assets folder beside the page. The scripts run in a browser with a DOM.
 4. Mount the component into an empty container. Numeric indices remain supported. Use the named ID in new code.
 
 ```html
@@ -16,6 +16,7 @@ Start with [design-system.json](design-system.json). It is a self-contained inde
 <div id="language"></div>
 <script src="glass.js"></script>
 <script src="interactions.js"></script>
+<script src="foundations.js"></script>
 <script src="components.js"></script>
 <script>
   AgentyUI.mount(document.querySelector('#language'), 'language-picker')

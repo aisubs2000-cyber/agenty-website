@@ -41,7 +41,7 @@
  }
  document.addEventListener('click',event=>{
   const summary=event.target.closest('summary')
-  if(!summary||event.defaultPrevented||reduced.matches||!summary.animate||event.target.closest('a,button,input,select'))return
+  if(!summary||event.defaultPrevented||reduced.matches||summary.closest('[data-motion=reduce]')||!summary.animate||event.target.closest('a,button,input,select'))return
   const panel=summary.parentElement
   if(!panel.matches('details')||!getComputedStyle(panel).getPropertyValue('--ag-component-accordion-open'))return
   event.preventDefault()

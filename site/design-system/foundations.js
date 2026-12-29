@@ -27,7 +27,7 @@ window.AgentyFoundations=[
  ['Enter','Introduce a card with a short fade and lift.','motion.appear','motion.enter-ease','motion.offset'],
  ['Expand','Open a panel to fit its content.','motion.expand','motion.disclosure-ease'],
  ['Collapse','Close a panel with a shorter return.','motion.collapse','motion.disclosure-ease']]},
- {id:'intelligence',tab:'AI states',title:'AI intelligence states',
+ {id:'intelligence',tab:'AI states',title:'Agent activity states',
  signals:[
   {tone:'signal',glyph:'mic',level:0,amplitude:0},
   {tone:'signal',glyph:'mic',level:.38,amplitude:12},
@@ -37,7 +37,7 @@ window.AgentyFoundations=[
   {tone:'signal',glyph:'circle-check',level:0,amplitude:0},
   {tone:'sand',glyph:'headset',level:0,amplitude:0},
   {tone:'coral',glyph:'circle-x',level:0,amplitude:0}
- ],use:'Match the label and orb to the real agent state. Announce changes politely. Only show microphone activity with permission and use actual audio levels in production.',avoid:'Avoid implying that an agent is listening, a task succeeded or a person joined before it happens. These previews simulate activity.',options:[
+ ],use:'Use these tones for unassigned agents. Preserve a selected agent’s orb and change the activity label and icon. Announce changes politely. Only show microphone activity with permission and use actual audio levels in production.',avoid:'Avoid implying that an agent is listening, a task succeeded or a person joined before it happens. These previews simulate activity.',options:[
  ['Idle','Ready when you are.','semantic.agent-idle','motion.agent-still'],
  ['Listening','Listening for your question.','semantic.agent-listening','motion.agent-listening'],
  ['Thinking','Working out the next step.','semantic.agent-thinking','motion.agent-thinking'],

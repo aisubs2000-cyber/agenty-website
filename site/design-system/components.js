@@ -23,6 +23,11 @@ function voice(root){
  root.innerHTML=`<div class="row"><ag-orb class="orb" aria-hidden="true"></ag-orb><div><strong>Agenty Assistant</strong><div class="sub">English · Voice preview</div></div><button class="icon end" title="View transcript" aria-label="View transcript">${icon('text')}</button></div><div class="ag-player"></div><audio preload="metadata" src="assets/voice.wav"></audio>`
  const a=root.querySelector('audio'),orb=root.querySelector('ag-orb')
  orb.media=a
+ const activity=root.querySelector('.sub')
+ activity.setAttribute('role','status')
+ const describe=()=>{activity.textContent=a.paused?'English · Voice preview':'English · Speaking'}
+ a.addEventListener('playing',describe)
+ a.addEventListener('pause',describe)
  root.querySelector('.icon').onclick=()=>modal('Voice transcript','<p>Welcome to Agenty. How can I help you today? I can book a viewing, check your appointment, or connect you with someone on our team in Doha.</p><small>Synthesized demonstration</small>')
  const controls=AgentyVoice.mount(root.querySelector('.ag-player'),a,{onPlaying:playing=>{orb.toggleAttribute('active',playing);if(playing&&current!==a){current?.pause();current=a}}})
  controls.load({duration:7.943,peaks:'iuwvsjetxtipwvvusmjswphlqoib3100019putjcpvwvuusopvvsf8qwkgoohrvuspke710003ltqcftwwoquldpngtyyvuqokc30002bjtuobeuwvtoa7mxxvpputpmd41002ftuoaeuyyvqb4ajwyturd9bovwywxwxwvvwvupdeqyzzyxytrvvtoproh6'})
@@ -45,7 +50,7 @@ const components=[
 components.push(
  ['Chat composer','Let visitors try a question before starting a conversation. This local demo accepts text without sending it.','Single-line input · Enter to preview',r=>{
  r.innerHTML='<strong>Ask Agenty</strong><p aria-live="polite">What can I help you with?</p><form class="row"><input class="field" aria-label="Message" required maxlength="90" placeholder="Type a message…"><button class="btn play" aria-label="Preview message">'+icon('file-text')+'</button></form>'
- r.lastChild.onsubmit=e=>{e.preventDefault();const input=r.querySelector('input');if(input.value.trim()){r.querySelector('p').textContent='Draft · '+input.value;input.value=''}}
+ r.lastChild.onsubmit=e=>{e.preventDefault();const input=r.querySelector('input');if(input.value.trim()){r.querySelector('p').textContent=(r.closest('[lang=ar]')?'مسودة · ':'Draft · ')+input.value;input.value=''}}
  }],
  ['Language picker','Offer a native selector when the available languages need more space than tabs.','{component.language-picker.height} field · mirrored Arabic sample',r=>{
  r.innerHTML='<label>Conversation language<span class="select-wrap"><select class="field"><option>English</option><option>العربية</option></select>'+icon('chevron-down')+'</span></label><p>How can I help you?</p>'
@@ -116,7 +121,7 @@ function records(r){
  if(n===i)btn.parentNode.setAttribute('aria-sort',dir===1?'ascending':'descending')
  btn.onclick=()=>order(n)
  })
- r.querySelector('tbody').innerHTML=rows.slice().sort((a,b)=>dir*a[i].localeCompare(b[i])).map(([agent,channel,status])=>'<tr><th scope="row">'+agent+'</th><td>'+channel+'</td><td><span class="state '+status+'">'+status+'</span></td></tr>').join('')
+ r.querySelector('tbody').innerHTML=rows.slice().sort((a,b)=>dir*(r.closest('[lang=ar]')?(window.AgentyArabic?.[a[i]]||a[i]).localeCompare(window.AgentyArabic?.[b[i]]||b[i],'ar'):a[i].localeCompare(b[i]))).map(([agent,channel,status])=>'<tr><th scope="row">'+agent+'</th><td>'+channel+'</td><td><span class="state '+status+'">'+status+'</span></td></tr>').join('')
  }
  order(0)
 }
@@ -262,17 +267,17 @@ glassExample('Search','Filter a small directory as the visitor types. Keep a cle
  root.innerHTML='<label class="agent-search">'+icon('search')+'<input type="search" placeholder="Find an agent" aria-label="Find an agent"></label><div class="agent-results" aria-live="polite"></div>'
  const input=root.querySelector('input')
  function update(){
-  const term=input.value.trim().toLowerCase(),matches=rows.filter(([name])=>name.toLowerCase().includes(term))
+  const term=input.value.trim().toLowerCase(),matches=rows.filter(([name])=>name.toLowerCase().includes(term)||!!window.AgentyArabic?.[name]?.includes(term))
   root.querySelector('.agent-results').innerHTML=matches.map(([name,glyph])=>'<span>'+icon(glyph)+name+'</span>').join('')||'<span>No agents found</span>'
   report(!term?0:matches.length?1:2)
  }
  input.oninput=update
  input.onkeydown=e=>{if(e.key==='Escape'){input.value='';update()}}
- return i=>{input.value=['','assistant','Design'][i];update()}
+ return i=>{input.value=(root.closest('[lang=ar]')?['','مساعد','تصميم']:['','assistant','Design'])[i];update()}
 })
 glassExample('Date reel','Pick a date for a sample call. Swipe a column, use the mouse wheel or press the up and down keys.','{component.date-reel.row} rows · calendar-aware day limits',(root,report)=>{
  root.innerHTML='<div class="date-wheels" dir="ltr"></div><div class="glass-caption" role="status"></div>'
- const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+ const months=root.closest('[lang=ar]')?'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' '):'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
  const now=new Date(),base=now.getFullYear()
  const values=[now.getMonth(),now.getDate()-1,0]
  const limits=()=>[12,new Date(base+values[2],values[0]+1,0).getDate(),10]
@@ -315,7 +320,7 @@ glassExample('Date reel','Pick a date for a sample call. Swipe a column, use the
    for(const [key,num] of Object.entries({min:offset,max:max[k]-1+offset,now:v+offset,text:name(k,v)}))wheel.setAttribute('aria-value'+key,num)
    wheel.innerHTML=[-1,0,1].map(i=>'<span aria-hidden="true">'+(k===2&&(v+i<0||v+i>=max[k])?'':name(k,(v+i+max[k])%max[k]))+'</span>').join('')
   })
-  root.querySelector('.glass-caption').textContent=new Date(base+values[2],values[0],values[1]+1).toLocaleDateString('en-GB',{dateStyle:'full'})
+  root.querySelector('.glass-caption').textContent=new Date(base+values[2],values[0],values[1]+1).toLocaleDateString(root.closest('[lang=ar]')?'ar-QA':'en-GB',{dateStyle:'full'})
   report(values[2]===0&&values[0]===now.getMonth()&&values[1]===now.getDate()-1?0:1)
  }
  return i=>{const date=new Date(base,now.getMonth(),now.getDate()+(i?7:0));values.splice(0,3,date.getMonth(),date.getDate()-1,date.getFullYear()-base);render()}
@@ -375,6 +380,60 @@ glassExample('Dropdown menu','Choose how to order the agent directory. Press Esc
  root.onfocusout=e=>{if(!root.contains(e.relatedTarget))show(false)}
  return i=>{picked=i===2?1:0;show(i===1)}
 })
+// Public controls keep stable IDs. The last examples share preset events with the gallery.
+glassExample('Agent status','Keep the chosen agent visible as its activity changes. Use real events in production.','Eight activity states · fixed identity',(root,report)=>{
+ const topic=window.AgentyFoundations.find(t=>t.id==='intelligence')
+ root.innerHTML='<div class="row"><ag-orb class="orb" tone="rose" aria-hidden="true"></ag-orb><strong>Agenty Assistant</strong></div><p role="status"></p><button class="btn secondary">Next state</button>'
+ let current=0
+ function set(i){
+  current=i
+  const [label,description,key]=topic.options[i],signal=topic.signals[i]
+  const p=root.querySelector('p')
+  p.innerHTML='<b class="row">'+icon(signal.glyph)+label+'</b><span>'+description+'</span>'
+  p.firstChild.style.color='var(--ag-'+key.replaceAll('.','-')+')'
+  const orb=root.querySelector('ag-orb')
+  orb.toggleAttribute('active',!!signal.level)
+  root.dataset.activity=label.toLowerCase()
+  orb.intensity=signal.level
+  report(i)
+ }
+ root.lastChild.onclick=()=>set((current+1)%topic.options.length)
+ root.setActivity=state=>{
+  const i=topic.options.findIndex(row=>row[0].toLowerCase()===state.toLowerCase())
+  if(i<0)throw new RangeError('Unknown activity')
+  set(i)
+ }
+ return set
+})
+glassExample('Text area','Collect a short request. Show the character limit before submission.','Multiline · 240 characters',(root,report)=>{
+ root.innerHTML='<label>Request<textarea class="field" maxlength="240" rows="3"></textarea></label><small role="status"></small>'
+ const input=root.querySelector('textarea')
+ function count(){root.lastChild.textContent=input.value.length+' / 240'}
+ input.oninput=()=>{count();report(input.value?1:0)}
+ return i=>{input.value=i===1?(root.closest('[lang=ar]')?'هل يمكنني تغيير موعدي؟':'Can I change my appointment?'):'';count()}
+})
+glassExample('Radio group','Choose one contact channel. Use arrow keys to move between options.','Native single selection',(root,report)=>{
+ root.innerHTML='<form><fieldset><legend>Preferred channel</legend>'+['Phone','WhatsApp','Web chat'].map((label,i)=>'<label class="task"><input name="reply" type="radio" value="'+i+'"> '+label+'</label>').join('')+'</fieldset></form>'
+ root.onchange=e=>report(+e.target.value)
+ return i=>root.querySelectorAll('input')[i].checked=true
+})
+glassExample('Progress','Show progress when the amount of work is known.','Determinate · native progress',(root,report)=>{
+ root.innerHTML='<label>Setup progress<progress max="100"></progress></label><div class="row"><span role="status"></span><button class="btn secondary end">Next step</button></div>'
+ let current
+ function set(i){current=i;const v=[0,50,100][i];root.querySelector('progress').value=v;root.querySelector('span').textContent=v+'%';report(i)}
+ root.querySelector('button').onclick=()=>set((current+1)%3)
+ return set
+})
+glassExample('Empty state','Explain what is missing and give one next step.','Empty, filtered and recovery views',(root,report)=>{
+ const views=[['inbox','No conversations yet','Start a preview'],['search','No matching conversations','Clear filters'],['circle-x','Could not load conversations','Retry']]
+ function set(i){
+  const [glyph,label,action]=views[i]
+  root.innerHTML='<div role="status">'+icon(glyph)+'<p>'+label+'</p></div><button class="btn secondary">'+action+'</button>'
+  root.lastChild.onclick=()=>{root.innerHTML='<p role="status">Sample conversation</p><button class="btn secondary">Reset</button>';root.lastChild.onclick=()=>set(i);root.lastChild.focus({preventScroll:true})}
+  report(i)
+ }
+ return set
+})
 // Expose the same token-resolved specifications to the gallery and build.
 for(const item of components){
  item[2]=item[2].replace(/\{([a-z0-9.-]+)\}/g,(_,key)=>
@@ -390,7 +449,9 @@ function mount(root,id){
  root.dataset.component=ids[index]
  root.innerHTML='<div class="card"></div>'
  components[index][3](root.firstChild)
- root.disposeLiquid=window.AgentyLiquid?.(root)
+ const solid=['data-table','comparison-table','feature-cards','plan-cards','footer','empty-state','radio-group','progress','email-field','text-area'].includes(ids[index])
+ root.dataset.lens=solid?'off':'on'
+ root.disposeLiquid=solid||root.closest('[data-motion=reduce]')?null:window.AgentyLiquid?.(root)
  const inverse=root.querySelector(".inverse-demo button")
  if(inverse)inverse.onclick=()=>modal("Primary action on dark artwork","<p>The white button stands out against Midnight. On hover it turns Deep Blue and lifts one pixel, just like the primary button. A fine light border keeps the edge visible.</p>")
 }

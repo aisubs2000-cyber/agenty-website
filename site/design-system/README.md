@@ -1,4 +1,4 @@
-# Agenty UI 1.3
+# Agenty UI 2.0.0
 
 For an AI chat, [download the Markdown guide](https://aisubs2000-cyber.github.io/agenty-website/design-system/#use-with-ai) and attach it with your brief. The guide contains all component states and token values. The [source kit](https://aisubs2000-cyber.github.io/agenty-website/design-system/Agenty-UI.zip) adds code, artwork, fonts and audio.
 
@@ -17,23 +17,24 @@ Open [Design tokens](index.html#tokens) to search the system and copy a CSS vari
 | design-system.json | AI manifest with resolved values and component metadata |
 | token-index.js | Offline lookup index for the inspector |
 
-Edit tokens.json, then run `node build.mjs`. Use `python3 export.py` to regenerate the Markdown guide and self-contained HTML in exports. To stage the full GitHub Pages directory with the source kit, run `python3 export.py --site-dir ../release/design-system` using Python 3.9 or newer. Run `node build.mjs --check index.html exports/Agenty-Design-System.html` before distributing. Keep the prepared directory together.
+Edit tokens.json, then run `node build.mjs`. Use `python3 export.py` to regenerate the Markdown guide and self-contained HTML in exports. To stage the full GitHub Pages directory with the source kit, run `python3 export.py --site-dir ../release/design-system` using Python 3.10 or newer. Run `node build.mjs --check index.html exports/Agenty-Design-System.html` before distributing. Keep the prepared directory together.
 
 ## Reuse
 
-Load brand-tokens.css, system.css and interactions.css, followed by glass.js, interactions.js and components.js. The showcase also loads the icon catalog, states, token index, system.js and inspector.js. The stylesheet includes global page and element defaults. Use the component rules separately when integrating into a site with its own reset. Keep assets/ beside the page.
+Load brand-tokens.css, system.css and interactions.css, followed by glass.js, interactions.js, foundations.js and components.js. The showcase also loads the icon catalog, states, foundations, token index, system.js and inspector.js. The stylesheet includes global page and element defaults. Use the component rules separately when integrating into a site with its own reset. Keep assets/ beside the page.
 
 ```html
 <div id="voice"></div>
 <script src="glass.js"></script>
 <script src="interactions.js"></script>
+<script src="foundations.js"></script>
 <script src="components.js"></script>
 <script>
   AgentyUI.mount(document.getElementById('voice'), 'voice-player')
 </script>
 ```
 
-The mount function replaces the contents of its container. It accepts a component ID or a numeric index. Choose 0 for voice, 1 for buttons, 2 for language selection, 3 for the AI Agents service card or 4 for the disclosure. Replace sample links and copy in the components array. To build a custom selector, call AgentyUI.segment(element, ['First','Second'], index => console.log(index)) on an empty div with class tabs. It selects the first option immediately.
+The mount function replaces the contents of its container. It accepts a component ID or a numeric index. Choose 0 for voice, 1 for buttons, 2 for segmented control, 3 for the AI Agents service card or 4 for the disclosure. Replace sample links and copy in the components array. To build a custom selector, call AgentyUI.segment(element, ['First','Second'], index => console.log(index)) on an empty div with class tabs. It selects the first option immediately.
 
 The waveform reflects the local English voice sample. Replace the transcript, duration, waveform data and audio together. No agent backend or external service is connected.
 
@@ -97,3 +98,11 @@ Load `interactions.css` last and `interactions.js` before mounting components. B
 - Use native `details` and `summary`, with a common `name` for mutually exclusive sections. The answer opens in 380 ms and closes in 300 ms. The height is measured for each language. Rapid changes reverse in place. Reduced motion keeps native instant disclosure. Contact dialogs use the same timing with a short fade and 8 px of vertical travel. Keep Escape and native focus handling available throughout.
 - Use one color across a voice heading. Keep all controls stationary while switching languages. Play only on request. A drag previews the time and seeks once on release. Arrow keys move 0.25 seconds, Page Up and Page Down move one second, and Home and End move to either edge. Preserve the playback speed across samples.
 - The voice player accepts recordings with a duration in seconds and a base-36 amplitude envelope. Use 192 equal time windows of the original audio, scale their RMS levels to 0–35 and encode one digit per window. Regenerate the envelope if the recording changes.
+
+## Version 2 release and QA
+
+Edit release.json for the version, service list, application presets, category order and page recipes. Retain component indices for existing URLs. Keep approved service labels synchronized with the brand panel. The build validates this and the agent activity mapping. Run node build.mjs followed by python3 export.py to regenerate the token outputs, Halo palette, studio, Markdown and offline attachments. Ship the generated site directory together.
+
+The documentation controls preview Arabic content and RTL, a phone-width constraint, a dark canvas and reduced motion. Preview language changes reset examples. The recorded English sample and its transcript remain in English. The editor outputs PNGs for review, with separate Arabic and English drafts per template. Keep page and email text accessible in HTML. Confirm final print specifications separately.
+
+Run node regression.cjs against a local preview using Chrome and Playwright. DS_URL defaults to http://127.0.0.1:4398/. Use DS_SHOTS to specify an output folder and DS_COMPARE=1 to compare against those PNGs on the same host with matching fonts and Chrome. Keep screenshots outside the release directory. The tests exercise examples, including local audio, but never submit data or request a microphone.

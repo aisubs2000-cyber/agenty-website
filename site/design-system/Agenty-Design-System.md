@@ -1,10 +1,23 @@
 # Agenty Design System
 
-Version 1.4.0 · 660 tokens · 29 components · 119 preview states · English and Arabic
+Version 2.0.0 · 722 tokens · 34 components · 141 preview states · English and Arabic
 
 Attach this file to a new chat for Agenty copy, proposals, campaigns or product design. Start with the [agency brief](#agency-brief) for business context. For visual work, continue to the [design reference](#quick-reference), component states, token catalog and inline SVG signature. The source kit includes fonts, artwork, audio and working code.
 
 [Live showcase](https://aisubs2000-cyber.github.io/agenty-website/design-system/) · [Design tokens](https://aisubs2000-cyber.github.io/agenty-website/design-system/#tokens) · [Source kit](https://aisubs2000-cyber.github.io/agenty-website/design-system/Agenty-UI.zip) · [JSON manifest](https://aisubs2000-cyber.github.io/agenty-website/design-system/design-system.json)
+
+## Required brand rules
+
+- Start with the customer task. Use only these service names in headings: AI Agents, Business Automation, Systems Integration, AI Enablement. Keep service descriptions distinct from use cases.
+- Set English in IBM Plex Sans and Arabic in Almarai. Mirror layout and navigation for Arabic. Preserve the original logo without reversing its paths. Keep the icon on the left of the wordmark.
+- Use Midnight for a primary button on light surfaces, Deep Blue on hover and white for the inverse button. Keep CTA labels free of arrows and chevrons. Preserve a visible focus state.
+- Keep inputs, reading areas and dense tables solid. Use a single frosted layer for short controls. Provide opaque and reduced motion fallbacks.
+- Choose one visual family per composition. For signature artwork use the standalone ribbon folds, a crisp diamond print and stronger blue mesh. Do not blur Halo, use the full wordmark as texture or put text inside the exported background.
+- Respect the chosen agent identity across activity changes. Never present a simulated booking, payment, microphone or handoff as real.
+
+### Choices and migration
+
+Select the artwork, language, format and interaction states that serve the brief. When these are unspecified, choose Midnight Halo for brand-led covers, Signal for demos and Arc for reports. Keep the original file paths and IDs for compatibility. Replace older “AI Systems Integration” and “AI Deployment & Management” headings with Systems Integration and AI Enablement where the brief describes the core services. Discuss ongoing deployment and support separately. Prefer `semantic.action` for a default CTA. `semantic.primary` remains available for interaction color. Prefer stable component IDs over numeric indices.
 
 ## Agency brief
 
@@ -22,10 +35,10 @@ Agenty helps agencies and businesses put AI to work in operations, finance, sale
 
 | Service | What we do | What the client controls |
 | --- | --- | --- |
-| [AI agents](https://aisubs2000-cyber.github.io/agenty-website/#ai-agents) · وكلاء الذكاء الاصطناعي | Build a specialist for a defined role. A purchasing agent can compare supplier offers and pass the relevant details to a reviewer. | Knowledge sources, tools, permissions and decisions that need review. |
-| [Business automation](https://aisubs2000-cyber.github.io/agenty-website/#automation) · أتمتة الأعمال | Match invoices to purchase orders, follow up on quotes and flag missing documents. | Approval rules and who reviews exceptions. |
-| [Systems integration](https://aisubs2000-cyber.github.io/agenty-website/#integration) · ربط الأنظمة | Connect sales, project and finance systems so teams enter information once. | Which record to trust, who can edit it and who gets notified when records disagree. |
-| [AI enablement](https://aisubs2000-cyber.github.io/agenty-website/#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | Train staff on their own requests, review responses together and turn useful examples into reusable templates. | Each team’s languages, access and review process. |
+| [AI Agents](https://aisubs2000-cyber.github.io/agenty-website/#ai-agents) · وكلاء الذكاء الاصطناعي | Build a specialist for a defined role. A purchasing agent can compare supplier offers and pass the relevant details to a reviewer. | Knowledge sources, tools, permissions and decisions that need review. |
+| [Business Automation](https://aisubs2000-cyber.github.io/agenty-website/#automation) · أتمتة الأعمال | Match invoices to purchase orders, follow up on quotes and flag missing documents. | Approval rules and who reviews exceptions. |
+| [Systems Integration](https://aisubs2000-cyber.github.io/agenty-website/#integration) · ربط الأنظمة | Connect sales, project and finance systems so teams enter information once. | Which record to trust, who can edit it and who gets notified when records disagree. |
+| [AI Enablement](https://aisubs2000-cyber.github.io/agenty-website/#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | Train staff on their own requests, review responses together and turn useful examples into reusable templates. | Each team’s languages, access and review process. |
 
 ### Seven use cases
 
@@ -83,7 +96,7 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 
 ### Liquid glass
 
-Use the Liquid Glass UI engine bundled in `glass.js` for the outer component surface. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Show Signal artwork behind the material in examples. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
+Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and compact previews only. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Show Signal artwork behind the material in examples. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
 
 ## Working from this attachment
 
@@ -110,7 +123,7 @@ Agenty is based in Doha, Qatar. It connects AI agents to the tools businesses us
 | English | Keep taking bookings when your team is busy. | Book a demo |
 | العربية | استمر في استقبال الحجوزات حتى عندما يكون فريقك مشغولاً. | احجز عرضاً توضيحياً |
 
-Use the approved service names AI Agents, Business Automation, AI Systems Integration and AI Deployment & Management.
+Use the approved service names AI Agents, Business Automation, Systems Integration, AI Enablement.
 
 ### Logo
 
@@ -121,7 +134,7 @@ Use the full signature at 130px or wider. The separate wordmark has a minimum wi
 | Swatch | Hex | Use |
 | --- | --- | --- |
 | Midnight | `#010432` | Headlines, body text and the filled primary button |
-| Deep Blue | `#001962` | Primary interaction color, hover and selection |
+| Deep Blue | `#001962` | Hover and selection |
 | Electric Cyan | `#4CB8E5` | Waveform accents and highlights with Midnight text |
 | Signal Ice | `#B2E8FF` | Light highlights with Midnight foreground |
 | White | `#FFFFFF` | Main canvas, cards and text on dark actions |
@@ -173,6 +186,56 @@ Use Lucide on a 24-unit grid with rounded caps and joins. Use 16px for inline ac
 Controls transition over 160ms with `cubic-bezier(.22,1,.36,1)`. Accordions and contact dialogs open over 380ms and close over 300ms. Animate the measured height, fade the answer and rotate the vertical stroke. Respect reduced motion and reverse from the current height. Use `border.focus` with a 3px offset, native labels, keyboard access and text feedback in addition to color. Disable nonessential motion when the visitor prefers reduced motion. Start playback on request, pause the previous sample and provide a transcript or captions.
 
 Keep the play button, elapsed time, total time and three speed choices in fixed positions. Draw the waveform from the recording. Preview time while dragging, seek once on release and resume only if the sample was playing. Arrow keys move a quarter second. Preserve the selected speed when switching voices.
+
+### Art direction
+
+| Family | Choose it for |
+| --- | --- |
+| Halo | Signature artwork for launches, campaigns and covers. Keep the printed diamonds sharp, with the blue mesh on. |
+| Signal | Grainy waves for storytelling, social posts and product demos. |
+| Arc | Quiet gradients for proposals, education and case studies. |
+| Glass orbs | Show agent identity and activity in voice interfaces. |
+| Liquid Glass | Use on floating controls and short interactive panels. Keep reading surfaces solid. |
+| Paper and Horizon | Use restrained textures for presentations and long-form editorial work. |
+
+[Brand applications](https://aisubs2000-cyber.github.io/agenty-website/design-system/#applications) · [Arc and textures](https://aisubs2000-cyber.github.io/agenty-website/design-system/#arc) · [Signal backgrounds](https://aisubs2000-cyber.github.io/agenty-website/design-system/#backgrounds)
+
+[Midnight Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-midnight-arc.png) · [Ice Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-ice-arc.png) · [Cobalt Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-cobalt-arc.png) · [Blue Hour Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-blue-hour-arc.png) · [Silver Arc](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-silver-arc.png) · [Daylight Paper](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-daylight-paper.png) · [Midnight Horizon](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/backgrounds/agenty-midnight-horizon.png) · [Signal Prism](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-prism.jpg) · [Signal](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal.jpg) · [Signal Amber](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-amber.jpg) · [Signal Coral](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-coral.jpg) · [Signal Rose](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-rose.jpg) · [Signal Sand](https://aisubs2000-cyber.github.io/agenty-website/design-system/assets/signal-sand.jpg)
+
+### Templates and output
+
+| Application | English | العربية | Artwork | Size |
+| --- | --- | --- | --- | --- |
+| Product demo | Show the workflow | اعرض سير العمل | signal | 1080 × 1350 |
+| Carousel | One idea per slide | فكرة واحدة لكل شريحة | signal-rose | 1080 × 1350 |
+| Prompt card | A prompt to try | جرّب هذا الطلب | signal-sand | 1080 × 1350 |
+| Business solution | From inquiry to booking | من الاستفسار إلى الحجز | signal-prism | 1080 × 1350 |
+| Case study | Results in focus | النتائج بالأرقام | midnight-arc | 1080 × 1350 |
+| Educational post | How it works | كيف يعمل؟ | ice-arc | 1080 × 1350 |
+| Product announcement | Meet your AI receptionist | تعرّف على موظف الاستقبال الذكي | halo-midnight | 1080 × 1080 |
+| Presentation | AI for your team | الذكاء الاصطناعي لفريقك | midnight-horizon | 1920 × 1080 |
+| Proposal | Project proposal | مقترح المشروع | daylight-paper | 1240 × 1754 |
+| Website hero | One direction. | اتجاه واحد | halo-signal | 1920 × 960 |
+| Event stage | Intelligence in motion | ذكاء يتطوّر | halo-prism | 2560 × 1080 |
+| Email signature | Your name | اسمك | silver-arc | 1200 × 360 |
+| Business card | Your name | اسمك | blue-hour-arc | 1050 × 600 |
+
+Select a matching preset and edit the headline and caption. Use a single short idea, preserve symbol clearance and check the final crop. The editor exports RGB PNGs. For web and email use live text with working links. For print confirm trim, bleed and color conversion with the printer. Treat sample names and statistics as placeholders.
+
+### Pattern recipes
+
+| Page | Composition | Component |
+| --- | --- | --- |
+| Marketing pages | Lead with one outcome, show a working example, then offer one next step. | [Service card](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-3) |
+| AI experiences | Keep identity stable. Pair each activity with a text label, then offer a human handoff. | [Agent status](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-29) |
+| Forms and booking | Choose a time, validate the contact details and confirm only after a successful response. | [Date reel](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-24) |
+| Dashboards | Lead with a searchable table. Include loading, empty, recovery and success states. | [Data table](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-16) |
+
+Use the segmented control for views, radio group for one answer and checkboxes for independent choices. Use a switch for immediate settings. Use a comparison table for capabilities and a data table for sortable records. Prefer a status badge for a stable attribute, agent status for live activity and progress only for measured work.
+
+### Preferred scales
+
+Use 8, 12, 16, 24 and 32 px corners for details through hero panels and a pill for actions. Use 16, 20, 24 or 32 px icons for new work. Retain 26 px feature glyphs in existing 56 px tiles. Control heights are 36, 44 and 52 px. Use 160 ms for controls, 240 ms for feedback, 300 ms for exits and 380 ms for expansion. Preserve component-level exceptions.
 
 ### Halo signature pattern
 
@@ -226,6 +289,7 @@ The source kit is available from **Download kit** in the HTML. Load the shared f
 <div id="language"></div>
 <script src="glass.js"></script>
 <script src="interactions.js"></script>
+<script src="foundations.js"></script>
 <script src="components.js"></script>
 <script>
   AgentyUI.mount(document.getElementById('language'), 'language-picker')
@@ -234,7 +298,7 @@ The source kit is available from **Download kit** in the HTML. Load the shared f
 
 Mount into an empty element using the component ID. The preview toolbar demonstrates each state. Replace illustrative data and actions before launch. Keep font and icon licenses with distributed assets.
 
-For a global update, edit `tokens.json` in the kit and run `node build.mjs`. Check a page with `node build.mjs --check path/to/page.html` and inspect the rendered CTAs. Keep breakpoint markers, artwork and reduced-motion stills in sync.
+For a global update, edit `tokens.json` and `release.json` in the kit. Run `node build.mjs` and `python3 export.py` with Python 3.10 or later. Check a page with `node build.mjs --check path/to/page.html` and inspect the rendered CTAs. Keep breakpoint markers, artwork and reduced-motion stills in sync.
 
 ## Foundation recipes
 
@@ -295,9 +359,9 @@ Match timing to the size of the change. Let users reverse an interaction before 
 | Expand | Open a panel to fit its content. | `var(--ag-motion-expand)` · `var(--ag-motion-disclosure-ease)` |
 | Collapse | Close a panel with a shorter return. | `var(--ag-motion-collapse)` · `var(--ag-motion-disclosure-ease)` |
 
-### AI intelligence states
+### Agent activity states
 
-Match the label and orb to the real agent state. Announce changes politely. Only show microphone activity with permission and use actual audio levels in production. Avoid implying that an agent is listening, a task succeeded or a person joined before it happens. These previews simulate activity.
+Use these tones for unassigned agents. Preserve a selected agent’s orb and change the activity label and icon. Announce changes politely. Only show microphone activity with permission and use actual audio levels in production. Avoid implying that an agent is listening, a task succeeded or a person joined before it happens. These previews simulate activity.
 
 | Variant | Example or purpose | CSS tokens |
 | --- | --- | --- |
@@ -309,6 +373,10 @@ Match the label and orb to the real agent state. Announce changes politely. Only
 | Success | Your request is complete. Signal orb · circle-check · still | `var(--ag-semantic-agent-success)` · `var(--ag-motion-agent-still)` |
 | Handoff | Waiting for a team member. Sand orb · headset · still | `var(--ag-semantic-agent-handoff)` · `var(--ag-motion-agent-still)` |
 | Error | Connection lost. Please try again. Coral orb · circle-x · still | `var(--ag-semantic-agent-error)` · `var(--ag-motion-agent-still)` |
+
+### Agent identity and activity
+
+The foundation lab shows suggested tones for unassigned agents. A selected agent keeps its own orb across all eight states. Use the label, icon and measured voice level for activity. Mount `agent-status` with foundations.js loaded and call `root.firstElementChild.setActivity('listening')` only after permission. Replace the sample state button with real events.
 
 ## Component catalog
 
@@ -915,6 +983,86 @@ Choose how to order the agent directory. Press Escape to dismiss the choices.
 | --- | --- | --- | --- |
 | `component.dropdown-menu.row` | dimension | `44px` | `{size.44}` |
 
+### 30 / Agent status · `agent-status`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-29) · `AgentyUI.mount(root, 'agent-status')`
+
+Keep the chosen agent visible as its activity changes. Use real events in production.
+
+Eight activity states · fixed identity
+
+**States** · Idle · Listening · Thinking · Speaking · Processing · Success · Handoff · Error
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.agent-status.size` | dimension | `48px` | — |
+
+### 31 / Text area · `text-area`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-30) · `AgentyUI.mount(root, 'text-area')`
+
+Collect a short request. Show the character limit before submission.
+
+Multiline · 240 characters
+
+**States** · Empty · Filled · Focus · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.text-area.size` | dimension | `110px` | — |
+
+### 32 / Radio group · `radio-group`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-31) · `AgentyUI.mount(root, 'radio-group')`
+
+Choose one contact channel. Use arrow keys to move between options.
+
+Native single selection
+
+**States** · Phone · WhatsApp · Web · Disabled
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.radio-group.size` | dimension | `20px` | — |
+
+### 33 / Progress · `progress`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-32) · `AgentyUI.mount(root, 'progress')`
+
+Show progress when the amount of work is known.
+
+Determinate · native progress
+
+**States** · Start · Half · Complete
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.progress.size` | dimension | `8px` | — |
+
+### 34 / Empty state · `empty-state`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-33) · `AgentyUI.mount(root, 'empty-state')`
+
+Explain what is missing and give one next step.
+
+Empty, filtered and recovery views
+
+**States** · Empty · Filtered · Error
+
+**Shared groups** · `surface`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.empty-state.size` | dimension | `32px` | — |
+
 ## Shared state roles
 
 | Interaction | Tokens |
@@ -1318,6 +1466,53 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `background.signal-coral` | asset | `url("assets/signal-coral.jpg")` | — |
 | `background.signal-rose` | asset | `url("assets/signal-rose.jpg")` | — |
 | `background.signal-sand` | asset | `url("assets/signal-sand.jpg")` | — |
+| `background.signal-default` | asset | `url("assets/signal.jpg")` | `{background.signal}` |
+| `background.arc-default` | asset | `url("assets/backgrounds/agenty-midnight-arc.png")` | `{background.midnight-arc}` |
+| `background.paper-default` | asset | `url("assets/backgrounds/agenty-daylight-paper.png")` | `{background.daylight-paper}` |
+| `background.horizon-default` | asset | `url("assets/backgrounds/agenty-midnight-horizon.png")` | `{background.midnight-horizon}` |
+| `background.arc.midnight` | asset | `url("assets/backgrounds/agenty-midnight-arc.png")` | `{background.midnight-arc}` |
+| `background.arc.ice` | asset | `url("assets/backgrounds/agenty-ice-arc.png")` | `{background.ice-arc}` |
+| `background.arc.cobalt` | asset | `url("assets/backgrounds/agenty-cobalt-arc.png")` | `{background.cobalt-arc}` |
+| `background.arc.blue-hour` | asset | `url("assets/backgrounds/agenty-blue-hour-arc.png")` | `{background.blue-hour-arc}` |
+| `background.arc.silver` | asset | `url("assets/backgrounds/agenty-silver-arc.png")` | `{background.silver-arc}` |
+| `background.waves.signal` | asset | `url("assets/signal.jpg")` | `{background.signal}` |
+| `background.waves.amber` | asset | `url("assets/signal-amber.jpg")` | `{background.signal-amber}` |
+| `background.waves.coral` | asset | `url("assets/signal-coral.jpg")` | `{background.signal-coral}` |
+| `background.waves.prism` | asset | `url("assets/signal-prism.jpg")` | `{background.signal-prism}` |
+| `background.waves.rose` | asset | `url("assets/signal-rose.jpg")` | `{background.signal-rose}` |
+| `background.waves.sand` | asset | `url("assets/signal-sand.jpg")` | `{background.signal-sand}` |
+| `background.halo.midnight.ground` | color | `#010432` | — |
+| `background.halo.midnight.shadow` | color | `#001962` | — |
+| `background.halo.midnight.body` | color | `#147be2` | — |
+| `background.halo.midnight.highlight` | color | `#b2e8ff` | — |
+| `background.halo.ice.ground` | color | `#f5faff` | — |
+| `background.halo.ice.shadow` | color | `#c6eaff` | — |
+| `background.halo.ice.body` | color | `#4cb8e5` | — |
+| `background.halo.ice.highlight` | color | `#001962` | — |
+| `background.halo.prism.ground` | color | `#040632` | — |
+| `background.halo.prism.shadow` | color | `#3234ba` | — |
+| `background.halo.prism.body` | color | `#6895ff` | — |
+| `background.halo.prism.highlight` | color | `#ffbd68` | — |
+| `background.halo.sand.ground` | color | `#fffaf3` | — |
+| `background.halo.sand.shadow` | color | `#ffebc8` | — |
+| `background.halo.sand.body` | color | `#cf9773` | — |
+| `background.halo.sand.highlight` | color | `#391134` | — |
+| `background.halo.rose.ground` | color | `#240e30` | — |
+| `background.halo.rose.shadow` | color | `#772456` | — |
+| `background.halo.rose.body` | color | `#ed548e` | — |
+| `background.halo.rose.highlight` | color | `#ffd0cf` | — |
+| `background.halo.signal.ground` | color | `#001962` | — |
+| `background.halo.signal.shadow` | color | `#045bd6` | — |
+| `background.halo.signal.body` | color | `#4cb8e5` | — |
+| `background.halo.signal.highlight` | color | `#efffff` | — |
+| `background.halo.mesh-820-light` | color | `#93d7ff` | — |
+| `background.halo.mesh-820-dark` | color | `#124bff` | — |
+| `background.halo.mesh-800-light` | color | `#a8edff` | — |
+| `background.halo.mesh-800-dark` | color | `#0875dc` | — |
+| `background.halo.mesh-1270-light` | color | `#ffffff` | — |
+| `background.halo.mesh-1270-dark` | color | `#84e4ff` | — |
+| `background.halo.mesh-1570-light` | color | `#699bff` | — |
+| `background.halo.mesh-1570-dark` | color | `#183ceb` | — |
 
 ### Glass orb palettes
 
@@ -1384,6 +1579,10 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `icon.default` | dimension | `18px` | `{size.18}` |
 | `icon.control` | dimension | `20px` | `{size.20}` |
 | `icon.feature` | dimension | `26px` | `{size.26}` |
+| `icon.scale-16` | dimension | `16px` | — |
+| `icon.scale-20` | dimension | `20px` | — |
+| `icon.scale-24` | dimension | `24px` | — |
+| `icon.scale-32` | dimension | `32px` | — |
 
 ### Motion
 
@@ -1406,6 +1605,7 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `motion.agent-thinking` | duration | `1800ms` | — |
 | `motion.agent-speaking` | duration | `530ms` | — |
 | `motion.agent-processing` | duration | `1200ms` | — |
+| `motion.feedback` | duration | `240ms` | — |
 
 ### Shadow
 
@@ -1491,6 +1691,8 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `radius.20` | dimension | `20px` | — |
 | `radius.24` | dimension | `24px` | — |
 | `radius.32` | dimension | `32px` | — |
+| `radius.8` | dimension | `8px` | — |
+| `radius.12` | dimension | `12px` | — |
 
 ### Dimensions
 
@@ -1554,6 +1756,9 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `size.660` | dimension | `660px` | — |
 | `size.740` | dimension | `740px` | — |
 | `size.760` | dimension | `760px` | — |
+| `size.control-36` | dimension | `36px` | — |
+| `size.control-44` | dimension | `44px` | — |
+| `size.control-52` | dimension | `52px` | — |
 
 ## Approved signature
 
