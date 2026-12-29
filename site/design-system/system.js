@@ -3,7 +3,7 @@ const number=i=>String(i+1).padStart(2,"0")
 window.AgentyUI.siteFooter($('#footer'))
 let slide=0,theme='prism'
 function show(n){
- $('#demo audio')?.pause();slide=(n+components.length)%components.length;mount($('#demo'),slide)
+ $('#demo audio')?.pause();slide=(n+components.length)%components.length;mount($('#demo'),slide,{surface:'glass'})
  applyTheme(theme)
  $('#caption').innerHTML='<small>'+number(slide)+' / '+components.length+'</small>'+components[slide][0];$('#caption').href='#component-'+slide
 }
@@ -130,7 +130,8 @@ function foundationLab(f,topic){
     [{transform:'translateY(0)'},{transform:'translateY('+read(keys[2]||'motion.offset')+')',boxShadow:read('shadow.lift')}],
     [{opacity:0,transform:'translateY('+read(keys[2]||'motion.offset')+')'},{opacity:1,transform:'translateY(0)'}],
     [{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0)'}],
-    [{opacity:1,clipPath:'inset(0)'},{opacity:0,clipPath:'inset(0 0 100% 0)'}]
+    [{opacity:1,clipPath:'inset(0)'},{opacity:0,clipPath:'inset(0 0 100% 0)'}],
+    [{opacity:.6},{opacity:1}]
    ][i]
    if(i===3)stage.insertAdjacentHTML('afterbegin','<span>Panel closed</span>')
    panel.animate(frames,{duration,easing:read(keys[1]),fill:'forwards'})
@@ -151,7 +152,7 @@ function foundationLab(f,topic){
 segment($('#tabs'),['Colors','Typography','Spacing',...window.AgentyFoundations.map(t=>t.tab)],i=>{
  let f=$('#foundation')
  if(i===0){
- f.innerHTML='<div class="palette"></div><p>Select a swatch to copy its hex value. Use Midnight for text and primary buttons, Deep Blue for hover and selection and the two lighter blues for accents.</p>'
+ f.innerHTML='<div class="palette"></div><p>Select a swatch to copy its hex value. Use Midnight for text, dark backgrounds and filled buttons. Use Deep Blue for feature icons, selection indicators and progress. Primary buttons shift to Ink (#25283F) on hover.</p>'
  for(let name of ['Midnight','Deep Blue','Electric Cyan','Signal Ice','White','Black']){
  let hex=value('color-'+name.toLowerCase().replace(' ','-')),b=document.createElement('button');b.className='swatch';b.innerHTML=`<span style="background:${hex}"></span>${name}<small>${hex}</small>`;b.onclick=()=>copy(hex);f.firstChild.append(b)}
  }

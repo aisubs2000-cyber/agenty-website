@@ -20,7 +20,7 @@ function reveal(node){
  feedback.get(node)?.cancel()
  const style=getComputedStyle(node)
  feedback.set(node,node.animate([{opacity:.6},{opacity:1}],{
-  duration:parseFloat(style.getPropertyValue('--ag-motion-duration')),
+  duration:parseFloat(style.getPropertyValue('--ag-motion-feedback')),
   easing:style.getPropertyValue('--ag-motion-ease').trim()
  }))
 }
@@ -98,7 +98,7 @@ components.push(
  r.firstChild.onsubmit=e=>{e.preventDefault();r.querySelector('small').textContent='Valid format'}
  r.firstChild.oninput=()=>r.querySelector('small').textContent=''
  }],
- ['Checklist','Show how many steps remain in a short setup process.','Native checkboxes · live progress',r=>{
+ ['Checklist','Show how many steps remain in a short setup process.','{component.checklist.size} checkboxes · {component.checklist.target} tap rows · live progress',r=>{
  r.innerHTML='<strong aria-live="polite">0 of 3 complete</strong>'+['Choose a voice','Write a greeting','Test the conversation'].map(t=>'<label class="task"><input type="checkbox"> '+t+'</label>').join('')
  r.onchange=()=>r.firstChild.textContent=r.querySelectorAll(':checked').length+' of 3 complete'
  }],
@@ -309,55 +309,122 @@ glassExample('Search','Filter a small directory as the visitor types. Keep a cle
  input.onkeydown=e=>{if(e.key==='Escape'){input.value='';update()}}
  return i=>{input.value=(root.closest('[lang=ar]')?['','مساعد','تصميم']:['','assistant','Design'])[i];update()}
 })
-glassExample('Date reel','Pick a date for a sample call. Swipe a column, use the mouse wheel or press the up and down keys.','{component.date-reel.row} rows · calendar-aware day limits',(root,report)=>{
- root.innerHTML='<div class="date-wheels" dir="ltr"></div><div class="glass-caption" role="status"></div>'
- const months=root.closest('[lang=ar]')?'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' '):'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
- const now=new Date(),base=now.getFullYear()
- const values=[now.getMonth(),now.getDate()-1,0]
- const limits=()=>[12,new Date(base+values[2],values[0]+1,0).getDate(),10]
+glassExample('Date reel','Tap a visible date, drag a column or scroll. Use arrow keys for one step and Home or End for the limits.','{component.date-reel.row} rows · momentum and snap · calendar-aware days',(root,report)=>{
+ root.innerHTML='<div class="date-wheels"></div><div class="glass-caption" role="status"></div>'
+ const ar=!!root.closest('[lang=ar]')
+ const months=ar?'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' '):'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+ const now=new Date(),base=now.getFullYear(),values=[now.getMonth(),now.getDate()-1,0]
+ const limit=k=>k===0?12:k===1?new Date(base+values[2],values[0]+1,0).getDate():10
  const name=(k,v)=>k===0?months[v]:String(v+(k===1?1:base))
- const wheels=['Month','Day','Year'].map((label,k)=>{
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.closest('[data-motion=reduce]')
+ const reels=['Month','Day','Year'].map((label,k)=>{
   const wheel=document.createElement('div')
-  wheel.tabIndex=0;wheel.setAttribute('role','spinbutton');wheel.setAttribute('aria-label',label)
+  wheel.tabIndex=0
+  wheel.setAttribute('role','spinbutton')
+  wheel.setAttribute('aria-label',label)
   root.firstElementChild.append(wheel)
-  function move(delta){
-   const max=limits()[k]
-   values[k]=k===2?Math.min(max-1,Math.max(0,values[k]+delta)):(values[k]+delta+max)%max
-   render()
+  const slots=Array.from({length:7},()=>{
+   const slot=document.createElement('span')
+   slot.setAttribute('aria-hidden','true')
+   wheel.append(slot)
+   return slot
+  })
+  const bounded=v=>k===2?clamp(v,0,limit(k)-1):v
+  const wrap=v=>((v%limit(k))+limit(k))%limit(k)
+  let pos=values[k],target=pos,frame=0,drag=null,lastWheel=0,delta=0
+  function paint(){
+   const center=Math.round(pos)
+   slots.forEach((slot,j)=>{
+    const index=center+j-3,d=index-pos,dist=Math.abs(d)
+    const text=bounded(index)!==index?'':name(k,wrap(index))
+    if(slot.textContent!==text)slot.textContent=text
+    slot.style.transform='translateY('+((d-.5)*100)+'%) rotateX('+(-d*18)+'deg) scale('+(1-Math.min(dist,3)*.072)+')'
+    slot.style.opacity=String(Math.max(0,1-dist*.39))
+    slot.classList.toggle('picked',dist<.5)
+   })
+  }
+  function sync(){
+   const v=values[k],offset=k===2?base:1
+   for(const [key,num] of Object.entries({min:offset,max:limit(k)-1+offset,now:v+offset,text:name(k,v)}))wheel.setAttribute('aria-value'+key,num)
+   paint()
+  }
+  function reset(){
+   cancelAnimationFrame(frame);drag=null;delta=0;pos=target=values[k];sync()
+  }
+  function settle(next){
+   cancelAnimationFrame(frame)
+   target=bounded(Math.round(next))
+   values[k]=wrap(target)
+   if(k!==1){
+    const day=values[1]
+    values[1]=Math.min(day,limit(1)-1)
+    if(day!==values[1]||reels[1].max!==limit(1))reels[1].reset()
+   }
+   sync()
+   announce()
+   const from=pos,start=performance.now()
+   const duration=parseFloat(getComputedStyle(root).getPropertyValue('--ag-component-date-reel-snap'))
+   function tick(t){
+    if(!root.isConnected)return
+    const progress=reduced()||from===target?1:clamp((t-start)/duration,0,1)
+    pos=from+(target-from)*(1-Math.pow(1-progress,3))
+    if(progress===1)pos=target=values[k]
+    paint()
+    if(progress<1)frame=requestAnimationFrame(tick)
+   }
+   tick(start)
   }
   wheel.onkeydown=e=>{
-   const delta={ArrowUp:1,ArrowDown:-1,Home:-values[k],End:limits()[k]-1-values[k]}[e.key]
-   if(delta!==undefined){e.preventDefault();move(delta)}
+   const next={ArrowUp:target-1,ArrowDown:target+1,PageUp:target-3,PageDown:target+3,Home:0,End:limit(k)-1}[e.key]
+   if(next!==undefined){e.preventDefault();settle(next)}
   }
-  let start=null,total=0,dragged=false
-  wheel.addEventListener('wheel',e=>{e.preventDefault();total+=e.deltaY;if(Math.abs(total)>=15){move(Math.sign(total));total=0}},{passive:false})
-  wheel.onpointerdown=e=>{start=e.clientY;dragged=false;wheel.setPointerCapture(e.pointerId)}
+  wheel.addEventListener('wheel',e=>{
+   if(e.ctrlKey||drag||!e.deltaY)return
+   e.preventDefault()
+   if(e.timeStamp-lastWheel>160||Math.sign(delta)!==Math.sign(e.deltaY))delta=0
+   lastWheel=e.timeStamp
+   delta+=clamp(e.deltaY*(e.deltaMode?32:1),-100,100)
+   if(Math.abs(delta)>=48){settle(target+Math.sign(delta));delta=0}
+  },{passive:false})
+  wheel.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   cancelAnimationFrame(frame)
+   drag={start:e.clientY,y:e.clientY,time:e.timeStamp,velocity:0,origin:pos,moved:false}
+   wheel.setPointerCapture(e.pointerId)
+  }
   wheel.onpointermove=e=>{
-   if(start===null)return
-   const step=Math.trunc((start-e.clientY)/(wheel.clientHeight/3))
-   if(step){dragged=true;move(step);start=e.clientY}
+   if(!drag||!e.isPrimary)return
+   const step=wheel.clientHeight/5,travel=drag.start-e.clientY
+   if(!drag.moved&&Math.abs(travel)<4)return
+   drag.moved=true
+   const elapsed=Math.max(8,e.timeStamp-drag.time)
+   drag.velocity=.55*drag.velocity+.45*(drag.y-e.clientY)/step/elapsed
+   drag.y=e.clientY;drag.time=e.timeStamp
+   pos=bounded(drag.origin+travel/step)
+   paint()
   }
   wheel.onpointerup=e=>{
-   if(start===null)return
-   const row=Math.floor((e.clientY-wheel.getBoundingClientRect().top)*3/wheel.clientHeight)
-   if(!dragged&&row>=0&&row<=2)move(row-1)
-   start=null
+   if(!drag||!e.isPrimary)return
+   const coast=!reduced()&&e.timeStamp-drag.time<90?clamp(drag.velocity*100,-3,3):0
+   const row=clamp(Math.floor((e.clientY-wheel.getBoundingClientRect().top)*5/wheel.clientHeight)-2,-2,2)
+   const next=drag.moved?pos+coast:Math.round(pos)+row
+   drag=null
+   settle(next)
   }
-  wheel.onpointercancel=()=>start=null
-  return wheel
+  wheel.onpointercancel=wheel.onlostpointercapture=()=>{if(drag)reset()}
+  return {reset,get max(){return Number(wheel.getAttribute('aria-valuemax'))}}
  })
- function render(){
-  const max=limits()
-  values[1]=Math.min(values[1],max[1]-1)
-  wheels.forEach((wheel,k)=>{
-   const v=values[k],offset=k===2?base:1
-   for(const [key,num] of Object.entries({min:offset,max:max[k]-1+offset,now:v+offset,text:name(k,v)}))wheel.setAttribute('aria-value'+key,num)
-   wheel.innerHTML=[-1,0,1].map(i=>'<span aria-hidden="true">'+(k===2&&(v+i<0||v+i>=max[k])?'':name(k,(v+i+max[k])%max[k]))+'</span>').join('')
-  })
-  root.querySelector('.glass-caption').textContent=new Date(base+values[2],values[0],values[1]+1).toLocaleDateString(root.closest('[lang=ar]')?'ar-QA':'en-GB',{dateStyle:'full'})
+ function announce(){
+  root.querySelector('.glass-caption').textContent=new Date(base+values[2],values[0],values[1]+1).toLocaleDateString(ar?'ar-QA':'en-GB',{dateStyle:'full'})
   report(values[2]===0&&values[0]===now.getMonth()&&values[1]===now.getDate()-1?0:1)
  }
- return i=>{const date=new Date(base,now.getMonth(),now.getDate()+(i?7:0));values.splice(0,3,date.getMonth(),date.getDate()-1,date.getFullYear()-base);render()}
+ return i=>{
+  const date=new Date(base,now.getMonth(),now.getDate()+(i?7:0))
+  values.splice(0,3,date.getMonth(),date.getDate()-1,date.getFullYear()-base)
+  reels.forEach(r=>r.reset())
+  announce()
+ }
 })
 glassExample('Action button','Give a frequent action a single round control. This example simulates a microphone without requesting access.','{component.action-button.size} touch target · toggle state',(root,report)=>{
  root.innerHTML='<button type="button" class="liquid-action" aria-label="Microphone preview">'+icon('mic')+'</button><div class="glass-caption" role="status"></div>'
@@ -496,21 +563,28 @@ components.push(['Text input','Use one field style for names, contact details, s
  }
 }])
 const ids=components.map(([name])=>name.toLowerCase().replaceAll(' ','-'))
-function mount(root,id){
+// A plain mount must match the library. Keep form and reading surfaces opaque.
+const glassEligible=new Set(['voice-player','segmented-control','service-card','filter-chips','speech-speed','pagination','notification','glass-orb','tab-bar','slide-to-confirm','date-reel','action-button','badge','button-group','agent-status'])
+function setSurface(root,surface='solid'){
+ if(!['solid','glass','inverse'].includes(surface))throw new RangeError('Unknown Agenty surface '+surface)
+ root.disposeLiquid?.()
+ root.dataset.surface=surface
+ const glass=surface==='glass'&&glassEligible.has(root.dataset.component)
+ root.dataset.lens=glass?'on':'off'
+ root.disposeLiquid=glass&&!root.closest('[data-motion=reduce]')?window.AgentyLiquid?.(root):null
+}
+function mount(root,id,{surface='solid'}={}){
  const index=typeof id==='string'?ids.indexOf(id):id
  if(!Number.isInteger(index)||!components[index])throw new RangeError('Unknown Agenty component '+id)
- root.disposeLiquid?.()
  root.firstElementChild?.voice?.dispose()
  root.classList.add('ag-component')
  root.dataset.component=ids[index]
  root.innerHTML='<div class="card"></div>'
  components[index][3](root.firstChild)
- const solid=['text-input','search','dropdown-menu','chat-composer','language-picker','data-table','comparison-table','feature-cards','plan-cards','footer','empty-state','radio-group','progress','email-field','text-area'].includes(ids[index])
- root.dataset.lens=solid?'off':'on'
- root.disposeLiquid=solid||root.closest('[data-motion=reduce]')?null:window.AgentyLiquid?.(root)
+ setSurface(root,surface)
  const inverse=root.querySelector(".inverse-demo button")
- if(inverse)inverse.onclick=()=>modal("Primary action on dark artwork","<p>The white button stands out against Midnight. On hover it turns Deep Blue and lifts one pixel, just like the primary button. A fine light border keeps the edge visible.</p>")
+ if(inverse)inverse.onclick=()=>modal("Primary action on dark artwork","<p>The white button stands out against Midnight. On hover it stays light and lifts one pixel. The label stays Midnight.</p>")
 }
 
-return {mount,components,ids,segment,icon,siteFooter}
+return {mount,setSurface,components,ids,segment,icon,siteFooter}
 })()

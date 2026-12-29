@@ -2,7 +2,7 @@
 window.AgentyFoundations=[
  {id:'materials',tab:'Glass',title:'Glass materials',use:'Choose the lightest surface that keeps the label readable. Use solid panels for long text and reduced transparency.',avoid:'Avoid stacking glass layers or lowering the opacity of the text itself.',options:[
  ['Clear','Floating navigation over quiet, light artwork.','surface.glass-clear','surface.liquid-filter','surface.liquid-rim'],
- ['Frosted','Default for cards and forms over Signal artwork.','surface.liquid-frost','surface.liquid-filter','surface.liquid-elevation'],
+ ['Frosted','Floating controls over artwork. Keep everyday cards and form fields solid white.','surface.liquid-frost','surface.liquid-filter','surface.liquid-elevation'],
  ['Tinted','A selected item or an active group of controls.','surface.glass-tinted','surface.liquid-filter','semantic.primary'],
  ['Midnight','High-contrast controls on a dark hero. Use white labels.','surface.glass-midnight','semantic.on-primary','surface.liquid-filter'],
  ['Solid','Dense text, detailed tables and accessibility fallback.','semantic.surface','semantic.text','semantic.border']]},
@@ -26,7 +26,8 @@ window.AgentyFoundations=[
  ['Control','A small shift for a hover or a selection.','motion.duration','motion.ease','motion.hover'],
  ['Enter','Introduce a card with a short fade and lift.','motion.appear','motion.enter-ease','motion.offset'],
  ['Expand','Open a panel to fit its content.','motion.expand','motion.disclosure-ease'],
- ['Collapse','Close a panel with a shorter return.','motion.collapse','motion.disclosure-ease']]},
+ ['Collapse','Close a panel with a shorter return.','motion.collapse','motion.disclosure-ease'],
+ ['Feedback','Fade in a result without moving its control.','motion.feedback','motion.ease']]},
  {id:'intelligence',tab:'AI states',title:'Agent activity states',
  signals:[
   {tone:'signal',glyph:'mic',level:0,amplitude:0},

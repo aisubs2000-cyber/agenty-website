@@ -46,6 +46,43 @@ async function main(){
   })
   assert.deepEqual(issues,[])
  }
+ async function checkButtonSizes(){
+  const widths=()=>page.locator('#example-1 .btn').evaluateAll(list=>list.map(b=>b.offsetWidth))
+  const normal=await widths()
+  const presets=page.locator('#component-1 .preview-states button')
+  await presets.nth(4).evaluate(b=>b.click())
+  assert.deepEqual(await widths(),normal)
+  assert.equal(await page.locator('#example-1 [aria-busy=true]').count(),3)
+  await presets.first().evaluate(b=>b.click())
+  assert.equal(await page.locator('#example-1 [aria-busy=true]').count(),0)
+ }
+ await checkButtonSizes()
+ const compareMounts=await page.evaluate(()=>{
+  const root=document.createElement('div')
+  document.body.append(root)
+  const color=node=>getComputedStyle(node.querySelector('.card')).backgroundColor
+  AgentyUI.mount(root,'service-card')
+  const same=color(root)===color(document.querySelector('#example-3'))
+  AgentyUI.setSurface(root,'glass')
+  const glass=root.dataset.lens
+  AgentyUI.mount(root,'text-input',{surface:'glass'})
+  root.querySelector('input').value='Noura'
+  const form=root.dataset.lens
+  AgentyUI.setSurface(root,'inverse')
+  const result=[same,glass,form,getComputedStyle(root).backgroundColor,root.querySelector('input').value]
+  root.remove()
+  return result
+ })
+ assert.deepEqual(compareMounts,[true,'on','off','rgb(1, 4, 50)','Noura'])
+ await page.locator('#glass-mode').click()
+ assert.equal(await page.locator('#example-3').getAttribute('data-lens'),'on')
+ assert.equal(await page.locator('#example-7').getAttribute('data-lens'),'off')
+ await page.locator('#glass-mode').click()
+ assert.equal(await page.locator('#example-3').getAttribute('data-lens'),'off')
+ assert.equal(await page.locator('#art option[value="halo-signal"]').textContent(),'Halo Azure')
+ await page.locator('#template').selectOption('9')
+ await page.waitForSelector('#save-cover:enabled')
+ await page.locator('#template').selectOption('0')
  await checkFields(page)
  const snippet=fs.readFileSync(path.join(__dirname,'exports/Agenty-Design-System.md'),'utf8').split('### Form controls for every generated')[1]
  const standalone=await browser.newPage({viewport:{width:375,height:812}})
@@ -63,15 +100,58 @@ async function main(){
  await page.keyboard.press('Escape')
  assert.equal(await sort.getAttribute('aria-expanded'),'false')
  await sort.evaluate(el=>el.blur())
+ const check=page.locator('#example-11 .task').first()
+ const box=check.locator('input')
+ assert.equal((await box.boundingBox()).width,22)
+ assert.ok((await check.boundingBox()).height>=44)
+ await check.click({position:{x:100,y:20}})
+ assert.equal(await box.isChecked(),true)
+ await box.press('Space')
+ assert.equal(await box.isChecked(),false)
+ const [month,day,year]=await page.locator('#example-24 [role=spinbutton]').all()
+ await month.press('Home')
+ await day.press('End')
+ await month.press('ArrowDown')
+ assert.equal(Number(await day.getAttribute('aria-valuenow')),new Date(Number(await year.getAttribute('aria-valuenow')),2,0).getDate())
+ await day.press('Home')
+ await day.click({position:{x:35,y:154}})
+ assert.equal(await day.getAttribute('aria-valuenow'),'2')
+ for(const number of [15,16]){
+  const head=page.locator('#example-'+number+' thead th').first()
+  assert.equal(await head.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(227, 247, 255)')
+ }
  await shot('covers','#covers')
  await shot('sidebar','aside')
  await shot('buttons','#example-1')
  const primary=page.locator('#example-1 .btn').first()
  const fill=()=>primary.evaluate(b=>[getComputedStyle(b).backgroundColor,getComputedStyle(b).backgroundImage])
- assert.deepEqual(await fill(),['rgb(1, 4, 50)','none'])
+ const featureBlue=await page.locator('#example-18 .diagram svg').first().evaluate(el=>getComputedStyle(el).color)
+ assert.equal(featureBlue,'rgb(0, 25, 98)')
+ const midnight='rgb(1, 4, 50)'
+ assert.deepEqual(await fill(),[midnight,'none'])
+ for(const selector of ['#example-8 .chips [aria-pressed=true]','#example-0 .voice-toggle','#example-27 [aria-pressed=true]']){
+  assert.equal(await page.locator(selector).first().evaluate(el=>getComputedStyle(el).backgroundColor),midnight)
+ }
+ assert.equal(await page.locator('#example-18 h3').first().evaluate(el=>getComputedStyle(el).color),'rgb(1, 4, 50)')
  await primary.hover()
  await page.waitForTimeout(300)
- assert.deepEqual(await fill(),['rgb(0, 25, 98)','none'])
+ assert.deepEqual(await fill(),['rgb(37, 40, 63)','none'])
+ const appearance=el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.boxShadow]}
+ for(const selector of ['.secondary','.inverse']){
+  const action=page.locator('#example-1 '+selector)
+  await action.hover()
+  await page.waitForTimeout(250)
+  assert.deepEqual((await action.evaluate(appearance)).slice(0,2),['rgb(240, 242, 246)','none'])
+ }
+ const track=page.locator('#example-7 .switch')
+ await track.hover()
+ for(const selector of ['#example-7 .switch','#example-7 .card']){
+  assert.deepEqual((await page.locator(selector).evaluate(appearance)).slice(1),['none','none'])
+ }
+ await shot('flat-switch','#example-7')
+ await page.locator('#component-1 .preview-states button').nth(1).click()
+ await shot('soft-hover','#example-1')
+ await page.locator('#component-1 .preview-states button').first().click()
  await page.mouse.move(0,0)
  for(const language of ['en','ar']){
   await page.selectOption('#language',language)
@@ -105,6 +185,7 @@ async function main(){
  for(const id of ['phone','night'])await page.locator('#'+id).click()
  await page.setViewportSize({width:390,height:844})
  await checkFields(page)
+ await checkButtonSizes()
  overflow+=await inspect('mobile')
  await shot('phone','#example-15')
  await page.setViewportSize({width:1366,height:900})
@@ -212,7 +293,7 @@ async function main(){
  const arrows=await page.evaluate(()=>Array.from(document.querySelectorAll('.btn,.pill,.cta,.announce')).filter(b=>b.querySelector('[class*=lucide-arrow],[class*=lucide-chevron]')||/[→←›»]/.test(b.textContent+getComputedStyle(b,'::after').content+getComputedStyle(b,'::before').content)).length)
  assert.equal(arrows,0)
  await page.goto(new URL('exports/Agenty-Design-System.html#halo',base).href)
- await page.frameLocator('#halo-preview').getByRole('button',{name:'Ice',exact:true}).click()
+ await page.frameLocator('#halo-preview').getByRole('button',{name:'Azure',exact:true}).click()
  await page.locator('#template').selectOption('6')
  await page.waitForSelector('#save-cover:enabled')
  console.log('Offline artwork',await page.locator('#dimensions').innerText())

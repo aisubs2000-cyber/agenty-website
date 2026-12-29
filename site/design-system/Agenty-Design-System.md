@@ -1,6 +1,6 @@
 # Agenty Design System
 
-Version 2.1.0 · 736 tokens · 35 components · 147 preview states · English and Arabic
+Version 2.2.4 · 747 tokens · 35 components · 147 preview states · English and Arabic
 
 Attach this file to a new chat for Agenty copy, proposals, campaigns or product design. Start with the [agency brief](#agency-brief) for business context. For visual work, continue to the [design reference](#quick-reference), component states, token catalog and inline SVG signature. The source kit includes fonts, artwork, audio and working code.
 
@@ -10,8 +10,8 @@ Attach this file to a new chat for Agenty copy, proposals, campaigns or product 
 
 - Start with the customer task. Use only these service names in headings: AI Agents, Business Automation, Systems Integration, AI Enablement. Keep service descriptions distinct from use cases.
 - Set English in IBM Plex Sans and Arabic in Almarai. Mirror layout and navigation for Arabic. Preserve the original logo without reversing its paths. Keep the icon on the left of the wordmark.
-- Use Midnight for a primary button on light surfaces, Deep Blue on hover and white for the inverse button. Keep CTA labels free of arrows and chevrons. Preserve a visible focus state.
-- Keep inputs, reading areas and dense tables solid. Use a single frosted layer for short controls. Provide opaque and reduced motion fallbacks.
+- Use Midnight for a primary button on light surfaces, Ink on hover and white for the inverse button. Keep CTA labels free of arrows and chevrons. Preserve a visible focus state.
+- Keep inputs, reading areas and dense tables solid. Default to solid panels. Opt into a single frosted layer only over artwork. Provide opaque and reduced motion fallbacks.
 - Choose one visual family per composition. For signature artwork use the standalone ribbon folds, a crisp diamond print and stronger blue mesh. Do not blur Halo, use the full wordmark as texture or put text inside the exported background.
 - Respect the chosen agent identity across activity changes. Never present a simulated booking, payment, microphone or handoff as real.
 
@@ -23,22 +23,22 @@ Select the artwork, language, format and interaction states that serve the brief
 
 **Agenty · أجينتي · Doha, Qatar**
 
-Agenty helps agencies and businesses put AI to work in operations, finance, sales and client service. We build AI agents, automate routine tasks, connect the tools teams already use and train people to use AI in their daily work.
+Agenty is an AI agency based in Doha. We help businesses in Qatar grow by giving teams more time for customers and less work chasing updates, checking paperwork and copying data between tools.
 
 **Our mission** — “Our mission is to help every business in Qatar grow with AI, from local startups to large enterprises.”
 
 **Our goal** — Help people find answers faster, spend less time on repetitive work and keep teams in sync. A salesperson should be able to draft a quote using approved rates. A finance manager should see a price discrepancy before a payment goes out.
 
-**How we work** — We start with the people doing the job. Together we choose a task, decide what information the AI can access and agree which decisions need a person. We define how to measure the difference, such as time saved or response time, then review real requests with the team and adjust the setup as the work changes.
+**How we work** — We start with one task your team does often. Together we decide what AI can access, when a person needs to step in and how to measure improvement. We test real requests with your team and adjust the setup as your business changes.
 
 ### Four core services
 
 | Service | What we do | What the client controls |
 | --- | --- | --- |
-| [AI Agents](https://aisubs2000-cyber.github.io/agenty-website/#ai-agents) · وكلاء الذكاء الاصطناعي | Build a specialist for a defined role. A purchasing agent can compare supplier offers and pass the relevant details to a reviewer. | Knowledge sources, tools, permissions and decisions that need review. |
-| [Business Automation](https://aisubs2000-cyber.github.io/agenty-website/#automation) · أتمتة الأعمال | Match invoices to purchase orders, follow up on quotes and flag missing documents. | Approval rules and who reviews exceptions. |
-| [Systems Integration](https://aisubs2000-cyber.github.io/agenty-website/#integration) · ربط الأنظمة | Connect sales, project and finance systems so teams enter information once. | Which record to trust, who can edit it and who gets notified when records disagree. |
-| [AI Enablement](https://aisubs2000-cyber.github.io/agenty-website/#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | Train staff on their own requests, review responses together and turn useful examples into reusable templates. | Each team’s languages, access and review process. |
+| [AI Agents](https://aisubs2000-cyber.github.io/agenty-website/#ai-agents) · وكلاء الذكاء الاصطناعي | We build agents for roles in sales, purchasing and customer service. A sales agent drafts a quote using your approved rates. A purchasing agent compares supplier offers against your criteria. | Knowledge sources, tools, permissions and decisions that need review. |
+| [Business Automation](https://aisubs2000-cyber.github.io/agenty-website/#automation) · أتمتة الأعمال | We automate routine checks, follow-ups and approvals. When an invoice differs from the purchase order, the finance manager sees the price difference before payment. | Approval rules and who reviews exceptions. |
+| [Systems Integration](https://aisubs2000-cyber.github.io/agenty-website/#integration) · ربط الأنظمة | We connect your sales, project and finance tools so teams enter information once. When a store makes a sale, the stock count updates across branches and warehouses. | Which record to trust, who can edit it and who gets notified when records disagree. |
+| [AI Enablement](https://aisubs2000-cyber.github.io/agenty-website/#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | We train teams to use AI in Arabic and English with examples from their own work. Staff turn meeting notes into a client email, review it together and save a template for the next meeting. | Each team’s languages, access and review process. |
 
 ### Seven use cases
 
@@ -79,7 +79,7 @@ For writing or strategy:
 
 For design or development:
 
-> Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.
+> Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Start with solid surfaces and preserve button widths while loading. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.
 
 Replace each bracketed phrase. Include approved copy, assets and the destination for each action. For example, “Build an English and Arabic service page for hotel managers in Doha. Show how the receptionist handles a reservation. Use a booking preview and label it clearly.”
 
@@ -91,25 +91,25 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 | Text and canvas | Midnight `#010432` on `#FFFFFF`. Supporting copy uses `#5d6273`. |
 | Content | 90% width, 1120px maximum. Stack at 840px. Keep paragraphs within 75ch. |
 | Primary action | 44px pill, 20px horizontal padding and a clear verb. No directional icons on CTAs. |
-| Feedback | 160ms for controls. 380ms to open and 300ms to close panels. Skip motion when requested. |
-| Icons and imagery | Lucide at 16px inline and 20px for controls. Place interactive elements on a legible frosted or opaque surface. |
+| Feedback | 160ms for controls and 240ms for feedback. 380ms to open and 300ms to close panels. Skip motion when requested. |
+| Icons and imagery | Lucide at 16px inline, 18px for fields and pagination and 20px for controls. Place interactive elements on a legible frosted or opaque surface. |
 
 ### Liquid glass
 
-Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and compact previews only. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Show Signal artwork behind the material in examples. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
+Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and compact previews only. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Use white cards on Mist for everyday examples. Keep switches flat with no shadow, glaze or gradient. Reserve Signal for hero artwork and dedicated glass demonstrations. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
 
 ## Working from this attachment
 
 - Match the existing project and the user's brief. Read the relevant component entries, including their interaction states, before implementing them.
 - With the source kit, load the files in [Implementation](#implementation) and reuse the named components. With only this document, implement the same behavior in the existing framework using the resolved values in the tables. Each component also links to a live example.
-- Use semantic roles for shared choices and component tokens for local overrides. For example, `component.buttons.hover` maps to `--ag-component-buttons-hover` with the resolved value `#001962`. Avoid copying a whole token catalog into each page.
+- Use semantic roles for shared choices and component tokens for local overrides. For example, `component.buttons.hover` maps to `--ag-component-buttons-hover` with the resolved value `#25283F`. Avoid copying a whole token catalog into each page.
 - Keep supplied copy and real destinations intact. If a logo or font file is missing, use the approved SVG or request the relevant kit asset. Label previews and sample records clearly. A demo action must never imply that a booking or payment succeeded.
 - Check [Brand](#brand), [Component catalog](#component-catalog), [Shared state roles](#shared-state-roles) and [Shared token reference](#shared-token-reference) as needed. The [approved signature](#approved-signature) is at the end.
 
 ## Build a page
 
 1. Lead with one specific customer outcome. Give the visitor one main action. Use the dark filled pill for that action and the outlined pill for an alternative.
-2. Keep headings short and place a working example close to the claim. Use real product controls on light frosted panels over a restrained wave background.
+2. Keep headings short and place a working example close to the claim. Use solid controls by default. Reserve optional frosted panels for short controls over artwork.
 3. Start with the semantic roles in the token reference. For each component, check its state list and local tokens before changing shared values.
 4. **Never add arrows or chevrons to calls to action.** This includes buttons, links and announcement banners. Reserve directional icons for controls such as pagination, selection and Back to top. Check the rendered UI, including script-inserted icons and CSS pseudo-elements.
 5. Test a small phone, a wide screen and both writing directions. Review keyboard navigation, reduced motion, focus, error messages, loading and disabled behavior.
@@ -133,8 +133,8 @@ Use the full signature at 130px or wider. The separate wordmark has a minimum wi
 
 | Swatch | Hex | Use |
 | --- | --- | --- |
-| Midnight | `#010432` | Headlines, body text and the filled primary button |
-| Deep Blue | `#001962` | Hover and selection |
+| Midnight | `#010432` | Headlines, body text, dark backgrounds and filled buttons |
+| Deep Blue | `#001962` | Feature icons, selection indicators and progress |
 | Electric Cyan | `#4CB8E5` | Waveform accents and highlights with Midnight text |
 | Signal Ice | `#B2E8FF` | Light highlights with Midnight foreground |
 | White | `#FFFFFF` | Main canvas, cards and text on dark actions |
@@ -227,14 +227,14 @@ Use the filled button on a light surface. On dark artwork start with the white i
 | State | Treatment |
 | --- | --- |
 | Default | `#010432` fill with `#FFFFFF` text. The inverse variant starts with `#FFFFFF` and `#010432` text. |
-| Hover | Use `#001962` with white text and `translateY(-1px)`. Keep a fine light inset edge on the inverse button. |
-| Pressed | Use `#182f78` and `scale(.97)`. |
+| Hover | Use `#25283F` with white text and `translateY(-1px)`. Inverse and secondary buttons stay light with `#f0f2f6` and Midnight text. |
+| Pressed | Primary uses `#010432` with white text. Inverse and secondary use `#e5e6ea` with Midnight text. All use `scale(.97)`. |
 | Keyboard focus | Apply `3px solid #3778cf` with a 3px offset. |
 | Loading or disabled | Keep the button size stable, block repeat submissions and expose the state to assistive technology. |
 
 ### Icons, motion and access
 
-Use Lucide on a 24-unit grid with rounded caps and joins. Use 16px for inline actions, 20px for controls and 26px inside a 56px tile for feature cards. Set a text alternative on icon-only buttons and hide decorative glyphs from screen readers.
+Use Lucide on a 24-unit grid with rounded caps and joins. Use 16px for inline actions, 18px for fields and pagination, 20px for controls and 26px inside a 56px tile for feature cards. Set a text alternative on icon-only buttons and hide decorative glyphs from screen readers.
 
 Keep filter chips separate with 8px gaps and wrap them on narrow screens. Center pagination below its title with a 16px gap. Use solid footer surfaces edge to edge in both themes. Keep a control mounted when its selection changes. Controls transition over 160ms with `cubic-bezier(.22,1,.36,1)`. Accordions and contact dialogs open over 380ms and close over 300ms. Animate the measured height, fade the answer and rotate the vertical stroke. Respect reduced motion and reverse from the current height. Use `border.focus` with a 3px offset, native labels, keyboard access and text feedback in addition to color. Disable nonessential motion when the visitor prefers reduced motion. Start playback on request, pause the previous sample and provide a transcript or captions.
 
@@ -286,15 +286,33 @@ Select a matching preset and edit the headline and caption. Use a single short i
 
 Use the segmented control for views, radio group for one answer and checkboxes for independent choices. Use a switch for immediate settings. Use a comparison table for capabilities and a data table for sortable records. Prefer a status badge for a stable attribute, agent status for live activity and progress only for measured work.
 
+### Lists, tables and dates
+
+Use native checkboxes inside clickable labels. Pair a 22px checkbox with a 44px row. Keep keyboard focus visible. Use pale cyan `#E3F7FF` on table headers, `#CDEAF5` for dividers and `#F1FBFF` for row hover. Keep the cells white at rest.
+
+The date reel uses five visible rows per column and a single glass selection band. Support tapping, dragging, scrolling and arrow keys. Snap over 240ms and remove momentum when reduced motion is requested. Clamp the day to the selected month and year.
+
 ### Preferred scales
 
-Use 8, 12, 16, 24 and 32 px corners for details through hero panels and a pill for actions. Use 16, 20, 24 or 32 px icons for new work. Retain 26 px feature glyphs in existing 56 px tiles. Control heights are 36, 44 and 52 px. Use 160 ms for controls, 240 ms for feedback, 300 ms for exits and 380 ms for expansion. Preserve component-level exceptions.
+Use 8, 12, 16, 24 and 32 px corners for details through hero panels and a pill for actions. Use 16px inline icons, 18px field and pagination icons, 20px control icons and 24px or 32px display icons. Feature tiles use a 26px glyph inside 56px. Text actions use 36px for compact layouts, 44px by default and 52px for large actions. Preserve 40px navigation and close controls and the 48px voice play control. Use 160ms for controls, 240ms for feedback, 300 ms for exits and 380 ms for expansion. Preserve component-level exceptions.
+
+### Surface and implementation rules
+
+Start from the named component and its semantic tokens. Component-specific roles take precedence over general scales. Follow the supplied interaction examples for states. Preserve stable IDs when a display name changes.
+
+| Surface | HTML implementation | Use |
+| --- | --- | --- |
+| Solid | `AgentyUI.mount(root, 'service-card')` | Default for every new component and page. White cards on a neutral background. |
+| Glass | `AgentyUI.mount(root, 'service-card', {surface:'glass'})` | One layer over artwork. Inputs, reading panels, switches and tables remain solid. |
+| Inverse | `AgentyUI.mount(root, 'service-card', {surface:'inverse'})` | Midnight backdrop with light content panels. Use inverse actions directly on Midnight. |
+
+Use `AgentyUI.setSurface(root, 'solid')` to switch without losing input values. For new pages, start with a header, one outcome and primary action, a working example, supporting evidence and a closing action. Keep the same button width through loading. Use a spinner over the original label and block repeat actions. Verify both languages, phone and desktop, focus, reduced motion and a standalone mount before delivery.
 
 ### Halo signature pattern
 
-Use the [Halo studio](https://aisubs2000-cyber.github.io/agenty-website/design-system/#halo) or its [standalone HTML](https://aisubs2000-cyber.github.io/agenty-website/design-system/exports/Agenty-Halo.html) for covers, campaigns and editorial backgrounds. Halo follows the two central curves of the standalone Agenty ribbon icon. Retain the fine printed diamonds and the stronger blue mesh. Keep blur at zero. Never build the pattern from the wordmark or substitute it for the official logo.
+Use the [Halo studio](https://aisubs2000-cyber.github.io/agenty-website/design-system/#halo) or its [standalone HTML](https://aisubs2000-cyber.github.io/agenty-website/design-system/exports/Agenty-Halo.html) for covers, campaigns and editorial backgrounds. Azure is the Halo edition stored under the legacy ID `halo-signal` and `background.halo.signal.*` tokens. Signal by itself means the wave family. Halo follows the two central curves of the standalone Agenty ribbon icon. Retain the fine printed diamonds and the stronger blue mesh. Keep blur at zero. Never build the pattern from the wordmark or substitute it for the official logo.
 
-Choose Midnight or Signal for dark compositions, Ice or Sand for light layouts, Prism or Rose for accents. Use the open area for short copy. Keep the original logo separate, check contrast at the final crop and put dense text on a solid surface. Export the 3200 × 1600 PNG without copy. In the UI kit, open `exports/Agenty-Halo.html` offline.
+Choose Midnight or Azure for dark compositions, Ice or Sand for light layouts, Prism or Rose for accents. Use the open area for short copy. Keep the original logo separate, check contrast at the final crop and put dense text on a solid surface. Export the 3200 × 1600 PNG without copy. In the UI kit, open `exports/Agenty-Halo.html` offline.
 
 ### Wave backgrounds and glass orbs
 
@@ -362,7 +380,7 @@ Choose the lightest surface that keeps the label readable. Use solid panels for 
 | Variant | Example or purpose | CSS tokens |
 | --- | --- | --- |
 | Clear | Floating navigation over quiet, light artwork. | `var(--ag-surface-glass-clear)` · `var(--ag-surface-liquid-filter)` · `var(--ag-surface-liquid-rim)` |
-| Frosted | Default for cards and forms over Signal artwork. | `var(--ag-surface-liquid-frost)` · `var(--ag-surface-liquid-filter)` · `var(--ag-surface-liquid-elevation)` |
+| Frosted | Floating controls over artwork. Keep everyday cards and form fields solid white. | `var(--ag-surface-liquid-frost)` · `var(--ag-surface-liquid-filter)` · `var(--ag-surface-liquid-elevation)` |
 | Tinted | A selected item or an active group of controls. | `var(--ag-surface-glass-tinted)` · `var(--ag-surface-liquid-filter)` · `var(--ag-semantic-primary)` |
 | Midnight | High-contrast controls on a dark hero. Use white labels. | `var(--ag-surface-glass-midnight)` · `var(--ag-semantic-on-primary)` · `var(--ag-surface-liquid-filter)` |
 | Solid | Dense text, detailed tables and accessibility fallback. | `var(--ag-semantic-surface)` · `var(--ag-semantic-text)` · `var(--ag-semantic-border)` |
@@ -411,6 +429,7 @@ Match timing to the size of the change. Let users reverse an interaction before 
 | Enter | Introduce a card with a short fade and lift. | `var(--ag-motion-appear)` · `var(--ag-motion-enter-ease)` · `var(--ag-motion-offset)` |
 | Expand | Open a panel to fit its content. | `var(--ag-motion-expand)` · `var(--ag-motion-disclosure-ease)` |
 | Collapse | Close a panel with a shorter return. | `var(--ag-motion-collapse)` · `var(--ag-motion-disclosure-ease)` |
+| Feedback | Fade in a result without moving its control. | `var(--ag-motion-feedback)` · `var(--ag-motion-ease)` |
 
 ### Agent activity states
 
@@ -486,8 +505,8 @@ Use a filled pill for the main action, an outline for a second choice and a whit
 | `component.buttons.secondary-fill` | color | `#FFFFFF` | `{semantic.surface}` |
 | `component.buttons.secondary-border` | color | `#e5e6ea` | `{semantic.border}` |
 | `component.buttons.secondary-text` | color | `#010432` | `{semantic.text}` |
-| `component.buttons.hover` | color | `#001962` | `{semantic.action-hover}` |
-| `component.buttons.pressed` | color | `#182f78` | `{semantic.action-pressed}` |
+| `component.buttons.hover` | color | `#25283F` | `{semantic.action-hover}` |
+| `component.buttons.pressed` | color | `#010432` | `{semantic.action-pressed}` |
 | `component.buttons.weight` | number | `500` | `{weight.medium}` |
 | `component.buttons.label` | dimension | `15px` | `{font-size.15}` |
 | `component.buttons.gap` | dimension | `9px` | `{space.9}` |
@@ -496,12 +515,14 @@ Use a filled pill for the main action, an outline for a second choice and a whit
 | `component.buttons.focus` | border | `3px solid #3778cf` | `{border.focus}` |
 | `component.buttons.loading-opacity` | number | `.82` | `{semantic.busy-opacity}` |
 | `component.buttons.loading-size` | dimension | `16px` | `{icon.inline}` |
-| `component.buttons.secondary-hover` | color | `#e8edf6` | `{semantic.action-secondary-hover}` |
-| `component.buttons.secondary-pressed` | color | `#cbdaf2` | `{semantic.action-secondary-pressed}` |
-| `component.buttons.secondary-pressed-border` | color | `#9dafc8` | `{color.silver-500}` |
+| `component.buttons.secondary-hover` | color | `#f0f2f6` | `{semantic.action-secondary-hover}` |
+| `component.buttons.secondary-pressed` | color | `#e5e6ea` | `{semantic.action-secondary-pressed}` |
+| `component.buttons.secondary-pressed-border` | color | `#cdd1dc` | `{color.slate-300}` |
 | `component.buttons.inverse-fill` | color | `#FFFFFF` | `{color.white}` |
 | `component.buttons.inverse-text` | color | `#010432` | `{color.midnight}` |
 | `component.buttons.inverse-ring` | color | `#ffffff80` | `{color.white-50}` |
+| `component.buttons.small-height` | dimension | `36px` | `{size.36}` |
+| `component.buttons.large-height` | dimension | `52px` | — |
 
 ### 03 / Segmented control · `segmented-control`
 
@@ -524,7 +545,7 @@ Switch related views in place. Keep the labels short and show a single active ch
 | `component.segmented-control.selected` | color | `#FFFFFF` | `{semantic.surface}` |
 | `component.segmented-control.shadow` | shadow | `0 1px 4px #01043220` | `{shadow.selection}` |
 | `component.segmented-control.text` | color | `#5d6273` | `{semantic.text-muted}` |
-| `component.segmented-control.selected-text` | color | `#010432` | `{semantic.text}` |
+| `component.segmented-control.selected-text` | color | `#001962` | `{semantic.primary}` |
 
 ### 04 / Service card · `service-card`
 
@@ -693,7 +714,7 @@ Email input · inline feedback
 
 Show how many steps remain in a short setup process.
 
-Native checkboxes · live progress
+22px checkboxes · 44px tap rows · live progress
 
 **States** · Empty · Partial · Complete · Disabled
 
@@ -704,6 +725,9 @@ Native checkboxes · live progress
 | `component.checklist.gap` | dimension | `10px` | `{space.10}` |
 | `component.checklist.check` | color | `#001962` | `{semantic.primary}` |
 | `component.checklist.progress` | dimension | `20px` | `{font-size.20}` |
+| `component.checklist.size` | dimension | `22px` | `{size.22}` |
+| `component.checklist.target` | dimension | `44px` | `{size.44}` |
+| `component.checklist.radius` | dimension | `6px` | — |
 
 ### 13 / Pagination · `pagination`
 
@@ -783,7 +807,7 @@ Category tabs · dotted rows · labeled checkmarks
 | `component.comparison-table.check` | color | `#001962` | `{semantic.primary}` |
 | `component.comparison-table.unavailable` | color | `#808899` | `{color.slate-500}` |
 | `component.comparison-table.tab-gap` | dimension | `18px` | `{space.18}` |
-| `component.comparison-table.divider` | border | `1px dashed #dadce3` | `{size.1} dashed {table.line}` |
+| `component.comparison-table.divider` | border | `1px dashed #CDEAF5` | `{size.1} dashed {table.line}` |
 
 ### 17 / Data table · `data-table`
 
@@ -805,7 +829,7 @@ Sortable headings · text status labels
 | `component.data-table.testing` | color | `#fff0d5` | `{semantic.pending}` |
 | `component.data-table.draft` | color | `#f5f6f8` | `{semantic.surface-muted}` |
 | `component.data-table.placeholder` | dimension | `150px` | `{size.150}` |
-| `component.data-table.divider` | border | `1px dashed #dadce3` | `{size.1} dashed {table.line}` |
+| `component.data-table.divider` | border | `1px dashed #CDEAF5` | `{size.1} dashed {table.line}` |
 
 ### 18 / Plan cards · `plan-cards`
 
@@ -876,7 +900,7 @@ Three link groups · responsive columns
 | `component.footer.dark-fill` | color | `#010432` | `{semantic.text}` |
 | `component.footer.dark-text` | color | `#FFFFFF` | `{semantic.on-primary}` |
 | `component.footer.dark-label` | color | `#B2E8FF` | `{semantic.highlight}` |
-| `component.footer.link` | color | `#1258a7` | `{semantic.link}` |
+| `component.footer.link` | color | `#001962` | `{semantic.link}` |
 | `component.footer.icon` | dimension | `14px` | `{icon.small}` |
 | `component.footer.gap` | dimension | `24px` | `{space.24}` |
 | `component.footer.padding` | dimension | `48px` | `{space.48}` |
@@ -960,9 +984,9 @@ Filter a small directory as the visitor types. Keep a clear way back to the full
 
 [Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-24) · `AgentyUI.mount(root, 'date-reel')`
 
-Pick a date for a sample call. Swipe a column, use the mouse wheel or press the up and down keys.
+Tap a visible date, drag a column or scroll. Use arrow keys for one step and Home or End for the limits.
 
-42px rows · calendar-aware day limits
+44px rows · momentum and snap · calendar-aware days
 
 **States** · Today · Selected · Disabled
 
@@ -970,7 +994,9 @@ Pick a date for a sample call. Swipe a column, use the mouse wheel or press the 
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
-| `component.date-reel.row` | dimension | `42px` | `{size.42}` |
+| `component.date-reel.row` | dimension | `44px` | `{size.44}` |
+| `component.date-reel.fill` | color | `#F0F2F6CC` | — |
+| `component.date-reel.snap` | duration | `240ms` | `{motion.feedback}` |
 
 ### 26 / Action button · `action-button`
 
@@ -1166,19 +1192,19 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `semantic.border` | color | `#e5e6ea` | `{color.slate-100}` |
 | `semantic.border-field` | color | `#cdd1dc` | `{color.slate-300}` |
 | `semantic.action` | color | `#010432` | `{color.midnight}` |
-| `semantic.action-hover` | color | `#001962` | `{color.deep-blue}` |
-| `semantic.action-pressed` | color | `#182f78` | `{color.blue-800}` |
-| `semantic.action-secondary-hover` | color | `#e8edf6` | `{color.blue-50}` |
-| `semantic.action-secondary-pressed` | color | `#cbdaf2` | `{color.blue-300}` |
+| `semantic.action-hover` | color | `#25283F` | `{color.ink}` |
+| `semantic.action-pressed` | color | `#010432` | `{color.midnight}` |
+| `semantic.action-secondary-hover` | color | `#f0f2f6` | `{color.cloud-100}` |
+| `semantic.action-secondary-pressed` | color | `#e5e6ea` | `{color.slate-100}` |
 | `semantic.focus` | color | `#3778cf` | `{color.blue-500}` |
-| `semantic.link` | color | `#1258a7` | `{color.blue-600}` |
+| `semantic.link` | color | `#001962` | `{semantic.primary}` |
 | `semantic.selection` | color | `#e7eefb` | `{color.blue-100}` |
 | `semantic.error` | color | `#a72035` | `{color.red-700}` |
 | `semantic.error-border` | color | `#bc283a` | `{color.red-600}` |
 | `semantic.success` | color | `#166446` | `{color.green-700}` |
 | `semantic.pending` | color | `#fff0d5` | `{color.amber-100}` |
 | `semantic.backdrop` | color | `#01043255` | `{color.cloud-400}` |
-| `semantic.surface-hover` | color | `#f5faff` | `{color.sky-50}` |
+| `semantic.surface-hover` | color | `#f5f6f8` | `{color.mist}` |
 | `semantic.surface-selected` | color | `#dff3ff` | `{color.sky-200}` |
 | `semantic.focus-width` | dimension | `3px` | `{size.3}` |
 | `semantic.focus-offset` | dimension | `3px` | `{size.3}` |
@@ -1232,14 +1258,14 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `surface.shadow` | shadow | `0 14px 38px #00196221,0 2px 5px #0019620a` | `{shadow.raised}` |
 | `surface.sample-shadow` | shadow | `0 3px 12px #01043209` | `{shadow.panel}` |
 | `surface.width` | dimension | `464px` | — |
-| `surface.liquid-frost` | color | `#F7FBFFC2` | — |
+| `surface.liquid-frost` | color | `#FFFFFFE8` | — |
 | `surface.liquid-rim` | color | `#FFFFFFDB` | — |
-| `surface.liquid-wash` | color | `#E6F1FF70` | — |
-| `surface.liquid-filter` | filter | `blur(20px) saturate(145%)` | — |
-| `surface.liquid-elevation` | shadow | `inset 0 1px 1px #FFFFFF, inset 0 -1px 2px #0019621A, 0 12px 36px #00196221, 0 2px 5px #0019620D` | — |
-| `surface.liquid-glaze` | gradient | `linear-gradient(165deg, #FFFFFF9C, #FFFFFF18 43%, #B2E8FF24)` | — |
-| `surface.liquid-tint` | gradient | `linear-gradient(175deg, #FFFFFF30, #FFFFFF00 56%, #4CB8E52E)` | — |
-| `surface.liquid-control` | shadow | `inset 0 1px 1px #FFFFFF99, inset 0 -1px 1px #00196236, 0 3px 9px #00196217` | — |
+| `surface.liquid-wash` | color | `#F1F1F3ED` | — |
+| `surface.liquid-filter` | filter | `blur(20px) saturate(105%)` | — |
+| `surface.liquid-elevation` | shadow | `inset 0 1px 1px #FFFFFF80, 0 4px 16px #1818200A` | — |
+| `surface.liquid-glaze` | gradient | `linear-gradient(165deg, #FFFFFF99, #FFFFFF14 43%, #FFFFFF00)` | — |
+| `surface.liquid-tint` | gradient | `linear-gradient(175deg, #FFFFFF14, #FFFFFF00 56%)` | — |
+| `surface.liquid-control` | shadow | `0 1px 3px #18182012` | — |
 | `surface.glass-clear` | color | `#FFFFFF66` | — |
 | `surface.glass-tinted` | color | `#B2E8FFCC` | — |
 | `surface.glass-midnight` | color | `#010432E6` | — |
@@ -1281,9 +1307,9 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
-| `table.header` | color | `#f7f8fa` | `{color.silver-100}` |
-| `table.line` | color | `#dadce3` | `{color.silver-300}` |
-| `table.row-hover` | color | `#f5faff` | `{semantic.surface-hover}` |
+| `table.header` | color | `#E3F7FF` | `{color.cyan-100}` |
+| `table.line` | color | `#CDEAF5` | `{color.cyan-200}` |
+| `table.row-hover` | color | `#F1FBFF` | `{color.cyan-50}` |
 | `table.cell-x` | dimension | `10px` | `{space.10}` |
 | `table.cell-y` | dimension | `15px` | `{space.15}` |
 | `table.font-size` | dimension | `15px` | `{font-size.15}` |
@@ -1514,6 +1540,10 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `color.white-9` | color | `#ffffff16` | — |
 | `color.white-50` | color | `#ffffff80` | — |
 | `color.white-22` | color | `#ffffff38` | — |
+| `color.ink` | color | `#25283F` | — |
+| `color.cyan-50` | color | `#F1FBFF` | — |
+| `color.cyan-100` | color | `#E3F7FF` | — |
+| `color.cyan-200` | color | `#CDEAF5` | — |
 
 ### Gradient
 

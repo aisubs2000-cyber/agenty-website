@@ -86,7 +86,13 @@ switcher('rtl',active=>{
  if(ar)document.querySelectorAll(scopes).forEach(localize)
 })
 switcher('phone',active=>library.toggleAttribute('data-phone',active))
-switcher('night',active=>library.toggleAttribute('data-night',active))
+for(const [id,mode,other] of [['night','inverse','glass-mode'],['glass-mode','glass','night']]){
+ switcher(id,active=>{
+  document.getElementById(other).setAttribute('aria-pressed','false')
+  library.dataset.surface=active?mode:'solid'
+  for(const sample of library.querySelectorAll('.sample'))AgentyUI.setSurface(sample,library.dataset.surface)
+ })
+}
 switcher('still',active=>{
  document.body.dataset.motion=active?'reduce':'normal'
  document.dispatchEvent(new Event('agenty-motion'))

@@ -7,7 +7,7 @@ const editions=[
  ['Prism',...palette['prism'],.83,.29,-.65],
  ['Sand',...palette['sand'],.86,.68,.28,true],
  ['Rose',...palette['rose'],.88,.54,.72],
- ['Signal',...palette['signal'],.91,.76,-.24]
+ ['Azure',...palette['signal'],.91,.76,-.24]
 ]
 const folds=[[["M",70,34],["C",33,34,0,50,0,68],["C",0,75,4,81,10,86],["C",23,73,45,67,70,67]],[["M",130,53],["C",136,58,140,64,140,71],["C",140,90,108,107,70,107],["L",70,74],["C",97,74,119,66,130,53]]]
 // Sample each cubic along its original outline, with equal spacing by distance.
@@ -99,5 +99,5 @@ function render(canvas,edition){
  c.putImageData(pixels,0,0)
 }
 
-window.paintHalo=(canvas,tone)=>render(canvas,editions.find(e=>e[0].toLowerCase()===tone))
+window.paintHalo=(canvas,tone)=>render(canvas,editions.find(e=>e[0].toLowerCase()===(tone==="signal"?"azure":tone)))
 })()

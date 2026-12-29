@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenty Design System</title><link rel="alternate" type="application/json" title="Agenty AI manifest" href="design-system.json"><link rel="icon" href="assets/logo/agenty-symbol-dark.svg"><link rel="stylesheet" href="brand-tokens.css?v=agenty20"><link rel="stylesheet" href="system.css?v=agenty20"><link rel="stylesheet" href="interactions.css?v=agenty20"><script defer src="glass.js?v=agenty20"></script><script defer src="interactions.js?v=agenty20"></script><script defer src="foundations.js?v=agenty20"></script><script defer src="components.js?v=agenty20"></script><script defer src="lucide-catalog.js?v=agenty20"></script><script defer src="states.js?v=agenty20"></script><script defer src="token-index.js?v=agenty20"></script><script defer src="release.js?v=agenty20"></script><script defer src="system.js?v=agenty20"></script><script defer src="inspector.js?v=agenty20"></script><script defer src="halo-paint.js?v=agenty20"></script><script defer src="studio.js?v=agenty20"></script><script defer src="arabic.js?v=agenty20"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenty Design System</title><link rel="alternate" type="application/json" title="Agenty AI manifest" href="design-system.json"><link rel="icon" href="assets/logo/agenty-symbol-dark.svg"><link rel="stylesheet" href="brand-tokens.css?v=agenty2.2.4"><link rel="stylesheet" href="system.css?v=agenty2.2.4"><link rel="stylesheet" href="interactions.css?v=agenty2.2.4"><script defer src="glass.js?v=agenty2.2.4"></script><script defer src="interactions.js?v=agenty2.2.4"></script><script defer src="foundations.js?v=agenty2.2.4"></script><script defer src="components.js?v=agenty2.2.4"></script><script defer src="lucide-catalog.js?v=agenty2.2.4"></script><script defer src="states.js?v=agenty2.2.4"></script><script defer src="token-index.js?v=agenty2.2.4"></script><script defer src="release.js?v=agenty2.2.4"></script><script defer src="system.js?v=agenty2.2.4"></script><script defer src="inspector.js?v=agenty2.2.4"></script><script defer src="halo-paint.js?v=agenty2.2.4"></script><script defer src="studio.js?v=agenty2.2.4"></script><script defer src="arabic.js?v=agenty2.2.4"></script></head>
 <body id="overview"><aside><div class="brandrow"><a href="#overview"><img src="assets/logo/agenty-symbol-dark.svg" width="22" alt="Agenty">Design System</a><a class="btn quick-md" href="Agenty-Design-System.md" download aria-label="Download Markdown for AI chats">Get .md</a><button id="menu" aria-controls="rail" aria-expanded="false" aria-label="Toggle navigation" data-icon="menu"></button></div>
 <div id="rail"><nav aria-label="Documentation">
 <a href="#overview" data-mark="layout-grid">Overview</a>
@@ -21,7 +21,7 @@
 <h2 id="ai-title">Use with AI</h2>
 <p>Attach the Markdown file to a new chat. Copy this prompt and fill in the brackets.</p>
 <div class="prompt-panel">
-<p id="starter-prompt" tabindex="0">Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.</p>
+<p id="starter-prompt" tabindex="0">Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Start with solid surfaces and preserve button widths while loading. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.</p>
 <div class="prompt-actions">
 <a class="btn" href="Agenty-Design-System.md" download>Download Markdown</a>
 <button class="btn secondary" id="copy-prompt" type="button">Copy prompt</button>
@@ -33,7 +33,18 @@
 <a href="https://aisubs2000-cyber.github.io/agenty-website/design-system/Agenty-Design-System.html" download id="get-offline">Offline showcase (.html)</a>
 </div>
 </section>
-<section id="agency"><h2>About Agenty</h2><p>We help businesses in Qatar grow with AI. Based in Doha, we build agents, automate routine work and connect the tools teams already use.</p><div class="v-grid" id="services-list"></div></section>
+<section id="agency">
+<h2>About Agenty</h2>
+<p id="agency-intro">Agenty is an AI agency based in Doha. We help businesses in Qatar grow by giving teams more time for customers and less work chasing updates, checking paperwork and copying data between tools.</p>
+<div class="v-grid" id="services-list">
+<div><h3>AI Agents</h3><p>We build agents for roles in sales, purchasing and customer service. A sales agent drafts a quote using your approved rates. A purchasing agent compares supplier offers against your criteria.</p></div>
+<div><h3>Business Automation</h3><p>We automate routine checks, follow-ups and approvals. When an invoice differs from the purchase order, the finance manager sees the price difference before payment.</p></div>
+<div><h3>Systems Integration</h3><p>We connect your sales, project and finance tools so teams enter information once. When a store makes a sale, the stock count updates across branches and warehouses.</p></div>
+<div><h3>AI Enablement</h3><p>We train teams to use AI in Arabic and English with examples from their own work. Staff turn meeting notes into a client email, review it together and save a template for the next meeting.</p></div>
+</div>
+<h3>How we work</h3>
+<p id="agency-approach">We start with one task your team does often. Together we decide what AI can access, when a person needs to step in and how to measure improvement. We test real requests with your team and adjust the setup as your business changes.</p>
+</section>
 <section id="brand-guidelines">
 <h2>Brand guidelines</h2>
 <p class="brand-intro">Agenty helps businesses automate everyday work with AI. Based in Doha, we connect AI to the tools teams already use and manage it as they grow.</p>
@@ -47,7 +58,7 @@
 <div class="brand-panel" hidden>
 <h3>Core palette</h3>
 <div id="brand-colors"></div>
-<p>Use Midnight for text and primary buttons. Use Deep Blue for hover and selection. Pair Electric Cyan and Signal Ice with Midnight text. Keep warm accents and Prism in decorative backgrounds.</p>
+<p>Use Midnight for text, dark backgrounds and filled buttons. Use Deep Blue for feature icons, selection indicators and progress. On hover, primary buttons shift to Ink (#25283F). Pair Electric Cyan and Signal Ice with Midnight text. Keep warm accents and Prism in decorative backgrounds.</p>
 <h3>Typography</h3>
 <div class="brand-pair">
 <div><small>English · IBM Plex Sans</small><strong>Start a project</strong><span>Regular · Medium · Semibold · Bold</span></div>
@@ -76,7 +87,7 @@
 </section>
 <section id="identity-system"><h2>Visual identity</h2><p>Choose one artwork family per composition. Keep the original logo separate, with room for a short headline.</p><div id="families" class="v-grid"></div></section>
 <section id="halo"><div class="row gallery-head"><h2>Halo</h2><a class="btn secondary end" href="exports/Agenty-Halo.html" download>Download Halo studio</a></div>
-<p>Choose an edition to preview the ribbon pattern. Blue mesh is on by default. Save a 3200 × 1600 PNG without the text or logo.</p>
+<p>Choose an edition to preview the ribbon pattern. Azure is the bright blue Halo edition. Signal is the separate wave family. Blue mesh is on by default. Save a 3200 × 1600 PNG without the text or logo.</p>
 <iframe id="halo-preview" src="exports/Agenty-Halo.html" title="Halo background studio" loading="lazy" style="display:block;width:100%;height:920px;border:0;margin-top:24px"></iframe></section>
 <section id="backgrounds"><div class="row gallery-head"><h2>Backgrounds</h2><button class="btn secondary end" id="text-preview" aria-pressed="false">Preview text</button></div><p>Choose a background to preview it in the overview, or download the full 2560 × 1024 image.</p><div id="gallery"></div></section>
 <section id="arc"><h2>Arc and textures</h2><p>Choose an image to download the original PNG. Use a quiet crop for long titles and leave dense text on a solid surface.</p><div id="arc-grid" class="v-grid"></div></section>
@@ -99,14 +110,14 @@
 <h3>Access and motion</h3><p>Use visible keyboard focus, text labels for status, transcripts and captioned video. Keep controls legible on the final crop. Respect reduced motion and provide solid surfaces when transparency is reduced.</p></section>
 <section id="icons">
 <h2>Icons</h2>
-<p>Use Lucide at 16px for compact actions, 20px for controls and 26px for feature cards. Select an icon to copy or download its SVG.</p>
+<p>Use Lucide at 16px for compact actions, 18px for fields and pagination, 20px for controls and 26px for feature cards. Select an icon to copy or download its SVG.</p>
 <div class="finder"><label class="field-search"><i data-icon="search"></i><input class="field" type="search" placeholder="Search icons" aria-label="Search Lucide icons" id="find-icon"></label><span id="matches" role="status"></span></div>
 <div id="glyphs"></div>
 <div class="icon-foot"><a href="https://lucide.dev/icons/" target="_blank" rel="noopener">Lucide 1.96.0</a><a href="assets/fonts/lucide.woff2" download>Icon font <i data-icon="download"></i></a><button class="btn secondary" id="more-icons">Show more</button></div>
 </section>
-<section id="components"><h2>Components</h2><p>Settings apply to every component preview. Sample recordings stay in their original language.</p>
+<section id="components"><h2>Components</h2><p>Solid is the default. Select Glass or Inverse to change the backdrop. Select it again to return to Solid. Sample recordings stay in their original language.</p>
 <div class="v-tools" id="preview-options" role="group" aria-label="Component preview settings">
-<button aria-pressed="false" id="rtl">Arabic · RTL</button><button aria-pressed="false" id="phone">Phone</button><button aria-pressed="false" id="night">Dark surface</button><button aria-pressed="false" id="still">Reduce motion</button>
+<button aria-pressed="false" id="rtl">Arabic · RTL</button><button aria-pressed="false" id="phone">Phone</button><button aria-pressed="false" id="glass-mode">Glass</button><button aria-pressed="false" id="night">Inverse</button><button aria-pressed="false" id="still">Reduce motion</button>
 </div><div id="library"></div></section>
 <section id="patterns"><h2>Page patterns</h2><div class="v-grid" id="recipes"></div></section>
 <section id="guidelines">
@@ -170,7 +181,7 @@
 </div>
 </section>
 <section id="resources"><h2>Downloads and changes</h2><div class="v-tools"><a class="btn" href="Agenty-Design-System.md" download>AI Markdown</a><a class="btn secondary" download href="Agenty-UI.zip">Source kit</a><a class="btn secondary" download href="design-system.json">AI manifest</a></div>
-<h3 id="version"></h3><p>One field style for inputs, search, text areas and dropdowns. The text input includes focus, filled, error, read-only and disabled examples. Existing component links and token names remain available.</p>
+<h3 id="version"></h3><p>Midnight buttons with Deep Blue accents. Larger checklist targets, a glass date reel with smooth scrolling and pale cyan table accents. One field style for inputs, search, text areas and dropdowns. The text input includes focus, filled, error, read-only and disabled examples. Existing component links and token names remain available.</p>
 <h3>1.4.0</h3><p>Introduced Halo, Liquid Glass controls and the foundation lab.</p></section>
 </main>
 <footer class="wrap ag-foot" id="footer"></footer>

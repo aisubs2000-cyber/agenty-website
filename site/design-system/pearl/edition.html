@@ -61,7 +61,7 @@ const editions=[
  ['Prism',...palette['prism'],.83,.29,-.65],
  ['Sand',...palette['sand'],.86,.68,.28,true],
  ['Rose',...palette['rose'],.88,.54,.72],
- ['Signal',...palette['signal'],.91,.76,-.24]
+ ['Azure',...palette['signal'],.91,.76,-.24]
 ]
 const folds=RIBBON_PATHS
 // Sample each cubic along its original outline, with equal spacing by distance.
@@ -158,7 +158,7 @@ function select(i){
  const e=editions[i]
  render($('hero'),e)
  $('name').textContent=e[0]
- $('hero').setAttribute('aria-label',e[0]+' Pearl Grid')
+ $('hero').setAttribute('aria-label','Halo '+e[0])
  $('brand').src=e[8]?'DARKLOGO':'LIGHTLOGO'
  $('brand').parentElement.style.color=e[8]?'#010432':'white'
  $('hero').parentElement.style.setProperty('--ground',e[1])

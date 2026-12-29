@@ -44,7 +44,11 @@
     "white-44": "#ffffff70",
     "white-9": "#ffffff16",
     "white-50": "#ffffff80",
-    "white-22": "#ffffff38"
+    "white-22": "#ffffff38",
+    "ink": "#25283F",
+    "cyan-50": "#F1FBFF",
+    "cyan-100": "#E3F7FF",
+    "cyan-200": "#CDEAF5"
   },
   "size": {
     "1": "1px",
@@ -537,19 +541,19 @@
     "border": "slate-100",
     "border-field": "slate-300",
     "action": "midnight",
-    "action-hover": "deep-blue",
-    "action-pressed": "blue-800",
-    "action-secondary-hover": "blue-50",
-    "action-secondary-pressed": "blue-300",
+    "action-hover": "ink",
+    "action-pressed": "midnight",
+    "action-secondary-hover": "cloud-100",
+    "action-secondary-pressed": "slate-100",
     "focus": "blue-500",
-    "link": "blue-600",
+    "link": "#001962",
     "selection": "blue-100",
     "error": "red-700",
     "error-border": "red-600",
     "success": "green-700",
     "pending": "amber-100",
     "backdrop": "cloud-400",
-    "surface-hover": "sky-50",
+    "surface-hover": "mist",
     "surface-selected": "sky-200",
     "focus-width": "3px",
     "focus-offset": "3px",
@@ -597,14 +601,14 @@
     "shadow": "0 14px 38px #00196221,0 2px 5px #0019620a",
     "sample-shadow": "0 3px 12px #01043209",
     "width": "464px",
-    "liquid-frost": "#F7FBFFC2",
+    "liquid-frost": "#FFFFFFE8",
     "liquid-rim": "#FFFFFFDB",
-    "liquid-wash": "#E6F1FF70",
-    "liquid-filter": "blur(20px) saturate(145%)",
-    "liquid-elevation": "inset 0 1px 1px #FFFFFF, inset 0 -1px 2px #0019621A, 0 12px 36px #00196221, 0 2px 5px #0019620D",
-    "liquid-glaze": "linear-gradient(165deg, #FFFFFF9C, #FFFFFF18 43%, #B2E8FF24)",
-    "liquid-tint": "linear-gradient(175deg, #FFFFFF30, #FFFFFF00 56%, #4CB8E52E)",
-    "liquid-control": "inset 0 1px 1px #FFFFFF99, inset 0 -1px 1px #00196236, 0 3px 9px #00196217",
+    "liquid-wash": "#F1F1F3ED",
+    "liquid-filter": "blur(20px) saturate(105%)",
+    "liquid-elevation": "inset 0 1px 1px #FFFFFF80, 0 4px 16px #1818200A",
+    "liquid-glaze": "linear-gradient(165deg, #FFFFFF99, #FFFFFF14 43%, #FFFFFF00)",
+    "liquid-tint": "linear-gradient(175deg, #FFFFFF14, #FFFFFF00 56%)",
+    "liquid-control": "0 1px 3px #18182012",
     "glass-clear": "#FFFFFF66",
     "glass-tinted": "#B2E8FFCC",
     "glass-midnight": "#010432E6"
@@ -630,9 +634,9 @@
     "menu-gap": "8px"
   },
   "table": {
-    "header": "#f7f8fa",
-    "line": "#dadce3",
-    "row-hover": "#f5faff",
+    "header": "#E3F7FF",
+    "line": "#CDEAF5",
+    "row-hover": "#F1FBFF",
     "cell-x": "10px",
     "cell-y": "15px",
     "font-size": "15px",
@@ -663,8 +667,8 @@
       "secondary-fill": "#FFFFFF",
       "secondary-border": "#e5e6ea",
       "secondary-text": "#010432",
-      "hover": "#001962",
-      "pressed": "#182f78",
+      "hover": "#25283F",
+      "pressed": "#010432",
       "weight": "500",
       "label": "15px",
       "gap": "9px",
@@ -673,12 +677,14 @@
       "focus": "3px solid #3778cf",
       "loading-opacity": ".82",
       "loading-size": "16px",
-      "secondary-hover": "#e8edf6",
-      "secondary-pressed": "#cbdaf2",
-      "secondary-pressed-border": "#9dafc8",
+      "secondary-hover": "#f0f2f6",
+      "secondary-pressed": "#e5e6ea",
+      "secondary-pressed-border": "#cdd1dc",
       "inverse-fill": "#FFFFFF",
       "inverse-text": "#010432",
-      "inverse-ring": "#ffffff80"
+      "inverse-ring": "#ffffff80",
+      "small-height": "36px",
+      "large-height": "52px"
     },
     "chat-composer": {
       "send-size": "44px",
@@ -689,7 +695,10 @@
     "checklist": {
       "gap": "10px",
       "check": "#001962",
-      "progress": "20px"
+      "progress": "20px",
+      "size": "22px",
+      "target": "44px",
+      "radius": "6px"
     },
     "comparison-table": {
       "marker": "24px",
@@ -699,7 +708,7 @@
       "check": "#001962",
       "unavailable": "#808899",
       "tab-gap": "18px",
-      "divider": "1px dashed #dadce3"
+      "divider": "1px dashed #CDEAF5"
     },
     "data-table": {
       "sort-size": "14px",
@@ -708,7 +717,7 @@
       "testing": "#fff0d5",
       "draft": "#f5f6f8",
       "placeholder": "150px",
-      "divider": "1px dashed #dadce3"
+      "divider": "1px dashed #CDEAF5"
     },
     "dialog": {
       "padding": "32px",
@@ -751,7 +760,7 @@
       "dark-fill": "#010432",
       "dark-text": "#FFFFFF",
       "dark-label": "#B2E8FF",
-      "link": "#1258a7",
+      "link": "#001962",
       "icon": "14px",
       "gap": "24px",
       "padding": "48px",
@@ -809,7 +818,7 @@
       "selected": "#FFFFFF",
       "shadow": "0 1px 4px #01043220",
       "text": "#5d6273",
-      "selected-text": "#010432"
+      "selected-text": "#001962"
     },
     "service-card": {
       "title": "24px",
@@ -856,7 +865,9 @@
       "height": "44px"
     },
     "date-reel": {
-      "row": "42px"
+      "row": "44px",
+      "fill": "#F0F2F6CC",
+      "snap": "240ms"
     },
     "action-button": {
       "size": "64px"

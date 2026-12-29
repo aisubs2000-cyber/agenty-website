@@ -1,12 +1,34 @@
 {
   "release": {
-    "version": "2.1.0",
+    "version": "2.2.4",
     "services": [
       "AI Agents",
       "Business Automation",
       "Systems Integration",
       "AI Enablement"
     ],
+    "agency": {
+      "intro": "Agenty is an AI agency based in Doha. We help businesses in Qatar grow by giving teams more time for customers and less work chasing updates, checking paperwork and copying data between tools.",
+      "approach": "We start with one task your team does often. Together we decide what AI can access, when a person needs to step in and how to measure improvement. We test real requests with your team and adjust the setup as your business changes.",
+      "offers": {
+        "AI Agents": [
+          "We build agents for roles in sales, purchasing and customer service.",
+          "A sales agent drafts a quote using your approved rates. A purchasing agent compares supplier offers against your criteria."
+        ],
+        "Business Automation": [
+          "We automate routine checks, follow-ups and approvals.",
+          "When an invoice differs from the purchase order, the finance manager sees the price difference before payment."
+        ],
+        "Systems Integration": [
+          "We connect your sales, project and finance tools so teams enter information once.",
+          "When a store makes a sale, the stock count updates across branches and warehouses."
+        ],
+        "AI Enablement": [
+          "We train teams to use AI in Arabic and English with examples from their own work.",
+          "Staff turn meeting notes into a client email, review it together and save a template for the next meeting."
+        ]
+      }
+    },
     "families": [
       [
         "Halo",
@@ -246,7 +268,7 @@
     ]
   },
   "name": "Agenty Design System",
-  "version": "2.1.0",
+  "version": "2.2.4",
   "format": "agenty-css-v1",
   "usage": [
     "Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.",
@@ -255,9 +277,10 @@
     "Load brand-tokens.css, system.css, interactions.css, glass.js, interactions.js, foundations.js and components.js in order. Mount into an empty element named root.",
     "States are interactive showcase presets. Open preview and select the named state in the toolbar.",
     "Use IBM Plex Sans exclusively for English and Almarai exclusively for Arabic brand typography. Use language and direction metadata, shared typography tokens and computed DOM styles for Three.js text. Preserve oversized immersive sizing. Keep the Agenty ribbon on the left.",
-    "Use the inverse button on dark artwork. Keep its hover, focus and pressed states consistent with primary actions.",
+    "Use the inverse button on dark artwork. Keep light buttons light on hover and use muted navy on dark buttons. Keep the same lift and focus ring.",
     "Use native details and summary. Animate measured height and opacity only when motion is enabled. Reuse the opening and closing durations for native contact dialogs.",
     "Keep voice headings one color, the button stationary and the waveform synchronized to the recording. Preserve playback speed between samples.",
+    "Use Deep Blue for feature icons, selection indicators and progress. Keep Midnight for type, dark backgrounds and filled buttons. Use Ink for primary hover.",
     "Pair cyan and ice with Midnight text. Reserve warm backgrounds for decoration. Use Lucide for interface icons.",
     "Use the field class and field.* tokens for every editable control and dropdown trigger in generated HTML. Reuse select-wrap, field-search and sort-toggle. Keep buttons, sliders and choice controls separate.",
     "Preserve visible focus, keyboard access, reduced motion and transcripts. Replace illustrative content before launch."
@@ -282,8 +305,11 @@
         "Prism",
         "Sand",
         "Rose",
-        "Signal"
+        "Azure"
       ],
+      "aliases": {
+        "azure": "signal"
+      },
       "blueMesh": true,
       "blur": 0,
       "export": {
@@ -348,6 +374,11 @@
       "channels": "semantic.channels-background"
     }
   },
+  "surfaces": {
+    "default": "solid",
+    "glass": "Opt in over artwork. Reading and form panels stay opaque.",
+    "inverse": "Midnight backdrop with light content panels and inverse actions."
+  },
   "coreSpacing": [
     "space.4",
     "space.8",
@@ -408,7 +439,7 @@
         ],
         [
           "Frosted",
-          "Default for cards and forms over Signal artwork.",
+          "Floating controls over artwork. Keep everyday cards and form fields solid white.",
           "surface.liquid-frost",
           "surface.liquid-filter",
           "surface.liquid-elevation"
@@ -576,6 +607,12 @@
           "Close a panel with a shorter return.",
           "motion.collapse",
           "motion.disclosure-ease"
+        ],
+        [
+          "Feedback",
+          "Fade in a result without moving its control.",
+          "motion.feedback",
+          "motion.ease"
         ]
       ]
     },
@@ -767,7 +804,9 @@
         "component.buttons.secondary-pressed-border",
         "component.buttons.inverse-fill",
         "component.buttons.inverse-text",
-        "component.buttons.inverse-ring"
+        "component.buttons.inverse-ring",
+        "component.buttons.small-height",
+        "component.buttons.large-height"
       ],
       "sharedGroups": [
         "surface"
@@ -1027,7 +1066,7 @@
     "checklist": {
       "name": "Checklist",
       "usage": "Show how many steps remain in a short setup process.",
-      "spec": "Native checkboxes · live progress",
+      "spec": "22px checkboxes · 44px tap rows · live progress",
       "index": 11,
       "preview": "#component-11",
       "selector": "[data-component=\"checklist\"]",
@@ -1042,7 +1081,10 @@
       "tokens": [
         "component.checklist.gap",
         "component.checklist.check",
-        "component.checklist.progress"
+        "component.checklist.progress",
+        "component.checklist.size",
+        "component.checklist.target",
+        "component.checklist.radius"
       ],
       "sharedGroups": [
         "surface"
@@ -1389,8 +1431,8 @@
     },
     "date-reel": {
       "name": "Date reel",
-      "usage": "Pick a date for a sample call. Swipe a column, use the mouse wheel or press the up and down keys.",
-      "spec": "42px rows · calendar-aware day limits",
+      "usage": "Tap a visible date, drag a column or scroll. Use arrow keys for one step and Home or End for the limits.",
+      "spec": "44px rows · momentum and snap · calendar-aware days",
       "index": 24,
       "preview": "#component-24",
       "selector": "[data-component=\"date-reel\"]",
@@ -1402,7 +1444,9 @@
         "Disabled"
       ],
       "tokens": [
-        "component.date-reel.row"
+        "component.date-reel.row",
+        "component.date-reel.fill",
+        "component.date-reel.snap"
       ],
       "sharedGroups": [
         "surface"
@@ -4254,7 +4298,7 @@
     "semantic.text": {
       "type": "color",
       "value": "{color.midnight}",
-      "description": "Default text on light surfaces.",
+      "description": "Midnight for headings and body text on light surfaces.",
       "layer": "semantic",
       "css": "--ag-semantic-text",
       "resolved": "#010432"
@@ -4269,6 +4313,7 @@
     "semantic.primary": {
       "type": "color",
       "value": "{color.deep-blue}",
+      "description": "Deep Blue for feature icons, selection indicators and progress.",
       "layer": "semantic",
       "css": "--ag-semantic-primary",
       "resolved": "#001962"
@@ -4355,31 +4400,31 @@
     },
     "semantic.action-hover": {
       "type": "color",
-      "value": "{color.deep-blue}",
+      "value": "{color.ink}",
       "layer": "semantic",
       "css": "--ag-semantic-action-hover",
-      "resolved": "#001962"
+      "resolved": "#25283F"
     },
     "semantic.action-pressed": {
       "type": "color",
-      "value": "{color.blue-800}",
+      "value": "{color.midnight}",
       "layer": "semantic",
       "css": "--ag-semantic-action-pressed",
-      "resolved": "#182f78"
+      "resolved": "#010432"
     },
     "semantic.action-secondary-hover": {
       "type": "color",
-      "value": "{color.blue-50}",
+      "value": "{color.cloud-100}",
       "layer": "semantic",
       "css": "--ag-semantic-action-secondary-hover",
-      "resolved": "#e8edf6"
+      "resolved": "#f0f2f6"
     },
     "semantic.action-secondary-pressed": {
       "type": "color",
-      "value": "{color.blue-300}",
+      "value": "{color.slate-100}",
       "layer": "semantic",
       "css": "--ag-semantic-action-secondary-pressed",
-      "resolved": "#cbdaf2"
+      "resolved": "#e5e6ea"
     },
     "semantic.focus": {
       "type": "color",
@@ -4391,10 +4436,10 @@
     },
     "semantic.link": {
       "type": "color",
-      "value": "{color.blue-600}",
+      "value": "{semantic.primary}",
       "layer": "semantic",
       "css": "--ag-semantic-link",
-      "resolved": "#1258a7"
+      "resolved": "#001962"
     },
     "semantic.selection": {
       "type": "color",
@@ -4440,10 +4485,10 @@
     },
     "semantic.surface-hover": {
       "type": "color",
-      "value": "{color.sky-50}",
+      "value": "{color.mist}",
       "layer": "semantic",
       "css": "--ag-semantic-surface-hover",
-      "resolved": "#f5faff"
+      "resolved": "#f5f6f8"
     },
     "semantic.surface-selected": {
       "type": "color",
@@ -4673,24 +4718,24 @@
     },
     "table.header": {
       "type": "color",
-      "value": "{color.silver-100}",
+      "value": "{color.cyan-100}",
       "layer": "semantic",
       "css": "--ag-table-header",
-      "resolved": "#f7f8fa"
+      "resolved": "#E3F7FF"
     },
     "table.line": {
       "type": "color",
-      "value": "{color.silver-300}",
+      "value": "{color.cyan-200}",
       "layer": "semantic",
       "css": "--ag-table-line",
-      "resolved": "#dadce3"
+      "resolved": "#CDEAF5"
     },
     "table.row-hover": {
       "type": "color",
-      "value": "{semantic.surface-hover}",
+      "value": "{color.cyan-50}",
       "layer": "semantic",
       "css": "--ag-table-row-hover",
-      "resolved": "#f5faff"
+      "resolved": "#F1FBFF"
     },
     "table.cell-x": {
       "type": "dimension",
@@ -4837,14 +4882,14 @@
       "value": "{semantic.action-hover}",
       "layer": "component",
       "css": "--ag-component-buttons-hover",
-      "resolved": "#001962"
+      "resolved": "#25283F"
     },
     "component.buttons.pressed": {
       "type": "color",
       "value": "{semantic.action-pressed}",
       "layer": "component",
       "css": "--ag-component-buttons-pressed",
-      "resolved": "#182f78"
+      "resolved": "#010432"
     },
     "component.buttons.weight": {
       "type": "number",
@@ -4907,21 +4952,21 @@
       "value": "{semantic.action-secondary-hover}",
       "layer": "component",
       "css": "--ag-component-buttons-secondary-hover",
-      "resolved": "#e8edf6"
+      "resolved": "#f0f2f6"
     },
     "component.buttons.secondary-pressed": {
       "type": "color",
       "value": "{semantic.action-secondary-pressed}",
       "layer": "component",
       "css": "--ag-component-buttons-secondary-pressed",
-      "resolved": "#cbdaf2"
+      "resolved": "#e5e6ea"
     },
     "component.buttons.secondary-pressed-border": {
       "type": "color",
-      "value": "{color.silver-500}",
+      "value": "{color.slate-300}",
       "layer": "component",
       "css": "--ag-component-buttons-secondary-pressed-border",
-      "resolved": "#9dafc8"
+      "resolved": "#cdd1dc"
     },
     "component.chat-composer.send-size": {
       "type": "dimension",
@@ -5026,7 +5071,7 @@
       "value": "{size.1} dashed {table.line}",
       "layer": "component",
       "css": "--ag-component-comparison-table-divider",
-      "resolved": "1px dashed #dadce3"
+      "resolved": "1px dashed #CDEAF5"
     },
     "component.data-table.sort-size": {
       "type": "dimension",
@@ -5075,7 +5120,7 @@
       "value": "{size.1} dashed {table.line}",
       "layer": "component",
       "css": "--ag-component-data-table-divider",
-      "resolved": "1px dashed #dadce3"
+      "resolved": "1px dashed #CDEAF5"
     },
     "component.dialog.padding": {
       "type": "dimension",
@@ -5307,7 +5352,7 @@
       "value": "{semantic.link}",
       "layer": "component",
       "css": "--ag-component-footer-link",
-      "resolved": "#1258a7"
+      "resolved": "#001962"
     },
     "component.footer.icon": {
       "type": "dimension",
@@ -5628,10 +5673,10 @@
     },
     "component.segmented-control.selected-text": {
       "type": "color",
-      "value": "{semantic.text}",
+      "value": "{semantic.primary}",
       "layer": "component",
       "css": "--ag-component-segmented-control-selected-text",
-      "resolved": "#010432"
+      "resolved": "#001962"
     },
     "component.service-card.title": {
       "type": "dimension",
@@ -5939,10 +5984,10 @@
     },
     "surface.liquid-frost": {
       "type": "color",
-      "value": "#F7FBFFC2",
+      "value": "#FFFFFFE8",
       "layer": "semantic",
       "css": "--ag-surface-liquid-frost",
-      "resolved": "#F7FBFFC2"
+      "resolved": "#FFFFFFE8"
     },
     "surface.liquid-rim": {
       "type": "color",
@@ -5953,45 +5998,45 @@
     },
     "surface.liquid-wash": {
       "type": "color",
-      "value": "#E6F1FF70",
+      "value": "#F1F1F3ED",
       "layer": "semantic",
       "css": "--ag-surface-liquid-wash",
-      "resolved": "#E6F1FF70"
+      "resolved": "#F1F1F3ED"
     },
     "surface.liquid-filter": {
       "type": "filter",
-      "value": "blur(20px) saturate(145%)",
+      "value": "blur(20px) saturate(105%)",
       "layer": "semantic",
       "css": "--ag-surface-liquid-filter",
-      "resolved": "blur(20px) saturate(145%)"
+      "resolved": "blur(20px) saturate(105%)"
     },
     "surface.liquid-elevation": {
       "type": "shadow",
-      "value": "inset 0 1px 1px #FFFFFF, inset 0 -1px 2px #0019621A, 0 12px 36px #00196221, 0 2px 5px #0019620D",
+      "value": "inset 0 1px 1px #FFFFFF80, 0 4px 16px #1818200A",
       "layer": "semantic",
       "css": "--ag-surface-liquid-elevation",
-      "resolved": "inset 0 1px 1px #FFFFFF, inset 0 -1px 2px #0019621A, 0 12px 36px #00196221, 0 2px 5px #0019620D"
+      "resolved": "inset 0 1px 1px #FFFFFF80, 0 4px 16px #1818200A"
     },
     "surface.liquid-glaze": {
       "type": "gradient",
-      "value": "linear-gradient(165deg, #FFFFFF9C, #FFFFFF18 43%, #B2E8FF24)",
+      "value": "linear-gradient(165deg, #FFFFFF99, #FFFFFF14 43%, #FFFFFF00)",
       "layer": "semantic",
       "css": "--ag-surface-liquid-glaze",
-      "resolved": "linear-gradient(165deg, #FFFFFF9C, #FFFFFF18 43%, #B2E8FF24)"
+      "resolved": "linear-gradient(165deg, #FFFFFF99, #FFFFFF14 43%, #FFFFFF00)"
     },
     "surface.liquid-tint": {
       "type": "gradient",
-      "value": "linear-gradient(175deg, #FFFFFF30, #FFFFFF00 56%, #4CB8E52E)",
+      "value": "linear-gradient(175deg, #FFFFFF14, #FFFFFF00 56%)",
       "layer": "semantic",
       "css": "--ag-surface-liquid-tint",
-      "resolved": "linear-gradient(175deg, #FFFFFF30, #FFFFFF00 56%, #4CB8E52E)"
+      "resolved": "linear-gradient(175deg, #FFFFFF14, #FFFFFF00 56%)"
     },
     "surface.liquid-control": {
       "type": "shadow",
-      "value": "inset 0 1px 1px #FFFFFF99, inset 0 -1px 1px #00196236, 0 3px 9px #00196217",
+      "value": "0 1px 3px #18182012",
       "layer": "semantic",
       "css": "--ag-surface-liquid-control",
-      "resolved": "inset 0 1px 1px #FFFFFF99, inset 0 -1px 1px #00196236, 0 3px 9px #00196217"
+      "resolved": "0 1px 3px #18182012"
     },
     "component.tab-bar.height": {
       "type": "dimension",
@@ -6016,10 +6061,10 @@
     },
     "component.date-reel.row": {
       "type": "dimension",
-      "value": "{size.42}",
+      "value": "{size.44}",
       "layer": "component",
       "css": "--ag-component-date-reel-row",
-      "resolved": "42px"
+      "resolved": "44px"
     },
     "component.action-button.size": {
       "type": "dimension",
@@ -6804,6 +6849,84 @@
       "layer": "component",
       "css": "--ag-component-text-input-height",
       "resolved": "44px"
+    },
+    "color.ink": {
+      "type": "color",
+      "value": "#25283F",
+      "description": "Muted navy for primary hover.",
+      "layer": "foundation",
+      "css": "--ag-color-ink",
+      "resolved": "#25283F"
+    },
+    "component.buttons.small-height": {
+      "type": "dimension",
+      "value": "{size.36}",
+      "layer": "component",
+      "css": "--ag-component-buttons-small-height",
+      "resolved": "36px"
+    },
+    "component.buttons.large-height": {
+      "type": "dimension",
+      "value": "52px",
+      "layer": "component",
+      "css": "--ag-component-buttons-large-height",
+      "resolved": "52px"
+    },
+    "color.cyan-50": {
+      "type": "color",
+      "value": "#F1FBFF",
+      "layer": "foundation",
+      "css": "--ag-color-cyan-50",
+      "resolved": "#F1FBFF"
+    },
+    "color.cyan-100": {
+      "type": "color",
+      "value": "#E3F7FF",
+      "layer": "foundation",
+      "css": "--ag-color-cyan-100",
+      "resolved": "#E3F7FF"
+    },
+    "color.cyan-200": {
+      "type": "color",
+      "value": "#CDEAF5",
+      "layer": "foundation",
+      "css": "--ag-color-cyan-200",
+      "resolved": "#CDEAF5"
+    },
+    "component.date-reel.fill": {
+      "type": "color",
+      "value": "#F0F2F6CC",
+      "layer": "component",
+      "css": "--ag-component-date-reel-fill",
+      "resolved": "#F0F2F6CC"
+    },
+    "component.checklist.size": {
+      "type": "dimension",
+      "value": "{size.22}",
+      "layer": "component",
+      "css": "--ag-component-checklist-size",
+      "resolved": "22px"
+    },
+    "component.checklist.target": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "component",
+      "css": "--ag-component-checklist-target",
+      "resolved": "44px"
+    },
+    "component.checklist.radius": {
+      "type": "dimension",
+      "value": "6px",
+      "layer": "component",
+      "css": "--ag-component-checklist-radius",
+      "resolved": "6px"
+    },
+    "component.date-reel.snap": {
+      "type": "duration",
+      "value": "{motion.feedback}",
+      "layer": "component",
+      "css": "--ag-component-date-reel-snap",
+      "resolved": "240ms"
     }
   }
 }

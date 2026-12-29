@@ -75,13 +75,13 @@ def markdown():
         ['Text and canvas',f"Midnight {code(v('semantic.text'))} on {code(v('semantic.surface'))}. Supporting copy uses {code(v('semantic.text-muted'))}."],
         ['Content',f"{v('layout.page-width')} width, {v('layout.content')} maximum. Stack at {v('layout.page-stack')}. Keep paragraphs within {v('layout.page-prose')}."],
         ['Primary action',f"{v('component.buttons.height')} pill, {v('component.buttons.inset')} horizontal padding and a clear verb. No directional icons on CTAs."],
-        ['Feedback',f"{v('motion.duration')} for controls. {v('motion.expand')} to open and {v('motion.collapse')} to close panels. Skip motion when requested."],
-        ['Icons and imagery',f"Lucide at {v('icon.inline')} inline and {v('icon.control')} for controls. Place interactive elements on a legible frosted or opaque surface."],
+        ['Feedback',f"{v('motion.duration')} for controls and {v('motion.feedback')} for feedback. {v('motion.expand')} to open and {v('motion.collapse')} to close panels. Skip motion when requested."],
+        ['Icons and imagery',f"Lucide at {v('icon.inline')} inline, {v('icon.default')} for fields and pagination and {v('icon.control')} for controls. Place interactive elements on a legible frosted or opaque surface."],
     ])
     palette=table(['Swatch','Hex','Use'],[
         [title(key.split('.')[1]),code(v(key)),note] for key,note in zip(data['brand']['palette'],[
-            'Headlines, body text and the filled primary button',
-            'Hover and selection',
+            'Headlines, body text, dark backgrounds and filled buttons',
+            'Feature icons, selection indicators and progress',
             'Waveform accents and highlights with Midnight text',
             'Light highlights with Midnight foreground',
             'Main canvas, cards and text on dark actions',
@@ -102,6 +102,7 @@ def markdown():
         brief.extend(['### '+topic['title'],topic['use']+' '+topic['avoid'],table(['Variant','Example or purpose','CSS tokens'],rows)])
     foundation_guide='\n\n'.join(brief)
     release=data['release']
+    agency=release['agency']
     families=table(['Family','Choose it for'],release['families'])
     applications=table(['Application','English','العربية','Artwork','Size'],[
         [name,en,ar,tone,f'{w} × {h}'] for name,en,ar,sub,tone,purpose,w,h in release['applications']])
@@ -119,8 +120,8 @@ Attach this file to a new chat for Agenty copy, proposals, campaigns or product 
 
 - Start with the customer task. Use only these service names in headings: {', '.join(release['services'])}. Keep service descriptions distinct from use cases.
 - Set English in IBM Plex Sans and Arabic in Almarai. Mirror layout and navigation for Arabic. Preserve the original logo without reversing its paths. Keep the icon on the left of the wordmark.
-- Use Midnight for a primary button on light surfaces, Deep Blue on hover and white for the inverse button. Keep CTA labels free of arrows and chevrons. Preserve a visible focus state.
-- Keep inputs, reading areas and dense tables solid. Use a single frosted layer for short controls. Provide opaque and reduced motion fallbacks.
+- Use Midnight for a primary button on light surfaces, Ink on hover and white for the inverse button. Keep CTA labels free of arrows and chevrons. Preserve a visible focus state.
+- Keep inputs, reading areas and dense tables solid. Default to solid panels. Opt into a single frosted layer only over artwork. Provide opaque and reduced motion fallbacks.
 - Choose one visual family per composition. For signature artwork use the standalone ribbon folds, a crisp diamond print and stronger blue mesh. Do not blur Halo, use the full wordmark as texture or put text inside the exported background.
 - Respect the chosen agent identity across activity changes. Never present a simulated booking, payment, microphone or handoff as real.
 
@@ -132,22 +133,22 @@ Select the artwork, language, format and interaction states that serve the brief
 
 **Agenty · أجينتي · Doha, Qatar**
 
-Agenty helps agencies and businesses put AI to work in operations, finance, sales and client service. We build AI agents, automate routine tasks, connect the tools teams already use and train people to use AI in their daily work.
+{agency['intro']}
 
 **Our mission** — “Our mission is to help every business in Qatar grow with AI, from local startups to large enterprises.”
 
 **Our goal** — Help people find answers faster, spend less time on repetitive work and keep teams in sync. A salesperson should be able to draft a quote using approved rates. A finance manager should see a price discrepancy before a payment goes out.
 
-**How we work** — We start with the people doing the job. Together we choose a task, decide what information the AI can access and agree which decisions need a person. We define how to measure the difference, such as time saved or response time, then review real requests with the team and adjust the setup as the work changes.
+**How we work** — {agency['approach']}
 
 ### Four core services
 
 | Service | What we do | What the client controls |
 | --- | --- | --- |
-| [AI Agents]({home}#ai-agents) · وكلاء الذكاء الاصطناعي | Build a specialist for a defined role. A purchasing agent can compare supplier offers and pass the relevant details to a reviewer. | Knowledge sources, tools, permissions and decisions that need review. |
-| [Business Automation]({home}#automation) · أتمتة الأعمال | Match invoices to purchase orders, follow up on quotes and flag missing documents. | Approval rules and who reviews exceptions. |
-| [Systems Integration]({home}#integration) · ربط الأنظمة | Connect sales, project and finance systems so teams enter information once. | Which record to trust, who can edit it and who gets notified when records disagree. |
-| [AI Enablement]({home}#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | Train staff on their own requests, review responses together and turn useful examples into reusable templates. | Each team’s languages, access and review process. |
+| [AI Agents]({home}#ai-agents) · وكلاء الذكاء الاصطناعي | {' '.join(agency['offers']['AI Agents'])} | Knowledge sources, tools, permissions and decisions that need review. |
+| [Business Automation]({home}#automation) · أتمتة الأعمال | {' '.join(agency['offers']['Business Automation'])} | Approval rules and who reviews exceptions. |
+| [Systems Integration]({home}#integration) · ربط الأنظمة | {' '.join(agency['offers']['Systems Integration'])} | Which record to trust, who can edit it and who gets notified when records disagree. |
+| [AI Enablement]({home}#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | {' '.join(agency['offers']['AI Enablement'])} | Each team’s languages, access and review process. |
 
 ### Seven use cases
 
@@ -198,7 +199,7 @@ Replace each bracketed phrase. Include approved copy, assets and the destination
 
 ### Liquid glass
 
-Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and compact previews only. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Show Signal artwork behind the material in examples. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
+Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and compact previews only. Use the `surface.liquid-*` tokens for the frosted fill, rim, tinted controls and elevation. Keep labels opaque, use Midnight for the primary action and preserve focus rings. Use white cards on Mist for everyday examples. Keep switches flat with no shadow, glaze or gradient. Reserve Signal for hero artwork and dedicated glass demonstrations. Leave production backgrounds to the page. When WebGL is unavailable, keep the CSS finish. Respect reduced motion, reduced transparency and forced colors.
 
 ## Working from this attachment
 
@@ -211,7 +212,7 @@ Use the Liquid Glass UI engine bundled in `glass.js` for floating controls and c
 ## Build a page
 
 1. Lead with one specific customer outcome. Give the visitor one main action. Use the dark filled pill for that action and the outlined pill for an alternative.
-2. Keep headings short and place a working example close to the claim. Use real product controls on light frosted panels over a restrained wave background.
+2. Keep headings short and place a working example close to the claim. Use solid controls by default. Reserve optional frosted panels for short controls over artwork.
 3. Start with the semantic roles in the token reference. For each component, check its state list and local tokens before changing shared values.
 4. **Never add arrows or chevrons to calls to action.** This includes buttons, links and announcement banners. Reserve directional icons for controls such as pagination, selection and Back to top. Check the rendered UI, including script-inserted icons and CSS pseudo-elements.
 5. Test a small phone, a wide screen and both writing directions. Review keyboard navigation, reduced motion, focus, error messages, loading and disabled behavior.
@@ -281,14 +282,14 @@ Use the filled button on a light surface. On dark artwork start with the white i
 | State | Treatment |
 | --- | --- |
 | Default | {code(v('component.buttons.fill'))} fill with {code(v('component.buttons.text'))} text. The inverse variant starts with {code(v('component.buttons.inverse-fill'))} and {code(v('component.buttons.inverse-text'))} text. |
-| Hover | Use {code(v('component.buttons.hover'))} with white text and `translateY({v('motion.hover')})`. Keep a fine light inset edge on the inverse button. |
-| Pressed | Use {code(v('component.buttons.pressed'))} and `scale({v('semantic.press-scale')})`. |
+| Hover | Use {code(v('component.buttons.hover'))} with white text and `translateY({v('motion.hover')})`. Inverse and secondary buttons stay light with {code(v('component.buttons.secondary-hover'))} and Midnight text. |
+| Pressed | Primary uses {code(v('component.buttons.pressed'))} with white text. Inverse and secondary use {code(v('component.buttons.secondary-pressed'))} with Midnight text. All use `scale({v('semantic.press-scale')})`. |
 | Keyboard focus | Apply {code(v('component.buttons.focus'))} with a {v('semantic.focus-offset')} offset. |
 | Loading or disabled | Keep the button size stable, block repeat submissions and expose the state to assistive technology. |
 
 ### Icons, motion and access
 
-Use Lucide on a 24-unit grid with rounded caps and joins. Use {v('icon.inline')} for inline actions, {v('icon.control')} for controls and {v('icon.feature')} inside a {v('component.feature-cards.tile-size')} tile for feature cards. Set a text alternative on icon-only buttons and hide decorative glyphs from screen readers.
+Use Lucide on a 24-unit grid with rounded caps and joins. Use {v('icon.inline')} for inline actions, {v('icon.default')} for fields and pagination, {v('icon.control')} for controls and {v('icon.feature')} inside a {v('component.feature-cards.tile-size')} tile for feature cards. Set a text alternative on icon-only buttons and hide decorative glyphs from screen readers.
 
 Keep filter chips separate with {v('component.filter-chips.gap')} gaps and wrap them on narrow screens. Center pagination below its title with a 16px gap. Use solid footer surfaces edge to edge in both themes. Keep a control mounted when its selection changes. Controls transition over {v('motion.duration')} with `{v('motion.ease')}`. Accordions and contact dialogs open over {v('motion.expand')} and close over {v('motion.collapse')}. Animate the measured height, fade the answer and rotate the vertical stroke. Respect reduced motion and reverse from the current height. Use `border.focus` with a {v('semantic.focus-offset')} offset, native labels, keyboard access and text feedback in addition to color. Disable nonessential motion when the visitor prefers reduced motion. Start playback on request, pause the previous sample and provide a transcript or captions.
 
@@ -314,15 +315,33 @@ Select a matching preset and edit the headline and caption. Use a single short i
 
 Use the segmented control for views, radio group for one answer and checkboxes for independent choices. Use a switch for immediate settings. Use a comparison table for capabilities and a data table for sortable records. Prefer a status badge for a stable attribute, agent status for live activity and progress only for measured work.
 
+### Lists, tables and dates
+
+Use native checkboxes inside clickable labels. Pair a {v('component.checklist.size')} checkbox with a {v('component.checklist.target')} row. Keep keyboard focus visible. Use pale cyan {code(v('table.header'))} on table headers, {code(v('table.line'))} for dividers and {code(v('table.row-hover'))} for row hover. Keep the cells white at rest.
+
+The date reel uses five visible rows per column and a single glass selection band. Support tapping, dragging, scrolling and arrow keys. Snap over {v('component.date-reel.snap')} and remove momentum when reduced motion is requested. Clamp the day to the selected month and year.
+
 ### Preferred scales
 
-Use 8, 12, 16, 24 and 32 px corners for details through hero panels and a pill for actions. Use 16, 20, 24 or 32 px icons for new work. Retain 26 px feature glyphs in existing 56 px tiles. Control heights are 36, 44 and 52 px. Use 160 ms for controls, 240 ms for feedback, 300 ms for exits and 380 ms for expansion. Preserve component-level exceptions.
+Use 8, 12, 16, 24 and 32 px corners for details through hero panels and a pill for actions. Use 16px inline icons, 18px field and pagination icons, 20px control icons and 24px or 32px display icons. Feature tiles use a 26px glyph inside 56px. Text actions use 36px for compact layouts, 44px by default and 52px for large actions. Preserve 40px navigation and close controls and the 48px voice play control. Use {v('motion.duration')} for controls, {v('motion.feedback')} for feedback, 300 ms for exits and 380 ms for expansion. Preserve component-level exceptions.
+
+### Surface and implementation rules
+
+Start from the named component and its semantic tokens. Component-specific roles take precedence over general scales. Follow the supplied interaction examples for states. Preserve stable IDs when a display name changes.
+
+| Surface | HTML implementation | Use |
+| --- | --- | --- |
+| Solid | `AgentyUI.mount(root, 'service-card')` | Default for every new component and page. White cards on a neutral background. |
+| Glass | `AgentyUI.mount(root, 'service-card', {{surface:'glass'}})` | One layer over artwork. Inputs, reading panels, switches and tables remain solid. |
+| Inverse | `AgentyUI.mount(root, 'service-card', {{surface:'inverse'}})` | Midnight backdrop with light content panels. Use inverse actions directly on Midnight. |
+
+Use `AgentyUI.setSurface(root, 'solid')` to switch without losing input values. For new pages, start with a header, one outcome and primary action, a working example, supporting evidence and a closing action. Keep the same button width through loading. Use a spinner over the original label and block repeat actions. Verify both languages, phone and desktop, focus, reduced motion and a standalone mount before delivery.
 
 ### Halo signature pattern
 
-Use the [Halo studio]({live}#halo) or its [standalone HTML]({live}exports/Agenty-Halo.html) for covers, campaigns and editorial backgrounds. Halo follows the two central curves of the standalone Agenty ribbon icon. Retain the fine printed diamonds and the stronger blue mesh. Keep blur at zero. Never build the pattern from the wordmark or substitute it for the official logo.
+Use the [Halo studio]({live}#halo) or its [standalone HTML]({live}exports/Agenty-Halo.html) for covers, campaigns and editorial backgrounds. Azure is the Halo edition stored under the legacy ID `halo-signal` and `background.halo.signal.*` tokens. Signal by itself means the wave family. Halo follows the two central curves of the standalone Agenty ribbon icon. Retain the fine printed diamonds and the stronger blue mesh. Keep blur at zero. Never build the pattern from the wordmark or substitute it for the official logo.
 
-Choose Midnight or Signal for dark compositions, Ice or Sand for light layouts, Prism or Rose for accents. Use the open area for short copy. Keep the original logo separate, check contrast at the final crop and put dense text on a solid surface. Export the 3200 × 1600 PNG without copy. In the UI kit, open `exports/Agenty-Halo.html` offline.
+Choose Midnight or Azure for dark compositions, Ice or Sand for light layouts, Prism or Rose for accents. Use the open area for short copy. Keep the original logo separate, check contrast at the final crop and put dense text on a solid surface. Export the 3200 × 1600 PNG without copy. In the UI kit, open `exports/Agenty-Halo.html` offline.
 
 ### Wave backgrounds and glass orbs
 

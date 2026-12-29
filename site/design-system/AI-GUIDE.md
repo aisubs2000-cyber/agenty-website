@@ -2,6 +2,18 @@
 
 Start with [design-system.json](design-system.json). It is a self-contained index of components, tokens, interaction states, brand rules and page layout choices. Open [the inspector](index.html#tokens) to search by name or value and copy a CSS expression. Each component has a **View tokens** link.
 
+## Blue roles
+
+Use `semantic.primary` for feature icons, selection and progress. Primary actions use `semantic.action`, an alias of Midnight. Use Midnight for text, dark surfaces and filled buttons. Keep Ink for primary hover. Use the separate focus token for keyboard visibility.
+
+## Component defaults
+
+Mounting a component without options uses the same solid surface as the library. Use `AgentyUI.mount(root, 'service-card', {surface:'glass'})` over artwork or `{surface:'inverse'}` for a Midnight backdrop with a light panel. Use `AgentyUI.setSurface(root, 'solid')` to change the surface in place. Keep forms, switches, reading panels and tables opaque. Preserve the label width and accessible name during loading.
+
+Text buttons use 44px by default, 36px with `data-size="small"` and 52px with `data-size="large"`. Use 16px inline icons, 18px field and pagination icons, 20px controls and 26px glyphs for feature tiles. Use motion.duration for controls, motion.feedback for result updates and the shared border.focus for keyboard interaction.
+
+Halo Azure keeps the legacy artwork ID `halo-signal` and existing palette keys. Signal names the separate wave family.
+
 ## Form controls in every new artifact
 
 Use the same `.field` on text, email, telephone, password, number, URL, date, search, textarea, select and dropdown triggers. Use `.field-search` for leading search icons and `.select-wrap` for the inline-end Lucide chevron. Start with the text input, language picker or dropdown menu component. The AI Markdown includes portable HTML and CSS for standalone files. Use `field.*` tokens for changes across the family. Keep native checkbox, radio, switch and range controls distinct.
@@ -73,13 +85,13 @@ The build reads component metadata from components.js and state labels from stat
 
 Load `interactions.css` last and `interactions.js` before mounting components. Both files are shared by the showcase and landing pages.
 
-- Use `.btn.inverse` for a primary action on dark artwork. All primary buttons lift 1 px and turn Deep Blue on hover. A press scales to 97%. Use the shared focus outline and omit directional icons.
+- Use `.btn.inverse` for a primary action on dark artwork. Primary buttons lift 1 px on hover. Midnight shifts to Ink. Inverse and secondary actions stay light with Midnight text. A press scales to 97%. Use the shared focus outline and omit directional icons.
 - Use native `details` and `summary`, with a common `name` for mutually exclusive sections. The answer opens in 380 ms and closes in 300 ms. The height is measured for each language. Rapid changes reverse in place. Reduced motion keeps native instant disclosure. Contact dialogs use the same timing with a short fade and 8 px of vertical travel. Keep Escape and native focus handling available throughout.
 - Use one color across a voice heading. Keep all controls stationary while switching languages. Play only on request. A drag previews the time and seeks once on release. Arrow keys move 0.25 seconds, Page Up and Page Down move one second, and Home and End move to either edge. Preserve the playback speed across samples.
 - The voice player accepts recordings with a duration in seconds and a base-36 amplitude envelope. Use 192 equal time windows of the original audio, scale their RMS levels to 0–35 and encode one digit per window. Regenerate the envelope if the recording changes.
 
 ## Liquid Glass UI
 
-Mount components as usual. The compiled adapter in `glass.js` uses the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs/installation) WebGL2 engine (MIT, see `components/liquid-glass/LICENSE`). No React runtime or network request is needed. The CSS tokens under `surface.liquid-*` supply frosting, elevation, highlights and tinted controls. Reserve refraction for the edges of surfaces over Signal artwork. Keep text and focus indicators opaque.
+Mount components as usual. The compiled adapter in `glass.js` uses the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs/installation) WebGL2 engine (MIT, see `components/liquid-glass/LICENSE`). No React runtime or network request is needed. The CSS tokens under `surface.liquid-*` supply frosting, elevation, highlights and tinted controls. Keep component previews on Mist with white cards. Keep the switch flat. Reserve refraction for the edges of surfaces over Signal artwork. Keep text and focus indicators opaque.
 
 Remounting automatically releases the previous lens. Call `root.disposeLiquid?.()` when permanently removing a mounted root. Reduced motion skips the animated lens. Reduced transparency and forced colors use solid surfaces. To rebuild the bundled adapter after editing `liquid.ts` or the engine, run `sh build-liquid.sh` with esbuild 0.25.12 on PATH, then run the standard build and export.

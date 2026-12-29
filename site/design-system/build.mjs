@@ -151,8 +151,11 @@ assert(read('index.html').includes('id="service-names">'+release.services.join('
 assert.deepEqual(Array.from(states[29]),Array.from(context.window.AgentyFoundations.find(t=>t.id==='intelligence').options,row=>row[0]))
 for(const key of ['text-input.height','chat-composer.field-height','language-picker.height','search.height','dropdown-menu.row'])
  assert.equal(resolve('component.'+key),resolve('field.height'),'Field geometry changed for '+key)
-assert.equal(resolve('component.buttons.fill'),resolve('color.midnight'))
-assert.equal(resolve('component.buttons.hover'),resolve('color.deep-blue'))
+for(const key of ['semantic.link','component.feature-cards.foreground','component.checklist.check','component.switch.on','component.segmented-control.selected-text','component.voice-player.progress']){
+ assert.equal(resolve(key),resolve('color.deep-blue'),'Unexpected interactive blue for '+key)
+}
+for(const key of ['semantic.text','semantic.action','component.buttons.fill','component.filter-chips.active'])assert.equal(resolve(key),resolve('color.midnight'))
+assert.equal(resolve('component.buttons.hover'),resolve('color.ink'))
 for(const item of release.applications){
  const tone=item[4]
  resolve(tone.startsWith('halo-')?'background.halo.'+tone.slice(5)+'.body':'background.'+tone)
@@ -167,16 +170,17 @@ const manifest={
     'Load brand-tokens.css, system.css, interactions.css, glass.js, interactions.js, foundations.js and components.js in order. Mount into an empty element named root.',
     'States are interactive showcase presets. Open preview and select the named state in the toolbar.',
     'Use IBM Plex Sans exclusively for English and Almarai exclusively for Arabic brand typography. Use language and direction metadata, shared typography tokens and computed DOM styles for Three.js text. Preserve oversized immersive sizing. Keep the Agenty ribbon on the left.',
-    'Use the inverse button on dark artwork. Keep its hover, focus and pressed states consistent with primary actions.',
+    'Use the inverse button on dark artwork. Keep light buttons light on hover and use muted navy on dark buttons. Keep the same lift and focus ring.',
     'Use native details and summary. Animate measured height and opacity only when motion is enabled. Reuse the opening and closing durations for native contact dialogs.',
     'Keep voice headings one color, the button stationary and the waveform synchronized to the recording. Preserve playback speed between samples.',
+    'Use Deep Blue for feature icons, selection indicators and progress. Keep Midnight for type, dark backgrounds and filled buttons. Use Ink for primary hover.',
     'Pair cyan and ice with Midnight text. Reserve warm backgrounds for decoration. Use Lucide for interface icons.',
     'Use the field class and field.* tokens for every editable control and dropdown trigger in generated HTML. Reuse select-wrap, field-search and sort-toggle. Keep buttons, sliders and choice controls separate.',
     'Preserve visible focus, keyboard access, reduced motion and transcripts. Replace illustrative content before launch.'
   ],
   sources:{tokens:'tokens.json',styles:'system.css',interactionStyles:'interactions.css',interactions:'interactions.js',components:'components.js',states:'states.js',guide:'AI-GUIDE.md',icons:'lucide-catalog.js'},
   brand:{
-    halo:{studio:'exports/Agenty-Halo.html',source:'logo.symbol-dark',editions:['Midnight','Ice','Prism','Sand','Rose','Signal'],blueMesh:true,blur:0,export:{format:'png',width:3200,height:1600,artworkOnly:true}},
+    halo:{studio:'exports/Agenty-Halo.html',source:'logo.symbol-dark',editions:['Midnight','Ice','Prism','Sand','Rose','Azure'],aliases:{azure:'signal'},blueMesh:true,blur:0,export:{format:'png',width:3200,height:1600,artworkOnly:true}},
     palette:['midnight','deep-blue','electric-cyan','signal-ice','white','black'].map(k=>'color.'+k),
     locales:{en:{font:'font.en',direction:'ltr'},ar:{font:'font.ar',direction:'rtl'}},
     roles:['display','heading','title','body','label','caption'],
@@ -188,6 +192,7 @@ const manifest={
     sectionSpacing:['layout.page-section-min','layout.page-section-max'],
     backgrounds:{voice:'semantic.voice-background',call:'semantic.call-background',services:'semantic.services-background',channels:'semantic.channels-background'}
   },
+  surfaces:{default:'solid',glass:'Opt in over artwork. Reading and form panels stay opaque.',inverse:'Midnight backdrop with light content panels and inverse actions.'},
   coreSpacing:[4,8,12,16,24,32,48,64,96].map(n=>'space.'+n),
   stateRoles:{
     focus:['border.focus','semantic.focus-offset'],hover:['semantic.action-hover','semantic.action-secondary-hover','motion.hover'],
@@ -201,7 +206,25 @@ for(const topic of manifest.foundations)for(const row of topic.options)row.slice
 for(const key of [...manifest.coreSpacing,...Object.values(manifest.stateRoles).flat()])resolve(key)
 for(const [,key] of JSON.stringify([manifest.brand,manifest.page]).matchAll(/"([a-z-]+\.[a-z0-9.-]+)"/g))resolve(key)
 for(const item of Object.values(components))for(const group of item.sharedGroups)assert(paths.some(k=>k.startsWith(group+'.')),group)
+// Render the brief at build time so the section is complete before scripts load.
+const htmlText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const brief=release.agency
+const agencyCards=release.services.map(name=>
+  '<div><h3>'+htmlText(name)+'</h3><p>'+htmlText(brief.offers[name].join(' '))+'</p></div>'
+).join('\n')
+const showcase=read('index.html')
+  .replace(/<section id="agency">[\s\S]*?<\/section>/,()=>`<section id="agency">
+<h2>About Agenty</h2>
+<p id="agency-intro">${htmlText(brief.intro)}</p>
+<div class="v-grid" id="services-list">
+${agencyCards}
+</div>
+<h3>How we work</h3>
+<p id="agency-approach">${htmlText(brief.approach)}</p>
+</section>`)
+  .replace(/(\.(?:css|js)\?v=agenty)[\d.]+/g,(_,prefix)=>prefix+release.version)
 const files={
+  'index.html':showcase,
   'release.js':'window.AgentyRelease='+JSON.stringify(release)+'\n',
   'README.md':read('README.md').replace(/^# Agenty UI [0-9.]+/,'# Agenty UI '+release.version),
   'brand-tokens.css':css,'brand-tokens.json':json(nested),'design-system.json':json(manifest),

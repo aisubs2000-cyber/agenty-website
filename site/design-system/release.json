@@ -1,6 +1,28 @@
 {
- "version":"2.1.0",
+ "version":"2.2.4",
  "services":["AI Agents","Business Automation","Systems Integration","AI Enablement"],
+ "agency":{
+  "intro": "Agenty is an AI agency based in Doha. We help businesses in Qatar grow by giving teams more time for customers and less work chasing updates, checking paperwork and copying data between tools.",
+  "approach": "We start with one task your team does often. Together we decide what AI can access, when a person needs to step in and how to measure improvement. We test real requests with your team and adjust the setup as your business changes.",
+  "offers": {
+    "AI Agents": [
+      "We build agents for roles in sales, purchasing and customer service.",
+      "A sales agent drafts a quote using your approved rates. A purchasing agent compares supplier offers against your criteria."
+    ],
+    "Business Automation": [
+      "We automate routine checks, follow-ups and approvals.",
+      "When an invoice differs from the purchase order, the finance manager sees the price difference before payment."
+    ],
+    "Systems Integration": [
+      "We connect your sales, project and finance tools so teams enter information once.",
+      "When a store makes a sale, the stock count updates across branches and warehouses."
+    ],
+    "AI Enablement": [
+      "We train teams to use AI in Arabic and English with examples from their own work.",
+      "Staff turn meeting notes into a client email, review it together and save a template for the next meeting."
+    ]
+  }
+},
  "families":[
  ["Halo","Signature artwork for launches, campaigns and covers. Keep the printed diamonds sharp, with the blue mesh on."],
  ["Signal","Grainy waves for storytelling, social posts and product demos."],

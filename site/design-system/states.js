@@ -60,7 +60,7 @@ window.mountPreview=(host,index,title,mount)=>{
   const state=options[n]
   const old=find('audio')
   if(old){old.onpause=null;old.pause()}
-  mount(sample,index)
+  mount(sample,index,{surface:sample.closest('#library')?.dataset.surface||'solid'})
   if(index===29)sample.querySelector('ag-orb').setAttribute('tone',theme)
   const root=sample.firstElementChild
   const input=find('input,select'),button=find('button')
@@ -91,8 +91,16 @@ window.mountPreview=(host,index,title,mount)=>{
    }
    case 1:
     if(state==='Loading'){
-     root.inert=true
-     root.querySelectorAll('.btn').forEach(a=>{a.setAttribute('aria-busy','true');a.innerHTML='<span class="busy-ring"></span>Loading'})
+     root.querySelectorAll('.btn').forEach(a=>{
+      a.setAttribute('aria-busy','true')
+      a.setAttribute('aria-disabled','true')
+      a.onclick=e=>{e.preventDefault();e.stopImmediatePropagation()}
+      const original=document.createElement('span')
+      original.className='busy-original'
+      original.append(...a.childNodes)
+      a.append(original)
+      a.insertAdjacentHTML('beforeend','<span class="busy-ring" aria-hidden="true"></span>')
+     })
     }
     break
    case 2:case 8:case 15:{
@@ -187,7 +195,7 @@ window.mountPreview=(host,index,title,mount)=>{
    mark(i)
    return
   }
-  if(root.inert||state==='Disabled'||state==='Loading')return render(i)
+  if(root.inert||find('[aria-busy=true]')||state==='Disabled'||state==='Loading')return render(i)
   if([1,3,18].includes(index)){simulate(root,state);mark(i);return}
   if(state==='Focus'||find('.simulate-focus'))return render(i)
   if(root.preset){root.preset(i);mark(i);return}

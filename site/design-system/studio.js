@@ -1,9 +1,8 @@
 ;(()=>{
-const {services,families,applications:apps,patterns,version}=AgentyRelease
+const {families,applications:apps,patterns,version}=AgentyRelease
 const el=id=>document.getElementById(id)
 const grid=(id,items)=>el(id).innerHTML=items.map(([name,body,link,cta])=>'<div><h3>'+name+'</h3><p>'+body+'</p>'+(link?'<a class="btn secondary" href="#'+link+'">'+cta+'</a>':'')+'</div>').join('')
 el('version').textContent=version
-grid('services-list',services.map((name,i)=>[name,['Build an agent for a specific role.','Automate repetitive steps with human review.','Connect tools so teams enter information once.','Train teams on real tasks and safe escalation.'][i]]))
 grid('families',families.map(([name,body],i)=>[name,body,['halo','backgrounds','arc','component-20','foundations','arc'][i],'View '+name]))
 el('families').querySelectorAll('a')[4].onclick=()=>el('tabs').children[3].click()
 grid('recipes',patterns.map(([name,body,cta,i])=>[name,body,'component-'+i,cta]))
@@ -25,7 +24,7 @@ for(const key of arc){
  a.download='Agenty-'+key+'.png';a.append(im,label(key));el('arc-grid').append(a)
 }
 for(const tone of ['signal','signal-rose','signal-sand','signal-prism','signal-amber','signal-coral',...arc,...['midnight','signal','ice','rose','prism','sand'].map(x=>'halo-'+x)]){
- art.add(new Option(label(tone),tone))
+ art.add(new Option(tone==='halo-signal'?'Halo Azure':label(tone),tone))
 }
 const cache=new Map()
 function image(key){

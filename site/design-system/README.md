@@ -1,4 +1,4 @@
-# Agenty UI 2.1.0
+# Agenty UI 2.2.4
 
 For an AI chat, [download the Markdown guide](https://aisubs2000-cyber.github.io/agenty-website/design-system/#use-with-ai) and attach it with your brief. The guide contains all component states and token values. The [source kit](https://aisubs2000-cyber.github.io/agenty-website/design-system/Agenty-UI.zip) adds code, artwork, fonts and audio.
 
@@ -94,7 +94,7 @@ Keep CTA labels free of arrows and chevrons. Run `node build.mjs --check path/to
 
 Load `interactions.css` last and `interactions.js` before mounting components. Both files are shared by the showcase and landing pages.
 
-- Use `.btn.inverse` for a primary action on dark artwork. All primary buttons lift 1 px and turn Deep Blue on hover. A press scales to 97%. Use the shared focus outline and omit directional icons.
+- Use `.btn.inverse` for a primary action on dark artwork. Primary buttons lift 1 px on hover. Midnight shifts to Ink. Inverse and secondary actions stay light with Midnight text. A press scales to 97%. Use the shared focus outline and omit directional icons.
 - Use native `details` and `summary`, with a common `name` for mutually exclusive sections. The answer opens in 380 ms and closes in 300 ms. The height is measured for each language. Rapid changes reverse in place. Reduced motion keeps native instant disclosure. Contact dialogs use the same timing with a short fade and 8 px of vertical travel. Keep Escape and native focus handling available throughout.
 - Use one color across a voice heading. Keep all controls stationary while switching languages. Play only on request. A drag previews the time and seeks once on release. Arrow keys move 0.25 seconds, Page Up and Page Down move one second, and Home and End move to either edge. Preserve the playback speed across samples.
 - The voice player accepts recordings with a duration in seconds and a base-36 amplitude envelope. Use 192 equal time windows of the original audio, scale their RMS levels to 0–35 and encode one digit per window. Regenerate the envelope if the recording changes.
