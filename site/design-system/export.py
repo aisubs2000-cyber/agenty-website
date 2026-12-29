@@ -85,15 +85,74 @@ def markdown():
         [title(k),*[code(v('orb.'+k+'.'+part)) for part in ['shadow','body','light','reflection','angle']]]
         for k in dict.fromkeys(key.split('.')[1] for key in tokens if key.startswith('orb.'))
     ])
+    home=live.removesuffix('design-system/')
     guide=f"""# Agenty Design System
 
 Version {data['version']} · {len(tokens)} tokens · {len(components)} components · {states} preview states · English and Arabic
 
-Attach this file to a new chat and describe the task. It includes the full token catalog, component states and an inline SVG of the Agenty signature. The linked kit supplies font files, artwork, audio and working code.
+Attach this file to a new chat for Agenty copy, proposals, campaigns or product design. Start with the [agency brief](#agency-brief) for business context. For visual work, continue to the [design reference](#quick-reference), component states, token catalog and inline SVG signature. The source kit includes fonts, artwork, audio and working code.
 
 [Live showcase]({live}) · [Design tokens]({live}#tokens) · [Source kit]({live}{kit_name}) · [JSON manifest]({live}design-system.json)
 
+## Agency brief
+
+**Agenty · أجينتي · Doha, Qatar**
+
+Agenty helps agencies and businesses put AI to work in operations, finance, sales and client service. We build AI agents, automate routine tasks, connect the tools teams already use and train people to use AI in their daily work.
+
+**Our mission** — “Our mission is to help every business in Qatar grow with AI, from local startups to large enterprises.”
+
+**Our goal** — Help people find answers faster, spend less time on repetitive work and keep teams in sync. A salesperson should be able to draft a quote using approved rates. A finance manager should see a price discrepancy before a payment goes out.
+
+**How we work** — We start with the people doing the job. Together we choose a task, decide what information the AI can access and agree which decisions need a person. We define how to measure the difference, such as time saved or response time, then review real requests with the team and adjust the setup as the work changes.
+
+### Four core services
+
+| Service | What we do | What the client controls |
+| --- | --- | --- |
+| [AI agents]({home}#ai-agents) · وكلاء الذكاء الاصطناعي | Build a specialist for a defined role. A purchasing agent can compare supplier offers and pass the relevant details to a reviewer. | Knowledge sources, tools, permissions and decisions that need review. |
+| [Business automation]({home}#automation) · أتمتة الأعمال | Match invoices to purchase orders, follow up on quotes and flag missing documents. | Approval rules and who reviews exceptions. |
+| [Systems integration]({home}#integration) · ربط الأنظمة | Connect sales, project and finance systems so teams enter information once. | Which record to trust, who can edit it and who gets notified when records disagree. |
+| [AI enablement]({home}#enablement) · تدريب الفرق على استخدام الذكاء الاصطناعي | Train staff on their own requests, review responses together and turn useful examples into reusable templates. | Each team’s languages, access and review process. |
+
+### Seven use cases
+
+Use these [homepage examples]({home}#workflow) to explain a capability. Treat names, amounts, times and outcomes in demos as illustrative. Never present them as customer testimonials or measured results.
+
+| Use case | What it looks like |
+| --- | --- |
+| [WhatsApp AI]({home}services/whatsapp-ai.html) · مساعد واتساب | A restaurant guest asks for a table for two and confirms the booking in the same chat. |
+| [Business Automation]({home}services/business-automation.html) · أتمتة الأعمال | Finance checks an invoice against the order and sends a price difference to a manager before payment. |
+| [Receptionist AI]({home}services/receptionist.html) · موظف الاستقبال الذكي | A caller books an appointment after hours. |
+| [Systems Integration]({home}services/systems-integration.html) · ربط الأنظمة | A sale updates stock across stores and warehouses. |
+| [AI Search Ranking]({home}services/aeo.html) · الظهور في إجابات الذكاء الاصطناعي | Help customers discover a business through AI answers to questions such as which dentist is open late. |
+| [Custom AI Development]({home}services/custom-ai-development.html) · حلول ذكاء اصطناعي مخصّصة | A team member asks when an agreement renews and gets the relevant clause for review. |
+| [AI Enablement]({home}services/ai-enablement.html) · تدريب فرق العمل | Staff practise turning meeting notes into a client email with next steps. |
+
+### Writing for Agenty
+
+Speak as “we” to “you” and “your team.” Lead with a task the reader recognises. Explain what AI does, when a person steps in and what changes for the team. Use the [homepage]({home}) for wording and the [About section]({home}#about) for positioning. The English and Arabic lines below are the site’s localised versions.
+
+| Purpose | English | العربية |
+| --- | --- | --- |
+| Opening | What happens when your business meets AI? | ماذا يضيف الذكاء الاصطناعي إلى أعمالك؟ |
+| About | Human intelligence. Artificial intelligence. One direction. | خبرة فريقك هي نقطة البداية |
+| Mission | Our mission is to help every business in Qatar grow with AI, from local startups to large enterprises. | من أول عميل إلى آلاف العملاء، نساعد الشركات في قطر على التوسّع مع الحفاظ على جودة الخدمة. |
+| Contact | Let’s talk | تواصل معنا |
+
+**Arabic introduction** — أجينتي شركة مقرّها الدوحة. نعمل مع فرق المبيعات والمالية والعمليات وخدمة العملاء لإدخال الذكاء الاصطناعي في أعمالها اليومية.
+
+**Next step** — Use “Start a project” for a service enquiry or “Let’s talk” for general [contact]({home}#contact). The homepage asks for an email address or WhatsApp number. The current form is a preview. Confirm the destination before promising a callback.
+
+Use only approved facts. Ask for missing prices, client names, performance figures, rankings, guarantees or contact details before publishing claims.
+
 ## Starter prompt
+
+For writing or strategy:
+
+> Use the Agenty agency brief to draft [deliverable] for [audience] in [language]. Focus on [task]. Choose the most relevant service and one practical example. Show what the team controls and close with [next step]. Flag anything that needs confirmation.
+
+For design or development:
 
 > {prompt}
 
