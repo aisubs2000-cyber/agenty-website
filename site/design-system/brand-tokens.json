@@ -723,14 +723,14 @@
       "hover-shadow": "0 8px 24px #0019621c"
     },
     "filter-chips": {
-      "gap": "6px",
+      "gap": "8px",
       "fill": "#f5f6f8",
       "text": "14px",
       "active": "#010432",
       "active-text": "#FFFFFF",
       "inset-x": "12px",
       "inset-y": "5px",
-      "height": "32px"
+      "height": "36px"
     },
     "footer": {
       "fill": "#FFFFFF",

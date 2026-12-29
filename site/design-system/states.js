@@ -44,7 +44,16 @@ window.mountPreview=(host,index,title,mount)=>{
  host.append(bar,sample)
  const find=s=>sample.querySelector(s)
  function mark(n){
+  if(!options[n])return
+  sample.dataset.preview=options[n].toLowerCase()
   Array.from(bar.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ }
+ function simulate(root,state){
+  const targets=index===1?root.querySelectorAll('.btn'):[find('input:not([type=hidden]),textarea,select,summary,.btn,button')]
+  for(const item of targets){
+   for(const role of ['focus','hover','pressed'])item?.classList.toggle('simulate-'+role,role===state.toLowerCase())
+  }
+  if(index===3||index===18)(find('article')||root).classList.toggle('lifted',state==='Hover'||state==='Focus')
  }
  function render(n){
   const state=options[n]
@@ -52,7 +61,6 @@ window.mountPreview=(host,index,title,mount)=>{
   if(old){old.onpause=null;old.pause()}
   mount(sample,index)
   if(index===29)sample.querySelector('ag-orb').setAttribute('tone',theme)
-  sample.dataset.preview=state.toLowerCase()
   const root=sample.firstElementChild
   const input=find('input,select'),button=find('button')
   const press=(selector,i)=>sample.querySelectorAll(selector)[i].click()
@@ -64,14 +72,9 @@ window.mountPreview=(host,index,title,mount)=>{
    root.querySelectorAll('a,summary').forEach(el=>el.setAttribute('aria-disabled','true'))
    return
   }
-  if(state==='Focus'||state==='Hover'||state==='Pressed'){
-   const target=find('input:not([type=hidden]),textarea,select,summary,.btn,button')
-   const targets=index===1?root.querySelectorAll('.btn'):[target]
-   for(const item of targets)item?.classList.add('simulate-'+state.toLowerCase())
-   if(index===3||index===18) (find('article')||root).classList.add('lifted')
-  }
+  if(['Focus','Hover','Pressed'].includes(state))simulate(root,state)
   if(root.preset){
-   root.addEventListener('previewchange',event=>{mark(event.detail);sample.dataset.preview=options[event.detail].toLowerCase()})
+   root.addEventListener('previewchange',event=>mark(event.detail))
    root.preset(n)
    return
   }
@@ -99,7 +102,7 @@ window.mountPreview=(host,index,title,mount)=>{
    case 4:{
     const details=find('details')
     details.open=n===1
-    details.ontoggle=()=>{if(root.isConnected)mark(+details.open)}
+    details.ontoggle=()=>{if(root.isConnected&&!details.hasAttribute('data-collapsing'))mark(+details.open)}
     break
    }
    case 5:
@@ -134,8 +137,8 @@ window.mountPreview=(host,index,title,mount)=>{
     root.addEventListener('change',()=>{const count=root.querySelectorAll(':checked').length;mark(count===3?2:count?1:0)})
     break
    case 12:
-    for(let j=0;j<n;j++)press('button',1)
-    root.addEventListener('click',()=>mark(+find('.player span').textContent[0]-1))
+    root.showPage(n)
+    root.addEventListener('click',()=>mark(+root.dataset.page))
     break
    case 13:
     button.addEventListener('click',()=>{
@@ -147,7 +150,7 @@ window.mountPreview=(host,index,title,mount)=>{
    case 14:
     if(n===1){button.click();bar.children[n].focus({preventScroll:true})}
     if(n===2){find('[role=status]').textContent='Couldn’t save preset.';button.textContent='Retry'}
-    root.addEventListener('click',()=>mark(['Undo','تراجع'].includes(find('button').textContent)?1:0))
+    root.addEventListener('click',e=>{if(e.target.closest('button'))mark(+(button.getAttribute('aria-pressed')==='true'))})
     break
    case 16:
     if(n===1)button.click()
@@ -172,21 +175,68 @@ window.mountPreview=(host,index,title,mount)=>{
    }
   }
  }
+ // Preserve focus, geometry and ongoing interactions when a control has a live setter.
+ function choose(i){
+  const root=sample.firstElementChild
+  const state=options[i]
+  if(root.inert||state==='Disabled'||state==='Loading')return render(i)
+  if([1,3,18].includes(index)){simulate(root,state);mark(i);return}
+  if(state==='Focus'||find('.simulate-focus'))return render(i)
+  if(root.preset){root.preset(i);mark(i);return}
+  switch(index){
+   case 2:case 8:case 15:find('.tabs,.chips').children[i].click();return
+   case 4:{
+    const panel=find('details')
+    if((panel.open&&!panel.hasAttribute('data-collapsing'))!==Boolean(i))panel.querySelector('summary').click()
+    break
+   }
+   case 6:{
+    const field=find('select')
+    field.selectedIndex=i
+    field.dispatchEvent(new Event('change'))
+    break
+   }
+   case 7:{
+    const toggle=find('.switch')
+    if((toggle.getAttribute('aria-checked')==='true')!==Boolean(i))toggle.click()
+    break
+   }
+   case 9:{
+    const range=find('input')
+    range.value=[1,.7,1.5][i]
+    range.dispatchEvent(new Event('input',{bubbles:true}))
+    break
+   }
+   case 11:root.querySelectorAll('input').forEach((box,j)=>{if(box.checked!==(j<[0,1,3][i]))box.click()});break
+   case 12:root.showPage(i);break
+   case 17:Array.from(root.children).forEach((card,j)=>card.classList.toggle('selected-plan',j===i-1));break
+   case 20:find('.tones').children[i].click();break
+   default:return render(i)
+  }
+  mark(i)
+ }
+ let resizing,appearing
+ function transition(i){
+  if(sample.closest('[data-motion=reduce]')||matchMedia('(prefers-reduced-motion: reduce)').matches)return choose(i)
+  const old=sample.firstElementChild
+  const start=sample.getBoundingClientRect().height
+  resizing?.cancel()
+  appearing?.cancel()
+  choose(i)
+  const style=getComputedStyle(sample)
+  const time=key=>parseFloat(style.getPropertyValue('--ag-motion-'+key))
+  const easing=style.getPropertyValue('--ag-motion-ease').trim()
+  const end=sample.getBoundingClientRect().height
+  if(Math.abs(end-start)>1&&index!==4){
+   resizing=sample.animate([{height:start+'px'},{height:end+'px'}],{duration:time(end>start?'expand':'collapse'),easing})
+  }
+  const root=sample.firstElementChild
+  if(old!==root)appearing=root.animate([{opacity:parseFloat(getComputedStyle(root).opacity)*.66},{}],{duration:time('duration'),easing})
+ }
  options.forEach((name,i)=>{
   const b=document.createElement('button')
   b.type='button';b.textContent=name;b.setAttribute('aria-controls',sample.id)
-  b.onclick=()=>{
-   if(index===20)return find('.tones').children[i].click()
-   if(index===4&&i<2&&['expanded','collapsed'].includes(sample.dataset.preview)){
-    const panel=find('details')
-    const expanded=panel.open&&!panel.hasAttribute('data-collapsing')
-    if(expanded!==Boolean(i))panel.querySelector('summary').click()
-    sample.dataset.preview=name.toLowerCase()
-    mark(i)
-    return
-   }
-   render(i)
-  }
+  b.onclick=()=>transition(i)
   bar.append(b)
  })
  render(0)

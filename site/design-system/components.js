@@ -13,9 +13,25 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.datase
 function modal(title,html){
  if(!$('dialog.ag-dialog'))document.body.insertAdjacentHTML('beforeend','<dialog class="ag-dialog" aria-labelledby="ag-dialog-title"><form method="dialog"><button aria-label="Close">'+icon('close')+'</button></form><h3 id="ag-dialog-title"></h3><div class="ag-content"></div></dialog>')
  $('dialog.ag-dialog h3').textContent=title;$('.ag-content').innerHTML=html;$('dialog.ag-dialog').showModal()}
+// Update only the result, keeping controls and keyboard focus stationary.
+const feedback=new WeakMap()
+function reveal(node){
+ if(!node?.isConnected||node.closest('[data-motion=reduce]')||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ feedback.get(node)?.cancel()
+ const style=getComputedStyle(node)
+ feedback.set(node,node.animate([{opacity:.6},{opacity:1}],{
+  duration:parseFloat(style.getPropertyValue('--ag-motion-duration')),
+  easing:style.getPropertyValue('--ag-motion-ease').trim()
+ }))
+}
 function segment(root,labels,change){
  root.innerHTML=labels.map(name=>'<button>'+name+'</button>').join('')
- function select(i){[...root.children].forEach((el,n)=>el.setAttribute('aria-pressed',n===i));change(i)}
+ function select(i){
+  const previous=root.querySelector('[aria-pressed=true]')
+  Array.from(root.children).forEach((el,n)=>el.setAttribute('aria-pressed',n===i))
+  change(i)
+  if(previous&&previous!==root.children[i]&&root.closest(".ag-component"))reveal(root.nextElementSibling)
+ }
  ;[...root.children].forEach((el,i)=>el.onclick=()=>select(i));select(0)
 }
 let current
@@ -38,7 +54,7 @@ const components=[
  ['Buttons','Use a filled pill for the main action, an outline for a second choice and a white pill on dark artwork. Keep CTA labels free of arrows and chevrons.','{component.buttons.height} height · {component.buttons.inset} horizontal padding · {component.buttons.duration} transition',r=>r.innerHTML=`<div class="buttons"><a class="btn" href="Agenty-UI.zip" download>Download kit ${icon('download')}</a><a class="btn secondary" href="#guidelines">Guidelines</a></div><div class="inverse-demo"><button class="btn inverse" type="button">Let’s talk about what’s next</button></div>`],
  ['Segmented control','Switch related views in place. Keep the labels short and show a single active choice.','{component.segmented-control.height} options · {component.segmented-control.inset} inset · raised selection',r=>{
  r.innerHTML='<div class="tabs"></div><p></p>'
- segment(r.firstChild,['English','العربية'],i=>{let p=r.lastChild;p.lang=i?'ar':'en';p.dir=i?'rtl':'ltr';p.textContent=i?'مرحبًا، كيف يمكنني مساعدتك اليوم؟':'Hello, how can I help you today?'})
+ segment(r.firstChild,['English','العربية'],i=>{let p=r.querySelector('p');p.lang=i?'ar':'en';p.dir=i?'rtl':'ltr';p.textContent=i?'مرحبًا، كيف يمكنني مساعدتك اليوم؟':'Hello, how can I help you today?'})
  r.querySelector('button:last-child').lang='ar'
  }],
  ['Service card','Introduce one service with a brief outcome and a single action that reveals more detail.','{component.service-card.title} title · {component.service-card.body} body · {component.service-card.radius} radius',r=>{
@@ -50,24 +66,29 @@ const components=[
 components.push(
  ['Chat composer','Let visitors try a question before starting a conversation. This local demo accepts text without sending it.','Single-line input · Enter to preview',r=>{
  r.innerHTML='<strong>Ask Agenty</strong><p aria-live="polite">What can I help you with?</p><form class="row"><input class="field" aria-label="Message" required maxlength="90" placeholder="Type a message…"><button class="btn play" aria-label="Preview message">'+icon('file-text')+'</button></form>'
- r.lastChild.onsubmit=e=>{e.preventDefault();const input=r.querySelector('input');if(input.value.trim()){r.querySelector('p').textContent=(r.closest('[lang=ar]')?'مسودة · ':'Draft · ')+input.value;input.value=''}}
+ r.querySelector('form').onsubmit=e=>{e.preventDefault();const input=r.querySelector('input');if(input.value.trim()){r.querySelector('p').textContent=(r.closest('[lang=ar]')?'مسودة · ':'Draft · ')+input.value;input.value=''}}
  }],
  ['Language picker','Offer a native selector when the available languages need more space than tabs.','{component.language-picker.height} field · mirrored Arabic sample',r=>{
  r.innerHTML='<label>Conversation language<span class="select-wrap"><select class="field"><option>English</option><option>العربية</option></select>'+icon('chevron-down')+'</span></label><p>How can I help you?</p>'
- r.querySelector('option:last-child').lang='ar';r.querySelector('select').onchange=e=>{const ar=e.target.selectedIndex,p=r.lastChild;e.target.lang=ar?'ar':'en';p.lang=ar?'ar':'en';p.dir=ar?'rtl':'ltr';p.textContent=ar?'كيف يمكنني مساعدتك؟':'How can I help you?'}
+ r.querySelector('option:last-child').lang='ar';r.querySelector('select').onchange=e=>{const ar=e.target.selectedIndex,p=r.querySelector('p');e.target.lang=ar?'ar':'en';p.lang=ar?'ar':'en';p.dir=ar?'rtl':'ltr';p.textContent=ar?'كيف يمكنني مساعدتك؟':'How can I help you?'}
  }],
  ['Switch','Use a switch for a setting that takes effect immediately.','{component.switch.width} × {component.switch.height} track · on and off states',r=>{
  r.innerHTML='<div class="row">Show live captions<button class="switch end" role="switch" aria-label="Show live captions" aria-checked="false"></button></div><p hidden>Welcome to Agenty.</p>'
- const b=r.querySelector('button');b.onclick=()=>{r.lastChild.hidden=!r.lastChild.hidden;b.setAttribute('aria-checked',String(!r.lastChild.hidden))}
+ const b=r.querySelector('button'),captions=r.querySelector('p')
+ b.onclick=()=>{
+  captions.hidden=!captions.hidden
+  b.setAttribute('aria-checked',String(!captions.hidden))
+  if(!captions.hidden)reveal(captions)
+ }
  }],
  ['Filter chips','Narrow a list to a single channel. Keep an option to restore the full list.','{component.filter-chips.height} chips · selected fill',r=>{
  r.innerHTML='<div class="chips"></div><p aria-live="polite"></p>'
  const items=['Call routing','Appointment reminders','Website assistant']
- segment(r.firstChild,['All','Voice','SMS','Web'],i=>r.lastChild.textContent=i?items[i-1]:items.join(' · '))
+ segment(r.firstChild,['All','Voice','SMS','Web'],i=>r.querySelector('p').textContent=i?items[i-1]:items.join(' · '))
  }],
  ['Speech speed','Let listeners fine-tune the sample. Show the new value while they drag.','0.5× to 2× · 0.1× increments',r=>{
  r.innerHTML='<div class="row">Speech speed<strong class="end">1.0×</strong></div><div class="row player"><button class="btn play" aria-label="Play sample">'+icon('play')+'</button><input type="range" aria-label="Speech speed" min=".5" max="2" step=".1" value="1"></div><audio src="assets/voice.wav" preload="none"></audio>'
- const a=r.lastChild,b=r.querySelector('button')
+ const a=r.querySelector('audio'),b=r.querySelector('button')
  r.querySelector('input').oninput=e=>{a.playbackRate=Number(e.target.value);r.querySelector('strong').textContent=a.playbackRate.toFixed(1)+'×'}
  b.onclick=()=>{if(a.paused){current?.pause();current=a;a.play()}else a.pause()}
  a.onplay=a.onpause=()=>{b.innerHTML=icon(a.paused?'play':'pause');b.setAttribute('aria-label',a.paused?'Play sample':'Pause sample')}
@@ -83,9 +104,10 @@ components.push(
  }],
  ['Pagination','Move between related examples without changing the surrounding layout.','{component.pagination.arrow-size} arrows · bounded navigation',r=>{
  const items=['Book a viewing','Reschedule a booking','Speak to a broker']
- r.innerHTML='<h3 aria-live="polite"></h3><div class="row player"><button class="icon" aria-label="Previous scenario">'+icon('left')+'</button><span></span><button class="icon" aria-label="Next scenario">'+icon('right')+'</button></div>'
+ r.innerHTML='<h3 aria-live="polite"></h3><div class="row pager"><button class="icon" aria-label="Previous scenario">'+icon('left')+'</button><span></span><button class="icon" aria-label="Next scenario">'+icon('right')+'</button></div>'
  const [prev,next]=r.querySelectorAll('button')
- function page(i){r.firstChild.textContent=items[i];r.querySelector('span').textContent=(i+1)+' of 3';prev.disabled=i===0;next.disabled=i===2;prev.onclick=()=>page(i-1);next.onclick=()=>page(i+1)}
+ function page(i){if(r.dataset.page!=null&&+r.dataset.page!==i)reveal(r.firstChild);r.dataset.page=i;r.firstChild.textContent=items[i];r.querySelector('span').textContent=(i+1)+' of 3';prev.disabled=i===0;next.disabled=i===2;prev.onclick=()=>page(i-1);next.onclick=()=>page(i+1)}
+ r.showPage=page
  page(0)
  }],
  ['Dialog','Keep longer supporting information available without leaving the current view.','{motion.expand} open · {motion.collapse} close · Escape to dismiss',r=>{
@@ -94,7 +116,14 @@ components.push(
  }],
  ['Notification','Confirm a reversible action and offer a way to undo it.','Inline status · undo action',r=>{
  let saved=false
- function draw(){r.innerHTML='<div class="row"><span role="status">'+(saved?'Saved to this preview':'Voice preset')+'</span><button class="btn end">'+(saved?'Undo':'Save')+'</button></div>';r.querySelector('button').onclick=()=>{saved=!saved;draw();r.querySelector('button').focus({preventScroll:true})}}
+ r.innerHTML='<div class="row"><span role="status"></span><button class="btn end"></button></div>'
+ const message=r.querySelector('span'),action=r.querySelector('button')
+ function draw(){
+  message.textContent=saved?'Saved to this preview':'Voice preset'
+  action.textContent=saved?'Undo':'Save'
+  action.setAttribute('aria-pressed',String(saved))
+ }
+ action.onclick=()=>{saved=!saved;draw();reveal(message)}
  draw()
  }]
 )
@@ -214,7 +243,12 @@ components.push(['Glass orb','Each orb shares its palette and wave direction wit
 function glassExample(name,usage,spec,setup){
  components.push([name,usage,spec,root=>{
   root.classList.add('liquid-example')
-  const report=i=>root.dispatchEvent(new CustomEvent('previewchange',{detail:i}))
+  let previous
+  const report=i=>{
+   if(previous!=null&&previous!==i)reveal(root.querySelector('.agent-badge,.agent-results,.sort-items:not([hidden]),p[role=status]'))
+   previous=i
+   root.dispatchEvent(new CustomEvent('previewchange',{detail:i}))
+  }
   root.preset=setup(root,report)
   root.preset(0)
  }])
@@ -397,7 +431,7 @@ glassExample('Agent status','Keep the chosen agent visible as its activity chang
   orb.intensity=signal.level
   report(i)
  }
- root.lastChild.onclick=()=>set((current+1)%topic.options.length)
+ root.querySelector('button').onclick=()=>set((current+1)%topic.options.length)
  root.setActivity=state=>{
   const i=topic.options.findIndex(row=>row[0].toLowerCase()===state.toLowerCase())
   if(i<0)throw new RangeError('Unknown activity')
@@ -408,7 +442,7 @@ glassExample('Agent status','Keep the chosen agent visible as its activity chang
 glassExample('Text area','Collect a short request. Show the character limit before submission.','Multiline · 240 characters',(root,report)=>{
  root.innerHTML='<label>Request<textarea class="field" maxlength="240" rows="3"></textarea></label><small role="status"></small>'
  const input=root.querySelector('textarea')
- function count(){root.lastChild.textContent=input.value.length+' / 240'}
+ function count(){root.querySelector('small').textContent=input.value.length+' / 240'}
  input.oninput=()=>{count();report(input.value?1:0)}
  return i=>{input.value=i===1?(root.closest('[lang=ar]')?'هل يمكنني تغيير موعدي؟':'Can I change my appointment?'):'';count()}
 })
@@ -429,7 +463,7 @@ glassExample('Empty state','Explain what is missing and give one next step.','Em
  function set(i){
   const [glyph,label,action]=views[i]
   root.innerHTML='<div role="status">'+icon(glyph)+'<p>'+label+'</p></div><button class="btn secondary">'+action+'</button>'
-  root.lastChild.onclick=()=>{root.innerHTML='<p role="status">Sample conversation</p><button class="btn secondary">Reset</button>';root.lastChild.onclick=()=>set(i);root.lastChild.focus({preventScroll:true})}
+  root.querySelector('button').onclick=()=>{root.innerHTML='<p role="status">Sample conversation</p><button class="btn secondary">Reset</button>';root.querySelector('button').onclick=()=>set(i);root.querySelector('button').focus({preventScroll:true})}
   report(i)
  }
  return set

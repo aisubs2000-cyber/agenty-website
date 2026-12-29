@@ -1,6 +1,6 @@
 # Agenty Design System
 
-Version 2.0.0 · 722 tokens · 34 components · 141 preview states · English and Arabic
+Version 2.0.1 · 722 tokens · 34 components · 141 preview states · English and Arabic
 
 Attach this file to a new chat for Agenty copy, proposals, campaigns or product design. Start with the [agency brief](#agency-brief) for business context. For visual work, continue to the [design reference](#quick-reference), component states, token catalog and inline SVG signature. The source kit includes fonts, artwork, audio and working code.
 
@@ -183,7 +183,7 @@ Use the filled button on a light surface. On dark artwork start with the white i
 
 Use Lucide on a 24-unit grid with rounded caps and joins. Use 16px for inline actions, 20px for controls and 26px inside a 56px tile for feature cards. Set a text alternative on icon-only buttons and hide decorative glyphs from screen readers.
 
-Controls transition over 160ms with `cubic-bezier(.22,1,.36,1)`. Accordions and contact dialogs open over 380ms and close over 300ms. Animate the measured height, fade the answer and rotate the vertical stroke. Respect reduced motion and reverse from the current height. Use `border.focus` with a 3px offset, native labels, keyboard access and text feedback in addition to color. Disable nonessential motion when the visitor prefers reduced motion. Start playback on request, pause the previous sample and provide a transcript or captions.
+Keep filter chips separate with 8px gaps and wrap them on narrow screens. Center pagination below its title with a 16px gap. Use solid footer surfaces edge to edge in both themes. Keep a control mounted when its selection changes. Controls transition over 160ms with `cubic-bezier(.22,1,.36,1)`. Accordions and contact dialogs open over 380ms and close over 300ms. Animate the measured height, fade the answer and rotate the vertical stroke. Respect reduced motion and reverse from the current height. Use `border.focus` with a 3px offset, native labels, keyboard access and text feedback in addition to color. Disable nonessential motion when the visitor prefers reduced motion. Start playback on request, pause the previous sample and provide a transcript or captions.
 
 Keep the play button, elapsed time, total time and three speed choices in fixed positions. Draw the waveform from the recording. Preview time while dragging, seek once on release and resume only if the sample was playing. Arrow keys move a quarter second. Preserve the selected speed when switching voices.
 
@@ -580,7 +580,7 @@ Use a switch for a setting that takes effect immediately.
 
 Narrow a list to a single channel. Keep an option to restore the full list.
 
-32px chips · selected fill
+36px chips · selected fill
 
 **States** · All · Voice · SMS · Web · Disabled
 
@@ -588,14 +588,14 @@ Narrow a list to a single channel. Keep an option to restore the full list.
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
-| `component.filter-chips.gap` | dimension | `6px` | `{space.6}` |
+| `component.filter-chips.gap` | dimension | `8px` | `{space.8}` |
 | `component.filter-chips.fill` | color | `#f5f6f8` | `{semantic.surface-muted}` |
 | `component.filter-chips.text` | dimension | `14px` | `{type.en-label-size}` |
 | `component.filter-chips.active` | color | `#010432` | `{semantic.action}` |
 | `component.filter-chips.active-text` | color | `#FFFFFF` | `{semantic.on-primary}` |
 | `component.filter-chips.inset-x` | dimension | `12px` | `{space.12}` |
 | `component.filter-chips.inset-y` | dimension | `5px` | `{space.5}` |
-| `component.filter-chips.height` | dimension | `32px` | `{size.32}` |
+| `component.filter-chips.height` | dimension | `36px` | `{size.36}` |
 
 ### 10 / Speech speed · `speech-speed`
 

@@ -517,14 +517,14 @@
   --ag-component-feature-cards-panel-height: var(--ag-size-112);
   --ag-component-feature-cards-stroke: var(--ag-icon-feature-stroke);
   --ag-component-feature-cards-hover-shadow: var(--ag-shadow-lift);
-  --ag-component-filter-chips-gap: var(--ag-space-6);
+  --ag-component-filter-chips-gap: var(--ag-space-8);
   --ag-component-filter-chips-fill: var(--ag-semantic-surface-muted);
   --ag-component-filter-chips-text: var(--ag-type-en-label-size);
   --ag-component-filter-chips-active: var(--ag-semantic-action);
   --ag-component-filter-chips-active-text: var(--ag-semantic-on-primary);
   --ag-component-filter-chips-inset-x: var(--ag-space-12);
   --ag-component-filter-chips-inset-y: var(--ag-space-5);
-  --ag-component-filter-chips-height: var(--ag-size-32);
+  --ag-component-filter-chips-height: var(--ag-size-36);
   --ag-component-footer-fill: var(--ag-semantic-surface);
   --ag-component-footer-text: var(--ag-semantic-text);
   --ag-component-footer-dark-fill: var(--ag-semantic-text);

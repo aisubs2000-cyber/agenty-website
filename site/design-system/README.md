@@ -1,4 +1,4 @@
-# Agenty UI 2.0.0
+# Agenty UI 2.0.1
 
 For an AI chat, [download the Markdown guide](https://aisubs2000-cyber.github.io/agenty-website/design-system/#use-with-ai) and attach it with your brief. The guide contains all component states and token values. The [source kit](https://aisubs2000-cyber.github.io/agenty-website/design-system/Agenty-UI.zip) adds code, artwork, fonts and audio.
 

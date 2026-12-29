@@ -1,6 +1,6 @@
 {
   "release": {
-    "version": "2.0.0",
+    "version": "2.0.1",
     "services": [
       "AI Agents",
       "Business Automation",
@@ -245,7 +245,7 @@
     ]
   },
   "name": "Agenty Design System",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "format": "agenty-css-v1",
   "usage": [
     "Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.",
@@ -940,7 +940,7 @@
     "filter-chips": {
       "name": "Filter chips",
       "usage": "Narrow a list to a single channel. Keep an option to restore the full list.",
-      "spec": "32px chips · selected fill",
+      "spec": "36px chips · selected fill",
       "index": 8,
       "preview": "#component-8",
       "selector": "[data-component=\"filter-chips\"]",
@@ -5183,10 +5183,10 @@
     },
     "component.filter-chips.gap": {
       "type": "dimension",
-      "value": "{space.6}",
+      "value": "{space.8}",
       "layer": "component",
       "css": "--ag-component-filter-chips-gap",
-      "resolved": "6px"
+      "resolved": "8px"
     },
     "component.filter-chips.fill": {
       "type": "color",
@@ -5232,10 +5232,10 @@
     },
     "component.filter-chips.height": {
       "type": "dimension",
-      "value": "{size.32}",
+      "value": "{size.36}",
       "layer": "component",
       "css": "--ag-component-filter-chips-height",
-      "resolved": "32px"
+      "resolved": "36px"
     },
     "component.footer.fill": {
       "type": "color",
