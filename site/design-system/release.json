@@ -1,5 +1,5 @@
 {
- "version":"2.0.1",
+ "version":"2.1.0",
  "services":["AI Agents","Business Automation","Systems Integration","AI Enablement"],
  "families":[
  ["Halo","Signature artwork for launches, campaigns and covers. Keep the printed diamonds sharp, with the blue mesh on."],
@@ -11,8 +11,8 @@
  ],
  "groups":{
  "Actions":[1,22,25,27],
- "Navigation":[12,19,21,28],
- "Inputs":[2,6,7,8,10,11,23,24,30,31],
+ "Navigation":[12,19,21],
+ "Inputs":[34,10,6,28,23,30,2,7,8,11,24,31],
  "Cards":[3,17,18],
  "Data display":[4,15,16],
  "Feedback":[14,26,32,33],
@@ -37,7 +37,7 @@
  "patterns":[
  ["Marketing pages","Lead with one outcome, show a working example, then offer one next step.","Service card",3],
  ["AI experiences","Keep identity stable. Pair each activity with a text label, then offer a human handoff.","Agent status",29],
- ["Forms and booking","Choose a time, validate the contact details and confirm only after a successful response.","Date reel",24],
+ ["Forms and booking","Use the shared field for contact details, search and choices. Confirm only after a successful response.","Text input",34],
  ["Dashboards","Lead with a searchable table. Include loading, empty, recovery and success states.","Data table",16]
  ]
 }

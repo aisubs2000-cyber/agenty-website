@@ -298,7 +298,7 @@ glassExample('Slide to confirm','Ask for a deliberate gesture before a consequen
 })
 glassExample('Search','Filter a small directory as the visitor types. Keep a clear way back to the full list.','{component.search.height} search field · live matches · Escape to clear',(root,report)=>{
  const rows=[['Receptionist','phone'],['Sales assistant','users'],['Booking assistant','calendar-clock']]
- root.innerHTML='<label class="agent-search">'+icon('search')+'<input type="search" placeholder="Find an agent" aria-label="Find an agent"></label><div class="agent-results" aria-live="polite"></div>'
+ root.innerHTML='<label class="field-search">'+icon('search')+'<input class="field" type="search" placeholder="Find an agent" aria-label="Find an agent"></label><div class="agent-results" aria-live="polite"></div>'
  const input=root.querySelector('input')
  function update(){
   const term=input.value.trim().toLowerCase(),matches=rows.filter(([name])=>name.toLowerCase().includes(term)||!!window.AgentyArabic?.[name]?.includes(term))
@@ -390,8 +390,10 @@ glassExample('Button group','Keep related channel filters together. Show a clear
  ]))
 glassExample('Dropdown menu','Choose how to order the agent directory. Press Escape to dismiss the choices.','{component.dropdown-menu.row} options · selected indicator',(root,report)=>{
  const labels=['Recently used','Name','Availability']
- root.innerHTML='<button type="button" class="sort-toggle" aria-expanded="false"><span></span>'+icon('layout-grid')+'</button><div class="sort-items" role="group" aria-label="Sort agents" hidden>'+labels.map(label=>'<button type="button">'+label+icon('check')+'</button>').join('')+'</div>'
- const toggle=root.firstElementChild,list=root.querySelector('.sort-items')
+ root.innerHTML='<div class="select-wrap"><button type="button" class="field sort-toggle" aria-expanded="false"><span></span></button>'+icon('chevron-down')+'</div><div class="sort-items" role="group" aria-label="Sort agents" hidden>'+labels.map(label=>'<button type="button">'+label+icon('check')+'</button>').join('')+'</div>'
+ const toggle=root.querySelector('.sort-toggle'),list=root.querySelector('.sort-items')
+ list.id='ag-options-'+(++fieldSerial)
+ toggle.setAttribute('aria-controls',list.id)
  let picked=0
  function show(open){
   toggle.firstElementChild.textContent='Sort by '+labels[picked].toLowerCase()
@@ -473,6 +475,26 @@ for(const item of components){
  item[2]=item[2].replace(/\{([a-z0-9.-]+)\}/g,(_,key)=>
   getComputedStyle(document.documentElement).getPropertyValue('--ag-'+key.replaceAll('.','-')).trim())
 }
+let fieldSerial=0
+components.push(['Text input','Use one field style for names, contact details, search and dropdowns. Give each field a visible label.','{component.text-input.height} height · {field.radius} corners · {field.inset} inset',root=>{
+ const id='ag-field-'+(++fieldSerial)
+ root.innerHTML='<label>Full name<input class="field" type="text" autocomplete="name" placeholder="Enter your name" aria-describedby="'+id+'"></label><small id="'+id+'" role="status"></small>'
+ const input=root.querySelector('input'),note=root.querySelector('small')
+ function validate(){
+  const invalid=input.value.trim().length===1
+  input.setAttribute('aria-invalid',String(invalid))
+  note.textContent=invalid?'Enter at least two characters.':''
+  root.dispatchEvent(new CustomEvent('previewchange',{detail:invalid?3:input.value?2:0}))
+ }
+ input.oninput=()=>{input.classList.remove('simulate-focus');validate()}
+ root.preset=i=>{
+  const ar=!!root.closest('[lang=ar]')
+  input.readOnly=i===4
+  input.value=i===3?(ar?'ن':'N'):[2,4].includes(i)?(ar?'نورة علي':'Noura Ali'):''
+  validate()
+  if(input.readOnly)note.textContent='Read only'
+ }
+}])
 const ids=components.map(([name])=>name.toLowerCase().replaceAll(' ','-'))
 function mount(root,id){
  const index=typeof id==='string'?ids.indexOf(id):id
@@ -483,7 +505,7 @@ function mount(root,id){
  root.dataset.component=ids[index]
  root.innerHTML='<div class="card"></div>'
  components[index][3](root.firstChild)
- const solid=['data-table','comparison-table','feature-cards','plan-cards','footer','empty-state','radio-group','progress','email-field','text-area'].includes(ids[index])
+ const solid=['text-input','search','dropdown-menu','chat-composer','language-picker','data-table','comparison-table','feature-cards','plan-cards','footer','empty-state','radio-group','progress','email-field','text-area'].includes(ids[index])
  root.dataset.lens=solid?'off':'on'
  root.disposeLiquid=solid||root.closest('[data-motion=reduce]')?null:window.AgentyLiquid?.(root)
  const inverse=root.querySelector(".inverse-demo button")

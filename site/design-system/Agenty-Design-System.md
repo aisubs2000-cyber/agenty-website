@@ -1,6 +1,6 @@
 # Agenty Design System
 
-Version 2.0.1 · 722 tokens · 34 components · 141 preview states · English and Arabic
+Version 2.1.0 · 736 tokens · 35 components · 147 preview states · English and Arabic
 
 Attach this file to a new chat for Agenty copy, proposals, campaigns or product design. Start with the [agency brief](#agency-brief) for business context. For visual work, continue to the [design reference](#quick-reference), component states, token catalog and inline SVG signature. The source kit includes fonts, artwork, audio and working code.
 
@@ -79,7 +79,7 @@ For writing or strategy:
 
 For design or development:
 
-> Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.
+> Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.
 
 Replace each bracketed phrase. Include approved copy, assets and the destination for each action. For example, “Build an English and Arabic service page for hotel managers in Doha. Show how the receptionist handles a reservation. Use a booking preview and label it clearly.”
 
@@ -167,6 +167,59 @@ Set `lang="en" dir="ltr"` and `lang="ar" dir="rtl"` on localized blocks. Use log
 - Use 12px corners on ordinary tiles and 16px on cards in groups. Large demo panels use a 24px radius, 26px padding and a 464px maximum width. Mobile panels use 18px corners and 18px padding.
 - Form fields are 44px high with 12px corners. Center the language chevron vertically, 14px from the inline end. Leave room for it and preserve native select behavior.
 
+### Form controls for every generated page and artifact
+
+Use the same `.field` class for text, email, telephone, password, number, URL, date, search, multiline and selection fields. Use visible labels, logical spacing and one solid white surface. Keep the search icon at the start and a single Lucide chevron at the end of a dropdown. Use native selects by default. The operating system draws the expanded native options. Use the kit’s `dropdown-menu` for a styled interactive menu. Reserve pills for actions and segmented choices. Keep checkbox, radio, range and switch semantics.
+
+With the kit, load the shared styles once. For standalone HTML, copy the CSS below and load IBM Plex Sans and Almarai. Set `lang="ar" dir="rtl"` on Arabic containers. Link feedback using `aria-describedby`, set `aria-invalid="true"` on errors and use native `readonly` or `disabled` where appropriate.
+
+```html
+<label>Full name<input class="field" name="name" autocomplete="name" required></label>
+<label>Work email<input class="field" type="email" name="email" autocomplete="email"></label>
+<label>Channel<span class="select-wrap"><select class="field" name="channel"><option>Phone</option><option>WhatsApp</option></select>
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></label>
+<label class="field-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input class="field" type="search" aria-label="Find an agent" placeholder="Find an agent"></label>
+<label>Request<textarea class="field" rows="3" name="request"></textarea></label>
+```
+
+```css
+.field{
+ box-sizing:border-box;display:block;width:100%;min-width:0;height:44px;margin:0;
+ padding:0 13px;border:1px solid #cdd1dc;
+ border-radius:12px;background:#FFFFFF;color:#010432;
+ font:400 16px/1.5 "IBM Plex Sans", "Almarai", sans-serif;
+ text-align:start;letter-spacing:normal;box-shadow:none;
+ transition-property:background-color,border-color,color,box-shadow;transition-duration:160ms;transition-timing-function:cubic-bezier(.22,1,.36,1)
+}
+.field:lang(ar),.field:dir(rtl){font-family:"Almarai"}
+.field::placeholder{opacity:1;color:#5d6273}
+.field:enabled:where(:not([readonly])):hover{border-color:#808899;background-color:#FFFFFF;color:#010432}
+.field:is(:focus,.simulate-focus,[aria-expanded=true]){outline:3px solid #3778cf;outline-offset:3px;border-color:#3778cf}
+.field[aria-invalid=true]{border-color:#bc283a}
+.field:is(:disabled,[readonly]){background:#f5f6f8;color:#5d6273;border-color:#cdd1dc}
+.field:disabled{cursor:default;opacity:.55}
+.field-search svg,.select-wrap svg{display:block}
+.field-search i,.select-wrap i{display:contents}
+.field:disabled+svg,.field-search:has(:disabled) svg{opacity:.55}
+.field:read-only[readonly]{cursor:text}
+.field[aria-invalid=true]:hover{border-color:#bc283a}
+label>.field,label>.select-wrap{margin-block:8px 16px}
+.field-search,.select-wrap{display:block;position:relative;min-width:0}
+.field-search>.field{margin:0;padding-inline-start:44px;appearance:none}
+select.field,.field.sort-toggle{appearance:none;-webkit-appearance:none;cursor:pointer;padding-inline-end:44px;text-overflow:ellipsis}
+.field.sort-toggle{position:relative;display:block;white-space:nowrap;overflow:hidden;transform:none}
+.select-wrap svg,.field-search svg{
+ position:absolute;pointer-events:none;top:50%;transform:translateY(-50%);
+ inset-inline-end:14px;width:18px;height:18px;color:#010432
+}
+.field-search svg{inset-inline-end:auto;inset-inline-start:14px}
+.field.sort-toggle+svg{transition:transform 160ms cubic-bezier(.22,1,.36,1)}
+.field.sort-toggle[aria-expanded=true]+svg{transform:translateY(-50%) rotate(180deg)}
+textarea.field{height:auto;min-height:110px;padding-block:10px;resize:vertical}
+@media(forced-colors:active){.field:focus{outline-color:Highlight}}
+@media(prefers-reduced-motion:reduce){.field,.field.sort-toggle+svg{transition:none}}
+```
+
 ### Primary actions on light and dark surfaces
 
 Use the filled button on a light surface. On dark artwork start with the white inverse button. Keep the following states consistent in the header, page body and closing section.
@@ -228,7 +281,7 @@ Select a matching preset and edit the headline and caption. Use a single short i
 | --- | --- | --- |
 | Marketing pages | Lead with one outcome, show a working example, then offer one next step. | [Service card](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-3) |
 | AI experiences | Keep identity stable. Pair each activity with a text label, then offer a human handoff. | [Agent status](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-29) |
-| Forms and booking | Choose a time, validate the contact details and confirm only after a successful response. | [Date reel](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-24) |
+| Forms and booking | Use the shared field for contact details, search and choices. Confirm only after a successful response. | [Text input](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-34) |
 | Dashboards | Lead with a searchable table. Include loading, empty, recovery and success states. | [Data table](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-16) |
 
 Use the segmented control for views, radio group for one answer and checkboxes for independent choices. Use a switch for immediate settings. Use a comparison table for capabilities and a data table for sortable records. Prefer a status badge for a stable attribute, agent status for live activity and progress only for measured work.
@@ -526,7 +579,7 @@ Single-line input · Enter to preview
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
-| `component.chat-composer.send-size` | dimension | `48px` | `{size.48}` |
+| `component.chat-composer.send-size` | dimension | `44px` | `{field.height}` |
 | `component.chat-composer.send-icon` | dimension | `22px` | `{size.22}` |
 | `component.chat-composer.field-height` | dimension | `44px` | `{field.height}` |
 | `component.chat-composer.gap` | dimension | `14px` | `{space.14}` |
@@ -546,11 +599,11 @@ Offer a native selector when the available languages need more space than tabs.
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
 | `component.language-picker.height` | dimension | `44px` | `{field.height}` |
-| `component.language-picker.icon-size` | dimension | `18px` | `{icon.default}` |
-| `component.language-picker.icon-inset` | dimension | `14px` | `{space.14}` |
-| `component.language-picker.icon-color` | color | `#010432` | `{semantic.text}` |
-| `component.language-picker.end-padding` | dimension | `44px` | `{size.44}` |
-| `component.language-picker.focus` | border | `3px solid #3778cf` | `{border.focus}` |
+| `component.language-picker.icon-size` | dimension | `18px` | `{field.icon-size}` |
+| `component.language-picker.icon-inset` | dimension | `14px` | `{field.icon-inset}` |
+| `component.language-picker.icon-color` | color | `#010432` | `{field.icon-color}` |
+| `component.language-picker.end-padding` | dimension | `44px` | `{field.icon-space}` |
+| `component.language-picker.focus` | border | `3px solid #3778cf` | `{field.focus}` |
 
 ### 08 / Switch · `switch`
 
@@ -630,7 +683,7 @@ Email input · inline feedback
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
 | `component.email-field.border` | color | `#cdd1dc` | `{field.border}` |
-| `component.email-field.invalid` | color | `#bc283a` | `{semantic.error-border}` |
+| `component.email-field.invalid` | color | `#bc283a` | `{field.invalid}` |
 | `component.email-field.error` | color | `#a72035` | `{semantic.error}` |
 | `component.email-field.valid` | color | `#166446` | `{semantic.success}` |
 
@@ -893,15 +946,15 @@ Ask for a deliberate gesture before a consequential step. This preview never boo
 
 Filter a small directory as the visitor types. Keep a clear way back to the full list.
 
-48px search field · live matches · Escape to clear
+44px search field · live matches · Escape to clear
 
 **States** · Empty · Results · No results · Disabled
 
-**Shared groups** · `surface`
+**Shared groups** · `surface`, `field`
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
-| `component.search.height` | dimension | `48px` | `{size.48}` |
+| `component.search.height` | dimension | `44px` | `{field.height}` |
 
 ### 25 / Date reel · `date-reel`
 
@@ -977,11 +1030,11 @@ Choose how to order the agent directory. Press Escape to dismiss the choices.
 
 **States** · Closed · Open · Selected · Disabled
 
-**Shared groups** · `surface`
+**Shared groups** · `surface`, `field`
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
-| `component.dropdown-menu.row` | dimension | `44px` | `{size.44}` |
+| `component.dropdown-menu.row` | dimension | `44px` | `{field.height}` |
 
 ### 30 / Agent status · `agent-status`
 
@@ -1009,7 +1062,7 @@ Multiline · 240 characters
 
 **States** · Empty · Filled · Focus · Disabled
 
-**Shared groups** · `surface`
+**Shared groups** · `surface`, `field`
 
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
@@ -1062,6 +1115,22 @@ Empty, filtered and recovery views
 | Token | Type | Resolved value | Source if aliased |
 | --- | --- | --- | --- |
 | `component.empty-state.size` | dimension | `32px` | — |
+
+### 35 / Text input · `text-input`
+
+[Live example](https://aisubs2000-cyber.github.io/agenty-website/design-system/#component-34) · `AgentyUI.mount(root, 'text-input')`
+
+Use one field style for names, contact details, search and dropdowns. Give each field a visible label.
+
+{component.text-input.height} height · {field.radius} corners · {field.inset} inset
+
+**States** · Empty · Focus · Filled · Error · Read only · Disabled
+
+**Shared groups** · `surface`, `field`
+
+| Token | Type | Resolved value | Source if aliased |
+| --- | --- | --- | --- |
+| `component.text-input.height` | dimension | `44px` | `{field.height}` |
 
 ## Shared state roles
 
@@ -1184,6 +1253,19 @@ Read the resolved column for the exact CSS value. A dash in the final column mea
 | `field.radius` | dimension | `12px` | `{radius.card}` |
 | `field.border` | color | `#cdd1dc` | `{semantic.border-field}` |
 | `field.fill` | color | `#FFFFFF` | `{semantic.surface}` |
+| `field.text` | color | `#010432` | `{semantic.text}` |
+| `field.placeholder` | color | `#5d6273` | `{semantic.text-muted}` |
+| `field.hover` | color | `#808899` | `{color.slate-500}` |
+| `field.focus` | border | `3px solid #3778cf` | `{border.focus}` |
+| `field.invalid` | color | `#bc283a` | `{semantic.error-border}` |
+| `field.muted-fill` | color | `#f5f6f8` | `{semantic.surface-muted}` |
+| `field.size` | dimension | `16px` | `{type.en-body-size}` |
+| `field.icon-size` | dimension | `18px` | `{icon.default}` |
+| `field.icon-inset` | dimension | `14px` | `{space.14}` |
+| `field.icon-color` | color | `#010432` | `{semantic.text}` |
+| `field.icon-space` | dimension | `44px` | `{size.44}` |
+| `field.label-gap` | dimension | `8px` | `{space.8}` |
+| `field.menu-gap` | dimension | `8px` | `{space.8}` |
 
 ### Card groups
 

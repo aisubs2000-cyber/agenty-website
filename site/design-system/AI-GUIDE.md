@@ -2,6 +2,10 @@
 
 Start with [design-system.json](design-system.json). It is a self-contained index of components, tokens, interaction states, brand rules and page layout choices. Open [the inspector](index.html#tokens) to search by name or value and copy a CSS expression. Each component has a **View tokens** link.
 
+## Form controls in every new artifact
+
+Use the same `.field` on text, email, telephone, password, number, URL, date, search, textarea, select and dropdown triggers. Use `.field-search` for leading search icons and `.select-wrap` for the inline-end Lucide chevron. Start with the text input, language picker or dropdown menu component. The AI Markdown includes portable HTML and CSS for standalone files. Use `field.*` tokens for changes across the family. Keep native checkbox, radio, switch and range controls distinct.
+
 ## Find a component
 
 1. Find the entry in `components` by its stable ID, such as `language-picker`. Check `usage` and `states` before choosing it.

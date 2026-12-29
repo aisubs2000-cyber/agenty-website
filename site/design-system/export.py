@@ -63,6 +63,11 @@ def tokens_table(keys):
         rows.append([code(name),t['type'],code(t['resolved']),code(t['value']) if t['resolved']!=t['value'] else '—'])
     return table(['Token','Type','Resolved value','Source if aliased'],rows)
 
+def portable_fields():
+    css=read('system.css').split('/* Shared form controls */')[1].split('/* End shared form controls */')[0].strip()
+    values={entry['css']:entry['resolved'] for entry in tokens.values()}
+    return re.sub(r'var\((--ag-[a-z0-9-]+)\)',lambda m:values[m[1]],css)
+
 def markdown():
     prompt=re.search(r'<p id="starter-prompt"[^>]*>([^<]+)</p>',read('index.html'))[1].strip()
     essentials=table(['Decision','Agenty default'],[
@@ -249,6 +254,25 @@ Set `lang="en" dir="ltr"` and `lang="ar" dir="rtl"` on localized blocks. Use log
 - At {v('layout.page-stack')} and below, collapse page navigation, stack cards and show voice options in two columns. At {v('breakpoint.table')} and below, move the channel controls above the example. The documentation rail uses its own breakpoint.
 - Use {v('radius.card')} corners on ordinary tiles and {v('deck.radius')} on cards in groups. Large demo panels use a {v('surface.radius')} radius, {v('surface.padding')} padding and a {v('surface.width')} maximum width. Mobile panels use {v('surface.mobile-radius')} corners and {v('surface.mobile-padding')} padding.
 - Form fields are {v('field.height')} high with {v('field.radius')} corners. Center the language chevron vertically, {v('component.language-picker.icon-inset')} from the inline end. Leave room for it and preserve native select behavior.
+
+### Form controls for every generated page and artifact
+
+Use the same `.field` class for text, email, telephone, password, number, URL, date, search, multiline and selection fields. Use visible labels, logical spacing and one solid white surface. Keep the search icon at the start and a single Lucide chevron at the end of a dropdown. Use native selects by default. The operating system draws the expanded native options. Use the kit’s `dropdown-menu` for a styled interactive menu. Reserve pills for actions and segmented choices. Keep checkbox, radio, range and switch semantics.
+
+With the kit, load the shared styles once. For standalone HTML, copy the CSS below and load IBM Plex Sans and Almarai. Set `lang="ar" dir="rtl"` on Arabic containers. Link feedback using `aria-describedby`, set `aria-invalid="true"` on errors and use native `readonly` or `disabled` where appropriate.
+
+```html
+<label>Full name<input class="field" name="name" autocomplete="name" required></label>
+<label>Work email<input class="field" type="email" name="email" autocomplete="email"></label>
+<label>Channel<span class="select-wrap"><select class="field" name="channel"><option>Phone</option><option>WhatsApp</option></select>
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></label>
+<label class="field-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input class="field" type="search" aria-label="Find an agent" placeholder="Find an agent"></label>
+<label>Request<textarea class="field" rows="3" name="request"></textarea></label>
+```
+
+```css
+{portable_fields()}
+```
 
 ### Primary actions on light and dark surfaces
 

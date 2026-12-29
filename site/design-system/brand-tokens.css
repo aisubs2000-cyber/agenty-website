@@ -476,7 +476,7 @@
   --ag-component-buttons-secondary-hover: var(--ag-semantic-action-secondary-hover);
   --ag-component-buttons-secondary-pressed: var(--ag-semantic-action-secondary-pressed);
   --ag-component-buttons-secondary-pressed-border: var(--ag-color-silver-500);
-  --ag-component-chat-composer-send-size: var(--ag-size-48);
+  --ag-component-chat-composer-send-size: var(--ag-field-height);
   --ag-component-chat-composer-send-icon: var(--ag-size-22);
   --ag-component-chat-composer-field-height: var(--ag-field-height);
   --ag-component-chat-composer-gap: var(--ag-space-14);
@@ -504,7 +504,7 @@
   --ag-component-dialog-close-size: var(--ag-size-40);
   --ag-component-dialog-width: 540px;
   --ag-component-email-field-border: var(--ag-field-border);
-  --ag-component-email-field-invalid: var(--ag-semantic-error-border);
+  --ag-component-email-field-invalid: var(--ag-field-invalid);
   --ag-component-email-field-error: var(--ag-semantic-error);
   --ag-component-email-field-valid: var(--ag-semantic-success);
   --ag-component-feature-cards-icon-size: var(--ag-icon-feature);
@@ -547,11 +547,11 @@
   --ag-component-glass-orb-default-halo: var(--ag-size-3);
   --ag-component-glass-orb-swatch-active: var(--ag-semantic-primary);
   --ag-component-language-picker-height: var(--ag-field-height);
-  --ag-component-language-picker-icon-size: var(--ag-icon-default);
-  --ag-component-language-picker-icon-inset: var(--ag-space-14);
-  --ag-component-language-picker-icon-color: var(--ag-semantic-text);
-  --ag-component-language-picker-end-padding: var(--ag-size-44);
-  --ag-component-language-picker-focus: var(--ag-border-focus);
+  --ag-component-language-picker-icon-size: var(--ag-field-icon-size);
+  --ag-component-language-picker-icon-inset: var(--ag-field-icon-inset);
+  --ag-component-language-picker-icon-color: var(--ag-field-icon-color);
+  --ag-component-language-picker-end-padding: var(--ag-field-icon-space);
+  --ag-component-language-picker-focus: var(--ag-field-focus);
   --ag-component-notification-error: var(--ag-semantic-error);
   --ag-component-notification-status: var(--ag-semantic-text);
   --ag-component-notification-gap: var(--ag-space-14);
@@ -630,12 +630,12 @@
   --ag-surface-liquid-control: inset 0 1px 1px #FFFFFF99, inset 0 -1px 1px #00196236, 0 3px 9px #00196217;
   --ag-component-tab-bar-height: var(--ag-size-62);
   --ag-component-slide-to-confirm-height: var(--ag-size-56);
-  --ag-component-search-height: var(--ag-size-48);
+  --ag-component-search-height: var(--ag-field-height);
   --ag-component-date-reel-row: var(--ag-size-42);
   --ag-component-action-button-size: 64px;
   --ag-component-badge-height: var(--ag-size-34);
   --ag-component-button-group-height: var(--ag-size-44);
-  --ag-component-dropdown-menu-row: var(--ag-size-44);
+  --ag-component-dropdown-menu-row: var(--ag-field-height);
   --ag-surface-glass-clear: #FFFFFF66;
   --ag-surface-glass-tinted: #B2E8FFCC;
   --ag-surface-glass-midnight: #010432E6;
@@ -730,4 +730,18 @@
   --ag-background-halo-mesh-1270-dark: #84e4ff;
   --ag-background-halo-mesh-1570-light: #699bff;
   --ag-background-halo-mesh-1570-dark: #183ceb;
+  --ag-field-text: var(--ag-semantic-text);
+  --ag-field-placeholder: var(--ag-semantic-text-muted);
+  --ag-field-hover: var(--ag-color-slate-500);
+  --ag-field-focus: var(--ag-border-focus);
+  --ag-field-invalid: var(--ag-semantic-error-border);
+  --ag-field-muted-fill: var(--ag-semantic-surface-muted);
+  --ag-field-size: var(--ag-type-en-body-size);
+  --ag-field-icon-size: var(--ag-icon-default);
+  --ag-field-icon-inset: var(--ag-space-14);
+  --ag-field-icon-color: var(--ag-semantic-text);
+  --ag-field-icon-space: var(--ag-size-44);
+  --ag-field-label-gap: var(--ag-space-8);
+  --ag-field-menu-gap: var(--ag-space-8);
+  --ag-component-text-input-height: var(--ag-field-height);
 }

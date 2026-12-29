@@ -614,7 +614,20 @@
     "inset": "13px",
     "radius": "12px",
     "border": "#cdd1dc",
-    "fill": "#FFFFFF"
+    "fill": "#FFFFFF",
+    "text": "#010432",
+    "placeholder": "#5d6273",
+    "hover": "#808899",
+    "focus": "3px solid #3778cf",
+    "invalid": "#bc283a",
+    "muted-fill": "#f5f6f8",
+    "size": "16px",
+    "icon-size": "18px",
+    "icon-inset": "14px",
+    "icon-color": "#010432",
+    "icon-space": "44px",
+    "label-gap": "8px",
+    "menu-gap": "8px"
   },
   "table": {
     "header": "#f7f8fa",
@@ -668,7 +681,7 @@
       "inverse-ring": "#ffffff80"
     },
     "chat-composer": {
-      "send-size": "48px",
+      "send-size": "44px",
       "send-icon": "22px",
       "field-height": "44px",
       "gap": "14px"
@@ -840,7 +853,7 @@
       "height": "56px"
     },
     "search": {
-      "height": "48px"
+      "height": "44px"
     },
     "date-reel": {
       "row": "42px"
@@ -871,6 +884,9 @@
     },
     "empty-state": {
       "size": "32px"
+    },
+    "text-input": {
+      "height": "44px"
     }
   }
 }

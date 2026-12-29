@@ -21,7 +21,7 @@
 <h2 id="ai-title">Use with AI</h2>
 <p>Attach the Markdown file to a new chat. Copy this prompt and fill in the brackets.</p>
 <div class="prompt-panel">
-<p id="starter-prompt" tabindex="0">Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.</p>
+<p id="starter-prompt" tabindex="0">Use the attached Agenty Design System to build [page or component] for [audience]. The main action is [action]. Use [English, Arabic or both]. Follow the brand tokens and component states. Use the shared .field style for text, email, phone, search, textarea, select and dropdown controls. Keep CTA labels free of arrows and chevrons. Check mobile and desktop layouts, keyboard access and reduced motion. Flag missing assets or content.</p>
 <div class="prompt-actions">
 <a class="btn" href="Agenty-Design-System.md" download>Download Markdown</a>
 <button class="btn secondary" id="copy-prompt" type="button">Copy prompt</button>
@@ -85,12 +85,12 @@
 <div class="v-editor" id="editor">
 <div><canvas id="composition" role="img" aria-label="Cover preview"></canvas></div>
 <div class="v-form">
-<label>Application<select id="template" class="field"></select></label>
-<label>Language<select id="language" class="field"><option value="en">English</option><option lang="ar" value="ar">العربية</option></select></label>
+<label>Application<span class="select-wrap"><select id="template" class="field"></select><i data-icon="chevron-down"></i></span></label>
+<label>Language<span class="select-wrap"><select id="language" class="field"><option value="en">English</option><option lang="ar" value="ar">العربية</option></select><i data-icon="chevron-down"></i></span></label>
 <label>Headline<textarea class="field" id="headline" rows="3" maxlength="105"></textarea></label>
 <label>Caption<input class="field" id="kicker" maxlength="42"></label>
-<label>Artwork<select id="art" class="field"></select></label>
-<label>Size<select id="format" class="field"><option value="">Template size</option><option>1080 × 1350</option><option>1080 × 1080</option><option>1080 × 1920</option><option>1200 × 630</option></select></label>
+<label>Artwork<span class="select-wrap"><select id="art" class="field"></select><i data-icon="chevron-down"></i></span></label>
+<label>Size<span class="select-wrap"><select id="format" class="field"><option value="">Template size</option><option>1080 × 1350</option><option>1080 × 1080</option><option>1080 × 1920</option><option>1200 × 630</option></select><i data-icon="chevron-down"></i></span></label>
 <small role="status" id="dimensions"></small><button id="save-cover" class="btn">Save cover PNG</button></div></div>
 <h3>More applications</h3><div id="more-covers" class="v-grid"></div></section>
 <section id="foundations"><h2>Foundations</h2><div class="tabs" id="tabs" role="group" aria-label="Foundation topics"></div><div id="foundation"></div></section>
@@ -100,7 +100,7 @@
 <section id="icons">
 <h2>Icons</h2>
 <p>Use Lucide at 16px for compact actions, 20px for controls and 26px for feature cards. Select an icon to copy or download its SVG.</p>
-<div class="finder"><label><i data-icon="search"></i><input type="search" placeholder="Search icons" aria-label="Search Lucide icons" id="find-icon"></label><span id="matches" role="status"></span></div>
+<div class="finder"><label class="field-search"><i data-icon="search"></i><input class="field" type="search" placeholder="Search icons" aria-label="Search Lucide icons" id="find-icon"></label><span id="matches" role="status"></span></div>
 <div id="glyphs"></div>
 <div class="icon-foot"><a href="https://lucide.dev/icons/" target="_blank" rel="noopener">Lucide 1.96.0</a><a href="assets/fonts/lucide.woff2" download>Icon font <i data-icon="download"></i></a><button class="btn secondary" id="more-icons">Show more</button></div>
 </section>
@@ -148,7 +148,7 @@
 <a class="btn" href="design-system.json" download><i data-icon="download"></i>AI manifest</a></div>
 <p>Select a token to copy its CSS variable. The AI manifest includes values, aliases and component states.</p>
 <div class="finder token-tools">
-<label><i data-icon="search"></i><input id="token-search" type="search" placeholder="Search tokens or values" aria-label="Search tokens or values"></label>
+<label class="field-search"><i data-icon="search"></i><input class="field" id="token-search" type="search" placeholder="Search tokens or values" aria-label="Search tokens or values"></label>
 <span class="select-wrap"><select id="token-filter" class="field" aria-label="Filter tokens by group or component"><option value="">All tokens</option></select><i data-icon="chevron-down"></i></span>
 </div>
 <div class="token-list">
@@ -170,7 +170,7 @@
 </div>
 </section>
 <section id="resources"><h2>Downloads and changes</h2><div class="v-tools"><a class="btn" href="Agenty-Design-System.md" download>AI Markdown</a><a class="btn secondary" download href="Agenty-UI.zip">Source kit</a><a class="btn secondary" download href="design-system.json">AI manifest</a></div>
-<h3 id="version"></h3><p>Unified bilingual previews, Halo and Arc artwork, editable covers, agent status, text area, radio group, progress and empty state. Existing component links and token names remain available.</p>
+<h3 id="version"></h3><p>One field style for inputs, search, text areas and dropdowns. The text input includes focus, filled, error, read-only and disabled examples. Existing component links and token names remain available.</p>
 <h3>1.4.0</h3><p>Introduced Halo, Liquid Glass controls and the foundation lab.</p></section>
 </main>
 <footer class="wrap ag-foot" id="footer"></footer>

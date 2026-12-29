@@ -29,6 +29,40 @@ async function main(){
  await page.waitForSelector('#save-cover:enabled')
  assert.equal(await page.locator('.entry').count(),Object.keys(data.components).length)
  await page.evaluate(()=>document.fonts.ready)
+ async function checkFields(view){
+  const issues=await view.evaluate(()=>{
+   const errors=[]
+   const ref=getComputedStyle(document.querySelector('input.field'))
+   for(const el of document.querySelectorAll('input.field,textarea.field,select.field,.sort-toggle')){
+    const s=getComputedStyle(el),id=el.id||el.closest('.sample')?.id||el.tagName
+    if(s.height!==(el.matches('textarea')?'110px':'44px')||s.fontSize!=='16px'||s.borderRadius!=='12px'||s.backgroundColor!=='rgb(255, 255, 255)'||s.borderColor!==ref.borderColor)errors.push([id,s.height,s.fontSize,s.borderRadius,s.backgroundColor,s.borderColor])
+    const icon=el.closest('.select-wrap,.field-search')?.querySelector('svg')
+    if(icon){
+     const a=el.getBoundingClientRect(),b=icon.getBoundingClientRect()
+     if(b.width!==18||Math.abs(b.top+b.height/2-a.top-a.height/2)>1)errors.push([id,'icon',b.width,b.top-a.top])
+    }
+   }
+   return errors
+  })
+  assert.deepEqual(issues,[])
+ }
+ await checkFields(page)
+ const snippet=fs.readFileSync(path.join(__dirname,'exports/Agenty-Design-System.md'),'utf8').split('### Form controls for every generated')[1]
+ const standalone=await browser.newPage({viewport:{width:375,height:812}})
+ const extract=lang=>snippet.split('```'+lang+'\n')[1].split('```')[0]
+ await standalone.setContent('<style>'+extract('css')+'</style>'+extract('html'))
+ await checkFields(standalone)
+ await standalone.close()
+ const sort=page.locator('#example-28 .sort-toggle')
+ await sort.focus()
+ await page.keyboard.press('ArrowDown')
+ await page.keyboard.press('ArrowDown')
+ await page.keyboard.press('Enter')
+ assert.equal(await sort.textContent(),'Sort by name')
+ await page.keyboard.press('Space')
+ await page.keyboard.press('Escape')
+ assert.equal(await sort.getAttribute('aria-expanded'),'false')
+ await sort.evaluate(el=>el.blur())
  await shot('covers','#covers')
  await shot('sidebar','aside')
  await shot('buttons','#example-1')
@@ -70,6 +104,7 @@ async function main(){
  overflow+=await inspect('rtl-phone')
  for(const id of ['phone','night'])await page.locator('#'+id).click()
  await page.setViewportSize({width:390,height:844})
+ await checkFields(page)
  overflow+=await inspect('mobile')
  await shot('phone','#example-15')
  await page.setViewportSize({width:1366,height:900})

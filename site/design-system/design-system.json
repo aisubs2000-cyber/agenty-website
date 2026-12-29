@@ -1,6 +1,6 @@
 {
   "release": {
-    "version": "2.0.1",
+    "version": "2.1.0",
     "services": [
       "AI Agents",
       "Business Automation",
@@ -43,19 +43,20 @@
       "Navigation": [
         12,
         19,
-        21,
-        28
+        21
       ],
       "Inputs": [
-        2,
+        34,
+        10,
         6,
+        28,
+        23,
+        30,
+        2,
         7,
         8,
-        10,
         11,
-        23,
         24,
-        30,
         31
       ],
       "Cards": [
@@ -232,9 +233,9 @@
       ],
       [
         "Forms and booking",
-        "Choose a time, validate the contact details and confirm only after a successful response.",
-        "Date reel",
-        24
+        "Use the shared field for contact details, search and choices. Confirm only after a successful response.",
+        "Text input",
+        34
       ],
       [
         "Dashboards",
@@ -245,7 +246,7 @@
     ]
   },
   "name": "Agenty Design System",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "format": "agenty-css-v1",
   "usage": [
     "Never add arrows or chevrons to CTA buttons or links. Use a clear action label. Reserve directional icons for navigation controls such as pagination and Back to top.",
@@ -258,6 +259,7 @@
     "Use native details and summary. Animate measured height and opacity only when motion is enabled. Reuse the opening and closing durations for native contact dialogs.",
     "Keep voice headings one color, the button stationary and the waveform synchronized to the recording. Preserve playback speed between samples.",
     "Pair cyan and ice with Midnight text. Reserve warm backgrounds for decoration. Use Lucide for interface icons.",
+    "Use the field class and field.* tokens for every editable control and dropdown trigger in generated HTML. Reuse select-wrap, field-search and sort-toggle. Keep buttons, sliders and choice controls separate.",
     "Preserve visible focus, keyboard access, reduced motion and transcripts. Replace illustrative content before launch."
   ],
   "sources": {
@@ -1365,7 +1367,7 @@
     "search": {
       "name": "Search",
       "usage": "Filter a small directory as the visitor types. Keep a clear way back to the full list.",
-      "spec": "48px search field · live matches · Escape to clear",
+      "spec": "44px search field · live matches · Escape to clear",
       "index": 23,
       "preview": "#component-23",
       "selector": "[data-component=\"search\"]",
@@ -1381,7 +1383,8 @@
         "component.search.height"
       ],
       "sharedGroups": [
-        "surface"
+        "surface",
+        "field"
       ]
     },
     "date-reel": {
@@ -1488,7 +1491,8 @@
         "component.dropdown-menu.row"
       ],
       "sharedGroups": [
-        "surface"
+        "surface",
+        "field"
       ]
     },
     "agent-status": {
@@ -1536,7 +1540,8 @@
         "component.text-area.size"
       ],
       "sharedGroups": [
-        "surface"
+        "surface",
+        "field"
       ]
     },
     "radio-group": {
@@ -1601,6 +1606,31 @@
       ],
       "sharedGroups": [
         "surface"
+      ]
+    },
+    "text-input": {
+      "name": "Text input",
+      "usage": "Use one field style for names, contact details, search and dropdowns. Give each field a visible label.",
+      "spec": "{component.text-input.height} height · {field.radius} corners · {field.inset} inset",
+      "index": 34,
+      "preview": "#component-34",
+      "selector": "[data-component=\"text-input\"]",
+      "stateSelector": "#component-34 .preview-states button",
+      "mount": "AgentyUI.mount(root, 'text-input')",
+      "states": [
+        "Empty",
+        "Focus",
+        "Filled",
+        "Error",
+        "Read only",
+        "Disabled"
+      ],
+      "tokens": [
+        "component.text-input.height"
+      ],
+      "sharedGroups": [
+        "surface",
+        "field"
       ]
     }
   },
@@ -4895,10 +4925,10 @@
     },
     "component.chat-composer.send-size": {
       "type": "dimension",
-      "value": "{size.48}",
+      "value": "{field.height}",
       "layer": "component",
       "css": "--ag-component-chat-composer-send-size",
-      "resolved": "48px"
+      "resolved": "44px"
     },
     "component.chat-composer.send-icon": {
       "type": "dimension",
@@ -5091,7 +5121,7 @@
     },
     "component.email-field.invalid": {
       "type": "color",
-      "value": "{semantic.error-border}",
+      "value": "{field.invalid}",
       "layer": "component",
       "css": "--ag-component-email-field-invalid",
       "resolved": "#bc283a"
@@ -5393,7 +5423,7 @@
     },
     "component.language-picker.icon-size": {
       "type": "dimension",
-      "value": "{icon.default}",
+      "value": "{field.icon-size}",
       "description": "Lucide chevron-down centered at the inline end of the native select.",
       "layer": "component",
       "css": "--ag-component-language-picker-icon-size",
@@ -5401,28 +5431,28 @@
     },
     "component.language-picker.icon-inset": {
       "type": "dimension",
-      "value": "{space.14}",
+      "value": "{field.icon-inset}",
       "layer": "component",
       "css": "--ag-component-language-picker-icon-inset",
       "resolved": "14px"
     },
     "component.language-picker.icon-color": {
       "type": "color",
-      "value": "{semantic.text}",
+      "value": "{field.icon-color}",
       "layer": "component",
       "css": "--ag-component-language-picker-icon-color",
       "resolved": "#010432"
     },
     "component.language-picker.end-padding": {
       "type": "dimension",
-      "value": "{size.44}",
+      "value": "{field.icon-space}",
       "layer": "component",
       "css": "--ag-component-language-picker-end-padding",
       "resolved": "44px"
     },
     "component.language-picker.focus": {
       "type": "border",
-      "value": "{border.focus}",
+      "value": "{field.focus}",
       "layer": "component",
       "css": "--ag-component-language-picker-focus",
       "resolved": "3px solid #3778cf"
@@ -5979,10 +6009,10 @@
     },
     "component.search.height": {
       "type": "dimension",
-      "value": "{size.48}",
+      "value": "{field.height}",
       "layer": "component",
       "css": "--ag-component-search-height",
-      "resolved": "48px"
+      "resolved": "44px"
     },
     "component.date-reel.row": {
       "type": "dimension",
@@ -6014,7 +6044,7 @@
     },
     "component.dropdown-menu.row": {
       "type": "dimension",
-      "value": "{size.44}",
+      "value": "{field.height}",
       "layer": "component",
       "css": "--ag-component-dropdown-menu-row",
       "resolved": "44px"
@@ -6676,6 +6706,104 @@
       "layer": "foundation",
       "css": "--ag-background-halo-mesh-1570-dark",
       "resolved": "#183ceb"
+    },
+    "field.text": {
+      "type": "color",
+      "value": "{semantic.text}",
+      "layer": "semantic",
+      "css": "--ag-field-text",
+      "resolved": "#010432"
+    },
+    "field.placeholder": {
+      "type": "color",
+      "value": "{semantic.text-muted}",
+      "layer": "semantic",
+      "css": "--ag-field-placeholder",
+      "resolved": "#5d6273"
+    },
+    "field.hover": {
+      "type": "color",
+      "value": "{color.slate-500}",
+      "layer": "semantic",
+      "css": "--ag-field-hover",
+      "resolved": "#808899"
+    },
+    "field.focus": {
+      "type": "border",
+      "value": "{border.focus}",
+      "layer": "semantic",
+      "css": "--ag-field-focus",
+      "resolved": "3px solid #3778cf"
+    },
+    "field.invalid": {
+      "type": "color",
+      "value": "{semantic.error-border}",
+      "layer": "semantic",
+      "css": "--ag-field-invalid",
+      "resolved": "#bc283a"
+    },
+    "field.muted-fill": {
+      "type": "color",
+      "value": "{semantic.surface-muted}",
+      "layer": "semantic",
+      "css": "--ag-field-muted-fill",
+      "resolved": "#f5f6f8"
+    },
+    "field.size": {
+      "type": "dimension",
+      "value": "{type.en-body-size}",
+      "layer": "semantic",
+      "css": "--ag-field-size",
+      "resolved": "16px"
+    },
+    "field.icon-size": {
+      "type": "dimension",
+      "value": "{icon.default}",
+      "layer": "semantic",
+      "css": "--ag-field-icon-size",
+      "resolved": "18px"
+    },
+    "field.icon-inset": {
+      "type": "dimension",
+      "value": "{space.14}",
+      "layer": "semantic",
+      "css": "--ag-field-icon-inset",
+      "resolved": "14px"
+    },
+    "field.icon-color": {
+      "type": "color",
+      "value": "{semantic.text}",
+      "layer": "semantic",
+      "css": "--ag-field-icon-color",
+      "resolved": "#010432"
+    },
+    "field.icon-space": {
+      "type": "dimension",
+      "value": "{size.44}",
+      "layer": "semantic",
+      "css": "--ag-field-icon-space",
+      "resolved": "44px"
+    },
+    "field.label-gap": {
+      "type": "dimension",
+      "value": "{space.8}",
+      "layer": "semantic",
+      "css": "--ag-field-label-gap",
+      "resolved": "8px"
+    },
+    "field.menu-gap": {
+      "type": "dimension",
+      "value": "{space.8}",
+      "layer": "semantic",
+      "css": "--ag-field-menu-gap",
+      "resolved": "8px"
+    },
+    "component.text-input.height": {
+      "type": "dimension",
+      "value": "{field.height}",
+      "layer": "component",
+      "css": "--ag-component-text-input-height",
+      "resolved": "44px"
     }
   }
 }

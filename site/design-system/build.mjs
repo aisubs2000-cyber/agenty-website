@@ -119,6 +119,7 @@ assert.equal(ui.components.length,states.length)
 assert.equal(new Set(ui.ids).size,ui.ids.length)
 const shared={
   'voice-player':['buttons','glass-orb','dialog'], 'service-card':['buttons','dialog'],
+  'text-input':['field'],search:['field'],'dropdown-menu':['field'],'text-area':['field'],
   'chat-composer':['buttons','field'], 'language-picker':['field'],
   'speech-speed':['buttons','voice-player'], 'email-field':['field','buttons'],
   dialog:['buttons'], notification:['buttons'], 'comparison-table':['table','segmented-control'],
@@ -148,6 +149,8 @@ const release=JSON.parse(read('release.json'))
 assert.deepEqual(Object.values(release.groups).flat().sort((a,b)=>a-b),Array.from(ui.ids,(_,i)=>i))
 assert(read('index.html').includes('id="service-names">'+release.services.join(' · ')+'</p>'),'Service headings need to match release.json')
 assert.deepEqual(Array.from(states[29]),Array.from(context.window.AgentyFoundations.find(t=>t.id==='intelligence').options,row=>row[0]))
+for(const key of ['text-input.height','chat-composer.field-height','language-picker.height','search.height','dropdown-menu.row'])
+ assert.equal(resolve('component.'+key),resolve('field.height'),'Field geometry changed for '+key)
 assert.equal(resolve('component.buttons.fill'),resolve('color.midnight'))
 assert.equal(resolve('component.buttons.hover'),resolve('color.deep-blue'))
 for(const item of release.applications){
@@ -168,6 +171,7 @@ const manifest={
     'Use native details and summary. Animate measured height and opacity only when motion is enabled. Reuse the opening and closing durations for native contact dialogs.',
     'Keep voice headings one color, the button stationary and the waveform synchronized to the recording. Preserve playback speed between samples.',
     'Pair cyan and ice with Midnight text. Reserve warm backgrounds for decoration. Use Lucide for interface icons.',
+    'Use the field class and field.* tokens for every editable control and dropdown trigger in generated HTML. Reuse select-wrap, field-search and sort-toggle. Keep buttons, sliders and choice controls separate.',
     'Preserve visible focus, keyboard access, reduced motion and transcripts. Replace illustrative content before launch.'
   ],
   sources:{tokens:'tokens.json',styles:'system.css',interactionStyles:'interactions.css',interactions:'interactions.js',components:'components.js',states:'states.js',guide:'AI-GUIDE.md',icons:'lucide-catalog.js'},

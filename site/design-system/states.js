@@ -31,7 +31,8 @@ window.AgentyStates=[
   ['Closed','Open','Selected','Disabled'],
   ['Idle','Listening','Thinking','Speaking','Processing','Success','Handoff','Error'],
   ['Empty','Filled','Focus','Disabled'],['Phone','WhatsApp','Web','Disabled'],
-  ['Start','Half','Complete'],['Empty','Filtered','Error']
+  ['Start','Half','Complete'],['Empty','Filtered','Error'],
+  ['Empty','Focus','Filled','Error','Read only','Disabled']
  ]
 window.mountPreview=(host,index,title,mount)=>{
  const options=window.AgentyStates[index]
@@ -76,6 +77,7 @@ window.mountPreview=(host,index,title,mount)=>{
   if(root.preset){
    root.addEventListener('previewchange',event=>mark(event.detail))
    root.preset(n)
+   mark(n)
    return
   }
   switch(index){
@@ -179,6 +181,12 @@ window.mountPreview=(host,index,title,mount)=>{
  function choose(i){
   const root=sample.firstElementChild
   const state=options[i]
+  if(index===34&&!root.inert&&state!=='Disabled'){
+   root.preset(i)
+   find('input').classList.toggle('simulate-focus',state==='Focus')
+   mark(i)
+   return
+  }
   if(root.inert||state==='Disabled'||state==='Loading')return render(i)
   if([1,3,18].includes(index)){simulate(root,state);mark(i);return}
   if(state==='Focus'||find('.simulate-focus'))return render(i)

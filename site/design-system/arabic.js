@@ -1,6 +1,7 @@
 // Localize showcase examples only. Keep editable user content and brand assets intact.
 ;(()=>{
 const dictionary=window.AgentyArabic={
+'Full name':'الاسم الكامل','Enter your name':'أدخل اسمك','Enter at least two characters.':'أدخل حرفين على الأقل.','Read only':'للقراءة فقط',
 'Buttons':'الأزرار','Sort by recently used':'ترتيب حسب آخر استخدام','Sort by name':'ترتيب حسب الاسم','Sort by availability':'ترتيب حسب التوفر','Sort agents':'ترتيب الوكلاء','Signal':'إشارة','Prism':'منشور','Amber':'كهرمان','Coral':'مرجاني','Rose':'وردي','Sand':'رملي','Replay voice':'إعادة التشغيل','Cancel voice preview':'إلغاء المعاينة','0.8 times speed':'سرعة ٠٫٨','1.2 times speed':'سرعة ١٫٢','Start a project':'ابدأ مشروعاً','Voice preview':'معاينة الصوت','Channel filters':'تصفية القنوات','Workspace':'مساحة العمل','Microphone preview':'معاينة الميكروفون','Slide to confirm preview':'اسحب لتأكيد المعاينة','Example agent directory':'دليل تجريبي للوكلاء','Example agent configurations':'إعدادات نموذجية للوكلاء','Primary action on dark artwork':'الإجراء الرئيسي على خلفية داكنة',
 'The white button stands out against Midnight. On hover it turns Deep Blue and lifts one pixel, just like the primary button. A fine light border keeps the edge visible.':'يظهر الزر أبيض على الخلفية الداكنة ويتحول إلى الأزرق العميق عند التمرير.',
 'A Doha hotel tests reservation changes in English and Arabic with its front desk team.':'يختبر فندق في الدوحة تعديل الحجوزات بالعربية والإنجليزية مع فريق الاستقبال.',
